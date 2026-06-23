@@ -1,0 +1,128 @@
+﻿@{
+    ViewData["Title"] = "Free Online CSS Formatter, Minifier & Validator – Beautify, Auto Prefix & Optimize CSS";
+    var faqs = new List<dynamic>
+    {
+        new {
+            Question = "What is a CSS Formatter tool?",
+            Answer = "A CSS Formatter is an online tool that formats messy or minified CSS into a clean, readable structure. It helps developers debug, maintain, and understand CSS code easily."
+        },
+        new {
+            Question = "What does the Auto Prefix feature do?",
+            Answer = "Auto Prefix automatically adds vendor prefixes like -webkit-, -moz-, and -ms- to CSS properties so your styles work across different browsers."
+        },
+        new {
+            Question = "Is this CSS tool free to use?",
+            Answer = "Yes, this CSS Formatter, Minifier, Validator, and Auto Prefix tool is completely free to use with no restrictions or sign-up required."
+        },
+        new {
+            Question = "Does this CSS formatter store my code?",
+            Answer = "No, your CSS code is never stored or sent to any server. All formatting, validation, and processing happen directly in your browser for complete privacy."
+        },
+        new {
+            Question = "What is the difference between Minify and Beautify in CSS?",
+            Answer = "Minify removes spaces and reduces file size for performance, while Beautify formats CSS into a readable structure for development and debugging."
+        },
+        new {
+            Question = "Why use Monaco Editor in this CSS tool?",
+            Answer = "Monaco Editor provides a VS Code-like experience with syntax highlighting, formatting support, error detection, and a smooth coding interface for developers."
+        },
+        new {
+            Question = "Can I download the formatted CSS file?",
+            Answer = "Yes, you can download the processed CSS file instantly after formatting, minifying, or applying auto prefix directly from the tool."
+        }
+    };
+}
+<div>
+    <div class="glass-card">
+        <!-- Header -->
+        <h1>CSS Formatter</h1>
+        <p class="subtitle">Format, minify and validate CSS instantly</p>
+
+        <div class="editor-wrapper">
+                        <!-- Editors -->
+            <div class="editor-card">
+                <div class="editor-box shadow-sm">
+                    <label for="cssInput">Input CSS</label>
+                        <div class="card-body p-0">
+                            <div id="inputEditor" style="height: 500px;"></div>
+                        </div>                    
+                </div>
+            </div>
+            <div class="editor-card">
+                <div class="editor-box shadow-sm">                    
+                        <div class="card-header d-flex justify-content-between">
+                        <label for="cssOutput">Output</label>
+                         
+                        </div>
+                        <div class="card-body p-0">
+                            <div id="outputEditor" style="height: 500px;"></div>  
+                        </div>
+                   
+                </div>
+            </div>
+
+        </div>
+        <div class="d-flex flex-wrap gap-2 justify-content-center mb-3">
+            <button class="btn btn-primary btn-sm" onclick="minifyCSS()">Minify</button>
+            <button class="btn btn-success btn-sm" onclick="beautifyCSS()">Beautify</button>
+            <button class="btn btn-danger btn-sm" onclick="validateCSS()">Validate</button>
+            <button class="btn btn-dark btn-sm" onclick="autoPrefix()">Auto Prefix</button>
+            <button class="btn btn-success btn-sm" onclick="formatCSS()">Format</button>
+            <button class="btn btn-dark btn-sm" onclick="downloadCSS()">Download</button>
+            <button class="btn  btn-primary btn-sm" onclick="copyOutput()">Copy</button>
+            <button class="btn btn-secondary btn-sm" onclick="clearAll()">Clear</button>
+        </div>
+        <p id="cssformatter" class="message" role="status" aria-live="polite"></p>
+        <section class="seo-content">
+            <h2>About CSS Formatter, Minifier & Auto Prefix Tool</h2>
+            <p>
+                Our online CSS Formatter helps developers write clean, optimized and production-ready CSS code.
+                It allows you to format messy CSS, minify code for performance, validate syntax, and automatically add vendor prefixes for better browser compatibility.
+                This tool is designed for modern frontend developers working with responsive and cross-browser designs.
+            </p>
+
+            <h2>How to Use the CSS Tool</h2>
+            <ol>
+                <li>Paste your CSS code into the input editor.</li>
+                <li>Click "Beautify" to format and organize your CSS.</li>
+                <li>Use "Minify" to compress CSS for production use.</li>
+                <li>Click "Validate" to check for syntax errors and missing braces.</li>
+                <li>Use "Auto Prefix" to add browser-specific prefixes automatically.</li>
+                <li>Copy or download the final optimized CSS instantly.</li>
+            </ol>
+
+            <h2>Benefits of Using This CSS Formatter</h2>
+            <ul>
+                <li>Instant CSS formatting and optimization</li>
+                <li>Supports minification for faster website performance</li>
+                <li>Auto Prefix support for cross-browser compatibility</li>
+                <li>Real-time validation with error detection</li>
+                <li>Built with Monaco Editor for a VS Code-like experience</li>
+                <li>100% browser-based – no data is stored or uploaded</li>
+            </ul>
+
+            <h2>Why Use an Online CSS Formatter?</h2>
+            <p>
+                Writing CSS manually can often lead to formatting issues, inconsistent styles, and browser compatibility problems.
+                An online CSS formatter helps developers maintain clean code structure, improve performance, and reduce debugging time.
+                It is especially useful when working on large-scale web applications or collaborating in teams.
+            </p>
+            <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+            <p>Check out our <a href="/box-shadow-generator">Box Shadow Generator</a> or <a href="/json-converter">JSON Converter</a> for easy formatting.</p>
+
+        </section>
+    </div>
+</div>
+
+<script src="~/js/cssformatter.js"></script>
+@section HeadContent {
+
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" ,
+             view-data='new ViewDataDictionary(ViewData)
+         {
+         ["Title"] = "Free Online CSS Formatter, Minifier & Auto Prefix Tool",
+         ["Description"] = "Format, minify, validate and auto-prefix CSS instantly with our free online CSS tool. Built with Monaco Editor for developers. Fast, secure and browser-based CSS optimizer.",
+         ["keywords"] = "CSS formatter, CSS minifier, CSS beautifier, auto prefix CSS, CSS validator online, online CSS tool, format CSS online, compress CSS, vendor prefix generator, Monaco CSS editor",
+         ["image"] = "css-formatter-preview.png"
+     }' />
+}

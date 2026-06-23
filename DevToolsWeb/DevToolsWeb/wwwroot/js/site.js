@@ -109,6 +109,8 @@ function downloadOutput(type,output) {
     if (type === "application/javascript") {
         fileName += ".js";
     }
+    if (type === "text/css")
+        fileName += ".css";
 
     const blob = new Blob([data], { type: mimeType });
     const url = URL.createObjectURL(blob);

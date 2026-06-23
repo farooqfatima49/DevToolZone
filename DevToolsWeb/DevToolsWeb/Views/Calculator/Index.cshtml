@@ -1,0 +1,283 @@
+﻿@{
+    ViewData["Title"] = "Zakat Calculator - DevToolsWorld";
+    var faqs = new List<dynamic>
+{
+    new { Question = "What is Zakat?", Answer = "Zakat is an obligatory form of charity in Islam, where Muslims are required to give 2.5% of their qualifying wealth annually to those in need." },
+
+    new { Question = "Who is required to pay Zakat?", Answer = "Any Muslim who owns wealth above the Nisab threshold (minimum amount) for one lunar year is required to pay Zakat." },
+
+    new { Question = "What is Nisab in Zakat calculation?", Answer = "Nisab is the minimum amount of wealth a Muslim must have before Zakat becomes obligatory. It is usually based on the value of gold (87.48 grams) or silver (612.36 grams)." },
+
+    new { Question = "Should I use gold or silver Nisab?", Answer = "Most scholars recommend using silver Nisab as it is more beneficial for the poor and makes Zakat applicable to more people." },
+
+    new { Question = "What assets are included in Zakat calculation?", Answer = "Zakat applies to cash, bank balance, gold, silver, investments, business assets, and any other savings that have been held for one lunar year." },
+
+    new { Question = "Do I pay Zakat on gold jewelry?", Answer = "Yes, gold jewelry is generally considered part of Zakatable wealth. Its value is calculated based on current market rates and purity (karat)." },
+
+    new { Question = "How is Zakat calculated?", Answer = "Zakat is calculated by subtracting liabilities from total assets and then applying 2.5% on the remaining eligible wealth if it exceeds Nisab." },
+
+    new { Question = "What is the Zakat rate?", Answer = "The standard Zakat rate is 2.5% of total eligible wealth." },
+
+    new { Question = "Do I need to pay Zakat on loans or debts?", Answer = "Short-term liabilities and due payments can be deducted from your total assets before calculating Zakat." },
+
+    new { Question = "Is this Zakat calculator accurate?", Answer = "Yes, this calculator uses live gold and silver prices along with currency conversion to provide an accurate Zakat estimate based on your input." },
+
+    new { Question = "Why does Nisab change?", Answer = "Nisab changes because it is linked to the current market value of gold and silver, which fluctuates daily in global markets." },
+
+    new { Question = "Is Zakat mandatory every year?", Answer = "Yes, Zakat is an annual obligation and must be paid once your wealth remains above Nisab for a full lunar year." },
+
+    new { Question = "Is my data safe in this calculator?", Answer = "Yes, all calculations are performed in your browser. No financial data is stored or sent to any server." }
+};
+}
+<div>
+    <div class="glass-card">
+        <h1>Zakat Calculator</h1>
+        <p class="subtitle">
+            Calculate your Zakat with complete asset & liability breakdown
+        </p>
+<div class="">   
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="modeToggle">
+                    <label class="form-check-label" for="modeToggle">
+                        Detailed Mode
+                    </label>
+                </div>
+
+                <small class="text-muted">
+                    Prices updated: <span id="priceTime">--</span>
+                </small>
+            </div>
+            <!-- Nisab Toggle -->
+            <div class="mb-3">
+                <div class="btn-group w-100">
+                    <input type="radio" class="btn-check" name="nisabType" id="silverNisab" checked>
+                    <label class="btn btn-outline-primary" for="silverNisab">
+                        Silver (Recommended)
+                    </label>
+
+                    <input type="radio" class="btn-check" name="nisabType" id="goldNisab">
+                    <label class="btn btn-outline-warning" for="goldNisab">
+                        Gold
+                    </label>
+                </div>
+            </div>
+            <!-- SIMPLE MODE -->
+            <div id="simpleMode">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Total Savings (PKR)
+                        <small class="text-muted d-block">Cash + bank + gold + investments (approx)</small>
+                    </label>
+                    <input type="number" id="totalSavings" class="form-control form-control-lg"
+                           placeholder="e.g. 500000">
+                </div>
+            </div>
+            <!-- DETAILED MODE -->
+            <div id="detailedMode" class="d-none">
+
+                <!-- Money -->
+                <h6 class="mt-3">💰 Money</h6>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Cash</label>
+                        <input type="number" id="cash" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Bank Balance</label>
+                        <input type="number" id="bank" class="form-control">
+                    </div>
+                </div>
+
+                <!-- Gold & Silver -->
+                <h6 class="mt-4">💎 Gold & Silver</h6>
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label fw-semibold">
+                            Gold
+                        </label>
+
+                        <!-- Input + Unit -->
+                        <div class="input-group">
+                            <input type="number" id="gold" class="form-control" placeholder="e.g. 3">
+
+                            <select id="goldUnit" class="form-select" style="max-width: 110px;">
+                                <option value="gram">Gram</option>
+                                <option value="tola">Tola</option>
+                            </select>
+                        </div>
+
+                        <!-- Karat Selector -->
+                        <select id="goldKarat" class="form-select mt-2">
+                            <option value="0.916" selected>22K (Most Common)</option>
+                            <option value="1">24K (Pure Gold)</option>
+                            <option value="0.875">21K</option>
+                            <option value="0.75">18K</option>
+                        </select>
+
+                        <!-- Help Text -->
+                        <small class="text-muted d-block mt-1">
+                            1 Tola = 11.66 grams • Value adjusts based on gold purity
+                        </small>
+
+                        <!-- Real-time Preview (PKR value) -->
+                        <small id="goldValuePKR" class="text-success fw-semibold d-block mt-2">
+                            PKR 0
+                        </small>
+
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            Silver
+                        </label>
+
+                        <div class="input-group">
+                            <input type="number" id="silver" class="form-control" placeholder="e.g. 10">
+                            <select id="silverUnit" class="form-select" style="max-width: 100px;">
+                                <option value="gram">Gram</option>
+                                <option value="tola">Tola</option>
+                            </select>
+                        </div>
+
+                        <small class="text-muted">1 Tola = 11.66 grams</small>
+                        <small class="text-success d-block mt-1" id="silverValuePKR">
+                            PKR 0
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Investments -->
+                <h6 class="mt-4">📈 Investments</h6>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Stocks / Crypto</label>
+                        <input type="number" id="investments" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Business / Inventory</label>
+                        <input type="number" id="business" class="form-control">
+                    </div>
+                </div>
+
+                <!-- Liabilities -->
+                <h6 class="mt-4">📉 Liabilities</h6>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Loans</label>
+                        <input type="number" id="loans" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Bills Due</label>
+                        <input type="number" id="bills" class="form-control">
+                    </div>
+                </div>
+
+            </div>
+            <!-- RESULT -->
+                    <div class="mt-4 p-3 rounded-3 resultbox" id="resultBox">
+                <h5 class="mb-2">Result</h5>
+
+                        <p class="mb-1 resultpnl">
+                    Nisab:
+                    <strong id="nisabValue">PKR 0</strong>
+                    <span class="badge bg-success ms-2">Live</span>
+                </p>
+                <div class="small text-muted mt-2" id="metalPrices">
+                    Gold: -- | Silver: --
+                </div>
+                        <p class="mb-1 resultpnl">
+                    Your Wealth:
+                    <strong id="netWealth">PKR 0</strong>
+                </p>
+
+                <hr>
+
+                        <p class="mb-1 resultpnl">
+                    Status:
+                    <strong id="zakatStatus" class="text-danger">Not Eligible</strong>
+                </p>
+
+                        <p class="mb-0 resultpnl">
+                    Zakat:
+                    <strong id="zakatAmount">PKR 0</strong>
+                </p>
+
+                <!-- Tip -->
+                <div class="alert alert-info mt-3 py-2 small">
+                    Zakat is 2.5% of eligible wealth held for one lunar year.
+                </div>
+            </div>
+          
+
+          
+        </div>
+        <section class="seo-content">
+
+            <!-- Features Section -->
+            <h2>Features of Our Zakat Calculator</h2>
+            <ul>
+                <li>Calculate <strong>Zakat accurately</strong> based on your total assets and liabilities.</li>
+                <li>Supports <strong>gold, silver, cash, bank balance, investments, and business assets</strong>.</li>
+                <li>Uses live gold and silver market prices for accurate valuation.</li>
+                <li>Allows selection of <strong>Gold or Silver Nisab standard</strong>.</li>
+                <li>Supports unit conversion (grams and tola) for better usability.</li>
+                <li>Completely free, fast, and works directly in your browser.</li>
+            </ul>
+
+            <!-- Benefits Section -->
+            <h2>Why Use This Zakat Calculator?</h2>
+            <ol>
+                <li>Ensure <strong>accurate Zakat calculation</strong> based on Islamic principles.</li>
+                <li>Avoid mistakes in manually calculating total wealth and liabilities.</li>
+                <li>Get instant results using real-time gold and silver prices.</li>
+                <li>Understand whether your wealth exceeds the Nisab threshold.</li>
+                <li>Save time with an automated, easy-to-use calculation system.</li>
+            </ol>
+
+            <!-- Instructions Section -->
+            <h2>How to Use the Zakat Calculator</h2>
+            <p>
+                1. Enter your total assets including cash, gold, silver, and investments.<br>
+                2. Add any liabilities such as loans or bills.<br>
+                3. Select Nisab standard (Gold or Silver).<br>
+                4. Choose gold unit (gram or tola) and karat if applicable.<br>
+                5. Click <strong>Calculate Zakat</strong> to see your result instantly.
+            </p>
+
+            <!-- Who Can Benefit Section -->
+            <h2>Who Should Use This Zakat Calculator?</h2>
+            <ul>
+                <li>Muslims calculating annual Zakat on their savings</li>
+                <li>Individuals with gold, silver, or business assets</li>
+                <li>People managing investments and financial portfolios</li>
+                <li>Anyone unsure whether their wealth exceeds Nisab</li>
+            </ul>
+
+            <!-- FAQ Section -->
+            <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+
+            <!-- Internal Links -->
+            @* <p>
+                Explore more tools like our
+                <a href="/gold-price-calculator">Gold Price Calculator</a> or
+                <a href="/currency-converter">Currency Converter</a> for financial calculations.
+            </p> *@
+
+        </section>   
+</div>
+    </div>
+</div>
+<script src="~/js/zakatcalculator.js"></script>
+@section HeadContent {
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" 
+    view-data='new ViewDataDictionary(ViewData) 
+{
+        ["Title"] = "Free Zakat Calculator Online - Calculate Zakat Accurately with Live Gold Prices", 
+        ["Description"] = "Calculate your Zakat instantly with our free online Zakat calculator. Supports gold, silver, cash, bank balance, investments, and liabilities with live market prices and Nisab calculation.", 
+        ["keywords"] = "Zakat Calculator, calculate Zakat online, Zakat on gold, Zakat on silver, Nisab calculator, Islamic finance calculator, Zakat calculation tool, free Zakat calculator, gold price Zakat, silver Nisab calculator",
+        ["image"] = "zakat-calculator-preview.png" }' 
+    />
+}

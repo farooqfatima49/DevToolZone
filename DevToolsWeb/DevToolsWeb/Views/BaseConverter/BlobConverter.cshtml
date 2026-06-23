@@ -1,0 +1,28 @@
+﻿
+@{
+    ViewData["Title"] = "BlobConverter";
+}
+
+@{
+    ViewData["Title"] = "Blob to File Converter";
+}
+
+<div class="container" style="max-width: 800px; margin-top: 30px;">
+    <h2>Blob / Binary to Document Converter</h2>
+
+    <textarea id="inputData"
+              style="width:100%; height:300px; padding:10px; border:1px solid #ccc;"
+              placeholder="Paste Base64 or Hex binary here..."></textarea>
+
+    <br /><br />
+
+    <button onclick="convertBlob()" style="padding:10px 20px;">
+        Convert
+    </button>
+
+    <a id="downloadLink" style="display:none; margin-left:10px;" download>
+        <button style="padding:10px 20px;">Download File</button>
+    </a>
+</div>
+
+<script src="~/js/blobconverter.js"></script>

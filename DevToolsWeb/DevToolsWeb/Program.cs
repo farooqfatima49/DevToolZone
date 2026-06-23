@@ -102,6 +102,31 @@ app.MapControllerRoute(
     pattern: "tools",
     defaults: new { controller = "Home", action = "AllTools" }
 );
+app.MapControllerRoute(
+    name: "css formatter",
+    pattern: "css-formatter",
+    defaults: new { controller = "CSSFormatter", action = "Index" }
+);
+app.MapControllerRoute(
+    name: "shadow generator",
+    pattern: "box-shadow-generator",
+    defaults: new { controller = "CSSFormatter", action = "BoxShadowGenerator" }
+);
+app.MapControllerRoute(
+    name: "zakat calculator",
+    pattern: "zakat-calculator",
+    defaults: new { controller = "Calculator", action = "Index" }
+);
+app.MapControllerRoute(
+    name: "blob converter",
+    pattern: "blob-converter",
+    defaults: new { controller = "BaseConverter", action = "BlobConverter" }
+);
+app.MapControllerRoute(
+    name: "api builder",
+    pattern: "api-builder",
+    defaults: new { controller = "ApiBuilder", action = "Index" }
+);
 app.UseResponseCompression();
 
 app.UseStaticFiles();

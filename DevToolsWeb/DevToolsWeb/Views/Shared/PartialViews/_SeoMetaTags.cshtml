@@ -25,6 +25,8 @@
 <meta name="twitter:title" content="@ViewData["Title"]">
 <meta name="twitter:description" content="@ViewData["Description"]">
 <meta name="twitter:image" content="@Configuration["AppSettings:BaseUrl"]/images/@ViewData["image"]">
+@if (Model != null)
+{
 <script type="application/ld+json">
     @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
                 new
@@ -60,3 +62,4 @@
                 }
             ))
 </script>
+}

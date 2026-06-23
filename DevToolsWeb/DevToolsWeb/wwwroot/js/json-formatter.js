@@ -90,8 +90,7 @@ function updateEditorButtons() {
 // -------------------- JSON Functions --------------------
 
 function formatJson() {
-    debugger
-    try {
+   try {
         const input = editor1.getText();//JSON.stringify(editor1.get(), null, 2) ;//document.getElementById("jsonInput").value;        
         let parsed = JSON.parse(input);
         if (typeof parsed === "string") {
@@ -106,14 +105,11 @@ function formatJson() {
     updateEditorButtons();
 }
 function minifyJson() {
-    debugger
     try {
         const input = editor1.getText();//editor1.get(); //document.getElementById("jsonInput").value;
         const parsed = JSON.parse(input);
         const minified = JSON.stringify(parsed);
-       // editor.set(parsed);
-        editor.set(minified);
-        //document.getElementById("jsonInput").value = minified;
+       editor.set(minified);
         showMessage("JSON minified successfully ✅", "success", "formattermessage");
     } catch (e) {
         showMessage("Invalid JSON: " + e.message, "err", "formattermessage");
@@ -123,7 +119,6 @@ function minifyJson() {
     updateEditorButtons();
 }
 function validateJson() {
-    debugger
     const rawInput = editor1.getText();//document.getElementById("jsonInput").value;
 
     if (!rawInput.trim()) {
@@ -174,14 +169,12 @@ function replaceKeyValue(obj, key, newValue) {
 }
 
 function autoFixJson(input) {
-    debugger
     let fixed = input;
     fixed = fixed.replace(/'/g, '"'); // single → double quotes
     fixed = fixed.replace(/,(\s*[}\]])/g, '$1'); // trailing commas
     return fixed;
 }
 function fixJson() {  
-    debugger
     const input = editor1.getText(); 
     let fixedInput = autoFixJson(input);
     try {
@@ -218,7 +211,6 @@ let searchMarkers = [];
 
 // ------------------ Perform Search ------------------
 function performSearch() {
-    debugger
     const word = document.getElementById("editorFind").value.trim();
     const aceEditor = editor.aceEditor;
 

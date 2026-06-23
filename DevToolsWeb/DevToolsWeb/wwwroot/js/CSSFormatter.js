@@ -1,0 +1,210 @@
+﻿let inputEditor, outputEditor;
+require.config({
+    paths: {
+        vs: 'https://unpkg.com/monaco-editor@0.45.0/min/vs'
+    }
+});
+
+require(["vs/editor/editor.main"], function () {
+
+    inputEditor = monaco.editor.create(document.getElementById("inputEditor"), {
+        value: "",
+        language: "css",
+        theme: "vs",
+        automaticLayout: true,
+        formatOnPaste: true,
+        formatOnType: true
+    });
+
+    outputEditor = monaco.editor.create(document.getElementById("outputEditor"), {
+        value: "",
+        language: "css",
+        theme: "vs",
+        readOnly: true,
+        automaticLayout: true
+    });
+
+}, function (err) {
+    console.error("Monaco failed to load:", err);
+});
+function getInput() {
+    return inputEditor.getValue();
+}
+
+function setOutput(val, msg) {
+    outputEditor.setValue(val);
+    //document.getElementById("cssformatter").innerText = msg;
+}
+function formatCSS() {
+
+    if (!inputEditor) return;
+
+    // format input editor
+    inputEditor.getAction('editor.action.formatDocument').run();
+
+    // sync to output after formatting
+    setTimeout(() => {
+        if (outputEditor) {
+            outputEditor.setValue(inputEditor.getValue());
+        }
+    }, 200);
+    showMessage("Formatted + synced to output ✅", "success", "cssformatter");
+    //document.getElementById("cssformatter").innerText = "Formatted + synced to output ✅";
+}
+function downloadCSS() {
+
+    let css = outputEditor.getValue() || inputEditor.getValue();   
+    downloadOutput("text/css", css);
+    //let blob = new Blob([css], { type: "text/css" });
+    //let url = URL.createObjectURL(blob);
+
+    //let a = document.createElement("a");
+    //a.href = url;
+    //a.download = "styles.css";
+    //a.click();
+
+    //URL.revokeObjectURL(url);
+
+    //document.getElementById("cssformatter").innerText = "Download started ✅";
+}
+
+
+    // ✅ MINIFY
+function minifyCSS() {
+    let css = getInput();
+
+    let result = css
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/\s+/g, " ")
+        .replace(/\s*{\s*/g, "{")
+        .replace(/\s*}\s*/g, "}")
+        .replace(/\s*;\s*/g, ";")
+        .replace(/\s*:\s*/g, ":")
+        .trim();
+
+    setOutput(result, "Minified ✅");
+    showMessage("Minified ✅", "success", "cssformatter");
+}
+
+    // ✅ BEAUTIFY
+function beautifyCSS() {
+    let css = getInput();
+
+    let formatted = css
+        .replace(/}/g, "}\n")
+        .replace(/{/g, "{\n  ")
+        .replace(/;/g, ";\n  ")
+        .replace(/\n\s*\n/g, "\n");
+
+    setOutput(formatted, "Beautified ✅");
+    showMessage("Beautified ✅", "success", "cssformatter");
+}
+    // ✅ VALIDATE (basic)
+function validateCSS() {
+
+    let css = inputEditor.getValue();
+
+    if (!css || !css.trim()) {
+        showMessage("No CSS provided ❌", "err", "cssformatter");
+        return;
+    }
+
+    let open = (css.match(/{/g) || []).length;
+    let close = (css.match(/}/g) || []).length;
+
+    if (open === 0 && close === 0) {
+        showMessage("Validation Failed ❌ - No CSS blocks found", "err", "cssformatter");
+        return;
+    }
+
+    if (open !== close) {
+        showMessage("Validation Failed ❌ - Unmatched braces", "err", "cssformatter");
+        return;
+    }
+
+    showMessage("CSS looks valid ✅", "success", "cssformatter");
+}
+
+    // ✅ AUTO PREFIX (basic demo)
+
+function autoPrefix() {
+
+    let css = inputEditor.getValue();
+
+    if (!css.trim()) {
+        showMessage("No CSS provided ❌", "err", "cssformatter");
+        return;
+    }
+
+    const prefixMap = {
+        "transform": ["-webkit-", "-ms-"],
+        "transition": ["-webkit-"],
+        "box-shadow": ["-webkit-"],
+        "user-select": ["-webkit-", "-moz-", "-ms-"],
+        "animation": ["-webkit-"],
+        "flex": ["-webkit-", "-ms-"],
+        "flex-direction": ["-webkit-", "-ms-"],
+        "justify-content": ["-webkit-", "-ms-"],
+        "align-items": ["-webkit-", "-ms-"],
+        "appearance": ["-webkit-", "-moz-"],
+        "backdrop-filter": ["-webkit-"]
+    };
+
+    let lines = css.split("\n");
+    let outputLines = [];
+
+    let insideBlock = false;
+
+    for (let line of lines) {
+
+        let trimmed = line.trim();
+
+        // Track blocks safely
+        if (trimmed.includes("{")) insideBlock = true;
+        if (trimmed.includes("}")) insideBlock = false;
+
+        // Always keep structure lines
+        if (!insideBlock || !trimmed.includes(":")) {
+            outputLines.push(line);
+            continue;
+        }
+
+        let prop = trimmed.split(":")[0].trim();
+        let value = trimmed.split(":")[1]?.replace(";", "").trim();
+
+        // skip already prefixed
+        if (prop.startsWith("-")) {
+            outputLines.push(line);
+            continue;
+        }
+
+        // add prefixes FIRST
+        if (prefixMap[prop]) {
+            prefixMap[prop].forEach(prefix => {
+                outputLines.push(`    ${prefix}${prop}: ${value};`);
+            });
+        }
+
+        // original line
+        outputLines.push(line);
+    }
+
+    // 🔥 OUTPUT goes to output editor (NOT input)
+    outputEditor.setValue(outputLines.join("\n"));
+
+    showMessage("Auto Prefix Applied → Output Ready ✅", "success", "cssformatter");
+}
+
+
+  
+    // ✅ COPY
+function copyOutput() {
+    navigator.clipboard.writeText(outputEditor.getValue());
+}
+
+    // ✅ CLEAR
+function clearAll() {
+    inputEditor.setValue("");
+    outputEditor.setValue("");
+    document.getElementById("cssformatter").innerText = "";
+}

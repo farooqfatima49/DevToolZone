@@ -1,8 +1,36 @@
 ﻿@{
     ViewData["Title"] = "Frequently Asked Questions - DevToolsWorld";
+    var faqs = new List<dynamic>
+    {
+     new { Question = "What is DevToolsWorld?", Answer = "DevToolsWorld is a free online platform that provides a collection of developer and utility tools such as JSON Formatter, Base64 Encoder/Decoder, Zakat Calculator, and more." },
+
+    new { Question = "Do I need to create an account to use the tools?", Answer = "No, all tools on DevToolsWorld are completely free to use without any signup or login required." },
+
+    new { Question = "Are these tools mobile-friendly?", Answer = "Yes, all tools are fully responsive and work smoothly on mobile devices, tablets, and desktops." },
+
+    new { Question = "Which tools are available on DevToolsWorld?", Answer = "We offer tools like JSON Formatter & Validator, Base64 Encoder/Decoder, EMI Calculator, Zakat Calculator, and many more utilities for developers and general users." },
+
+    new { Question = "How accurate are the calculators on this website?", Answer = "Our calculators are built using standard formulas and provide highly accurate results. However, they should be used for estimation purposes only." },
+
+    new { Question = "Will more tools be added in the future?", Answer = "Yes, we are continuously working on adding new tools and improving existing ones based on user feedback." },
+
+    new { Question = "Can I suggest a new tool or feature?", Answer = "Absolutely! We welcome user feedback and suggestions to improve DevToolsWorld and add more useful tools." },
+
+    new { Question = "Is DevToolsWorld fast and secure?", Answer = "Yes, the platform is optimized for speed and security, ensuring a smooth and safe user experience." },
+
+    new { Question = "Does DevToolsWorld store any user data?", Answer = "No, we do not store or track your input data. Most tools process data directly in your browser for maximum privacy." },
+     new { Question = "Is the JSON Formatter free to use?", Answer = "Yes, our JSON Formatter is completely free and allows you to validate, beautify, and minify JSON instantly." },
+
+    new { Question = "How does the JSON Comparer work?", Answer = "The JSON Comparer allows you to compare two JSON files side by side and highlights the exact differences between them." },
+
+    new { Question = "Can I convert JSON to C# or TypeScript?", Answer = "Yes, our JSON Converter tool lets you generate C# classes, SQL table schema, and TypeScript interfaces from JSON instantly." },
+
+    new { Question = "Is my data secure?", Answer = "Yes, all tools run in your browser and we do not store your JSON data on our servers." }
+
+};
 }
 
-<section class="page-bg">
+<section>
     <div class="glass-card faq-card">
         <h1>Frequently Asked Questions</h1>
         <p class="subtitle">Find answers to the most common questions about our tools and services.</p>
@@ -178,77 +206,17 @@
         });
     });
 </script>
+
 @section HeadContent {
-     @inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" ,
+             view-data='new ViewDataDictionary(ViewData)
+         {
+             ["Title"] = "Frequently Asked Questions - JSON Tools, Converter & Comparer Help",
+             ["Description"] = "Find answers to frequently asked questions about our JSON Formatter, JSON Comparer, JSON Converter and other free online developer tools.",
+             ["keywords"] = "DevToolsWorld FAQ, JSON Formatter Help, JSON Comparer Questions, JSON Converter Support, Online Developer Tools FAQ",
+             ["image"]="json-formatter-preview.png"
+     }' />
+    
 
-    @{
-        var baseUrl = Configuration["AppSettings:BaseUrl"];
-
-        var fullUrl = $"{baseUrl}{Context.Request.Path}";
-    }
-    <!-- Primary Meta Tags -->
-    <meta name="title" content="FAQ - DevToolsWorld | JSON Tools, Converter & Comparer Help">
-    <meta name="description" content="Find answers to frequently asked questions about our JSON Formatter, JSON Comparer, JSON Converter and other free online developer tools.">
-    <meta name="keywords" content="DevToolsWorld FAQ, JSON Formatter Help, JSON Comparer Questions, JSON Converter Support, Online Developer Tools FAQ">
-    <meta name="author" content="DevToolsWorld">
-    <meta name="robots" content="index, follow">
-
-    <!-- Canonical -->
-    <link rel="canonical" href="@fullUrl" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Frequently Asked Questions - DevToolsWorld">
-    <meta property="og:description" content="Get answers about our JSON Formatter, Comparer, Converter and other free developer tools.">
-    <meta property="og:url" content="@fullUrl">
-   @*  <meta property="og:image" content="https://yourdomain.com/images/faq-preview.jpg"> *@
-    <meta property="og:site_name" content="DevToolsWorld">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="DevToolsWorld FAQ">
-    <meta name="twitter:description" content="Common questions about our free JSON tools and developer utilities.">
-   @*  <meta name="twitter:image" content="https://yourdomain.com/images/faq-preview.jpg"> *@
-
-    <!-- FAQ Structured Data (Rich Snippets) -->
-    <script type="application/ld+json">
-        {
-            "@@context": "https://schema.org",
-            "@@type": "FAQPage",
-            "mainEntity": [
-                {
-                    "@@type": "Question",
-                    "name": "Is the JSON Formatter free to use?",
-                    "acceptedAnswer": {
-                        "@@type": "Answer",
-                        "text": "Yes, our JSON Formatter is completely free and allows you to validate, beautify, and minify JSON instantly."
-                    }
-                },
-                {
-                    "@@type": "Question",
-                    "name": "How does the JSON Comparer work?",
-                    "acceptedAnswer": {
-                        "@@type": "Answer",
-                        "text": "The JSON Comparer allows you to compare two JSON files side by side and highlights the exact differences between them."
-                    }
-                },
-                {
-                    "@@type": "Question",
-                    "name": "Can I convert JSON to C# or TypeScript?",
-                    "acceptedAnswer": {
-                        "@@type": "Answer",
-                        "text": "Yes, our JSON Converter tool lets you generate C# classes, SQL table schema, and TypeScript interfaces from JSON instantly."
-                    }
-                },
-                {
-                    "@@type": "Question",
-                    "name": "Is my data secure?",
-                    "acceptedAnswer": {
-                        "@@type": "Answer",
-                        "text": "Yes, all tools run in your browser and we do not store your JSON data on our servers."
-                    }
-                }
-            ]
-        }
-    </script>
+    
 }

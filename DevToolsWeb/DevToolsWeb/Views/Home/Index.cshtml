@@ -1,7 +1,7 @@
 ﻿@{
     ViewData["Title"] = "Home Page";
 }
-
+<div style="display: block; width: 100%;">
 <section class="hero">
     <div class="hero-content">
         <h1>All Your Online Tools in One Place</h1>
@@ -18,22 +18,31 @@
 
         <!-- JSON Formatter -->
         <div class="card">
+            <h3>API Request Builder</h3>
+            <p>
+                Generate
+                Fetch, Axios, cURL, C#, Python, PHP, Java and Go code.
+            </p>
+            <a href="/api-builder" class="btn btn-light">Open Tool</a>
+        </div>
+        <div class="card">
             <h3>JSON Formatter</h3>
             <p>Format, minify, validate and fix your JSON instantly.</p>
             <a href="/json-formatter" class="btn btn-light">Open Tool</a>
         </div>
 
         <div class="card">
-            <h3>Json Comparer</h3>
-            <p>Compare two JSON objects online.</p>
-            <a href="/json-comparer" class="btn btn-light">Open Tool</a>
+            <h3>CSS Formatter</h3>
+            <p>Format, minify and validate CSS instantly</p>
+            <a href="/css-formatter" class="btn btn-light">Open Tool</a>
         </div>
+       
         <!-- JSON Converter -->
-        <div class="card">
+        @* <div class="card">
             <h3>Json Converter</h3>
             <p>Convert JSON into C#, TypeScript, SQL and more instantly.</p>
             <a href="/json-converter" class="btn btn-light">Open Tool</a>
-        </div>
+        </div> *@
 
         <div class="card">
             <h3>Base64 Encoder / Decoder</h3>
@@ -51,6 +60,7 @@
 <div style="text-align:center; margin-top:25px; color: #ffffff;">
     <p>Looking for more tools?</p>
     <a href="/tools" class="btn btn-primary">Explore All Tools</a>
+</div>
 </div>
 @section HeadContent {
     @inject Microsoft.Extensions.Configuration.IConfiguration Configuration

@@ -1,0 +1,188 @@
+﻿@{
+    ViewData["Title"] = "Box Shadow Generator - DevToolsWorld";
+    var faqs = new List<dynamic>
+{
+    new {
+        Question = "What is a Box Shadow Generator?",
+        Answer = "A Box Shadow Generator is an online tool that helps you create CSS box-shadow effects visually without writing code manually. You can adjust values like blur, spread, color, and position to get the perfect shadow."
+    },
+    new {
+        Question = "How does the Box Shadow Generator work?",
+        Answer = "It provides sliders and input fields to customize shadow properties. As you adjust the settings, the tool generates real-time CSS code that you can copy and use in your project."
+    },
+    new {
+        Question = "What CSS properties are used for box shadow?",
+        Answer = "The box-shadow property includes horizontal offset, vertical offset, blur radius, spread radius, color, and inset option to control inner shadows."
+    },
+    new {
+        Question = "Can I use multiple shadows in one element?",
+        Answer = "Yes, CSS allows multiple shadows by separating them with commas. You can stack different shadows to create more advanced visual effects."
+    },
+    new {
+        Question = "Is the generated CSS compatible with all browsers?",
+        Answer = "Yes, box-shadow is widely supported in all modern browsers including Chrome, Firefox, Edge, and Safari without needing vendor prefixes."
+    },
+    new {
+        Question = "Can I copy the generated CSS code?",
+        Answer = "Yes, the tool provides a copy button so you can easily copy the generated CSS code and use it directly in your project."
+    }
+};
+}
+
+<div>
+    <div class="glass-card">
+        <!-- Header -->
+        <h1>Box Shadow Generator</h1>
+        <p class="subtitle">Create professional CSS shadows with presets & live preview</p>
+
+        <div class="editor-card">
+            <div class="row g-4">
+                <!-- CONTROLS -->
+                <div class="col-md-4">
+
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+
+                            <label for="applyPreset">Preset Shadows</label>
+
+                            <div class="d-grid gap-2 mb-3">
+                                <button class="btn btn-primary" id="applyPreset" onclick="applyPreset('soft')">Soft Shadow</button>
+                                <button class="btn btn-success btn-sm" onclick="applyPreset('strong')">Strong Shadow</button>
+                                <button class="btn btn-dark btn-sm" onclick="applyPreset('floating')">Floating Card</button>
+                                <button class="btn btn-secondary btn-sm" onclick="applyPreset('neumorphismLight')">Neumorphism Light</button>
+                            </div>
+
+                            <label class="form-label" for="xOffset">Horizontal Offset (X)</label>
+                            <input type="range" min="-50" max="50" value="0" class="form-range" id="xOffset" oninput="updateShadow()">
+
+                            <label class="form-label mt-2" for="yOffset">Vertical Offset (Y)</label>
+                            <input type="range" min="-50" max="50" value="4" class="form-range" id="yOffset" oninput="updateShadow()">
+
+                            <label class="form-label mt-2" for="blur">Blur</label>
+                            <input type="range" min="0" max="100" value="10" class="form-range" id="blur" oninput="updateShadow()">
+
+                            <label class="form-label mt-2" for="spread">Spread</label>
+                            <input type="range" min="-50" max="50" value="0" class="form-range" id="spread" oninput="updateShadow()">
+
+                            <label class="form-label mt-2" for="opacity">Opacity</label>
+                            <input type="range" min="0" max="1" step="0.05" value="0.2" class="form-range" id="opacity" oninput="updateShadow()">
+
+                            <label class="form-label mt-2" for="color">Color</label>
+                            <input type="color" class="form-control form-control-color" id="color" value="#000000" oninput="updateShadow()">
+
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" type="checkbox" id="inset" onchange="updateShadow()">
+                                <label class="form-check-label" for="inset">Inset Shadow</label>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="col-md-8">
+
+                    <!-- PREVIEW BOX -->
+                    <div class="card card-panel shadow-sm mb-3">
+                        <label for="previewBox">Live Preview</label>
+
+                        <div class="card-body d-flex justify-content-center align-items-center" style="height: 320px;">
+                            <div id="previewBox" class="preview-box">
+                                Preview Box
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OUTPUT BOX -->
+                    <div class="card shadow-sm">
+
+                        <div class="card-header card-panel  d-flex justify-content-between align-items-center">
+                            <label for="outputCSS">
+                                Generated CSS
+                            </label>
+
+                        </div>
+
+                        <div class="card-body">
+                            <textarea id="outputCSS" class="form-control" rows="4" readonly></textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+        <div class="button-group">
+            <button class="btn btn-sm btn-primary" onclick="copyCSS()">Copy</button>
+            </div>
+
+        <p id="boxgenerator" class="message" role="status" aria-live="polite"></p>
+        <section class="seo-content">
+            <h2>About CSS Box Shadow Generator</h2>
+            <p>
+                Our online Box Shadow Generator helps developers and designers create beautiful shadow effects for web elements without writing CSS manually.
+                You can visually adjust shadow properties like offset, blur, spread, color, and inset to instantly generate ready-to-use CSS code.
+                This tool is perfect for modern UI design, giving you full control over depth and elevation effects.
+            </p>
+
+            <h2>How to Use the Box Shadow Generator</h2>
+            <ol>
+                <li>Use the sliders or input fields to adjust shadow settings.</li>
+                <li>Set horizontal and vertical offset to control shadow position.</li>
+                <li>Adjust blur and spread to refine the softness and size of the shadow.</li>
+                <li>Pick a color and adjust opacity for realistic effects.</li>
+                <li>Enable inset if you want an inner shadow effect.</li>
+                <li>Copy the generated CSS code and use it in your project.</li>
+            </ol>
+
+            <h2>Benefits of Using This Box Shadow Tool</h2>
+            <ul>
+                <li>Real-time visual shadow preview</li>
+                <li>No need to write CSS manually</li>
+                <li>Generate complex shadow effects easily</li>
+                <li>Supports inset and multiple shadow styles</li>
+                <li>Copy-ready CSS output for instant use</li>
+                <li>Helps improve UI depth and modern design aesthetics</li>
+            </ul>
+
+            <h2>Why Use an Online Box Shadow Generator?</h2>
+            <p>
+                Creating perfect shadows manually in CSS can be time-consuming and requires constant tweaking.
+                An online Box Shadow Generator simplifies this process by giving you instant visual feedback and accurate CSS output.
+                It helps designers build modern, elegant, and professional-looking interfaces faster without guesswork.
+            </p>
+            <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+            <p>Check out our <a href="/css-formatter">CSS Formater</a> or <a href="/json-converter">JSON Converter</a> for easy formatting.</p>
+
+        </section>
+    </div>
+</div>
+
+<script src="~/js/boxshadow.js"></script>
+
+<style>
+    .preview-box {
+        width: 200px;
+        height: 200px;
+        background: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        transition: all 0.2s ease-in-out;
+    }
+</style>
+@section HeadContent {
+
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" ,
+             view-data='new ViewDataDictionary(ViewData)
+         {
+             ["Title"] = "Free Online Box Shadow Generator – Create CSS Shadows Instantly",
+             ["Description"] = "Create beautiful CSS box shadows with our free online Box Shadow Generator. Adjust blur, spread, color, opacity and preview in real-time. Copy clean CSS instantly.",
+             ["keywords"] = "box shadow generator, CSS box shadow generator, shadow generator CSS, box shadow tool online, CSS shadow creator, neumorphism shadow generator, CSS UI design tool, box shadow preview, generate CSS shadow",
+             ["image"] = "box-shadow-generator-preview.png"
+         }' />
+}

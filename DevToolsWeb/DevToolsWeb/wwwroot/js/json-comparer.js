@@ -43,11 +43,7 @@ function toggleButtons() {
         hasText = false;
     }
     toggleMainButtons(hasText, comparerButtons);
-    //comparerButtons.forEach(btn => {
-    //    btn.disabled = !hasText;
-    //    btn.style.opacity = hasText ? 1 : 0.5;
-    //    btn.style.cursor = hasText ? "pointer" : "not-allowed";
-    //});
+    
 }
 
 function compareJson() {    

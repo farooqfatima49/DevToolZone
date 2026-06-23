@@ -5,9 +5,7 @@
 
 <section class="tools-section">
     <h2>All Developer Tools</h2>
-
     <div class="tools-grid">
-
         <a href="/json-formatter" class="tool-card">
             <h3>JSON Formatter</h3>
             <p>Format, validate and beautify JSON instantly.</p>
@@ -51,9 +49,31 @@
             <h3>Base64 Encoder</h3>
             <p>Encode and decode Base64 strings and files.</p>
         </a>
-
+        <a href="/css-formatter" class="tool-card">
+            <h3>CSS Formatter</h3>
+            <p>Format, minify and validate CSS instantly</p>
+        </a>
+        <a href="/box-shadow-generator" class="tool-card">
+            <h3>Box Shadow Generator</h3>
+            <p>Create professional CSS shadows with presets & live preview</p>
+        </a>
         <!-- Add up to 30 tools like this -->
 
+    </div>
+    <div class="row" style="margin-top: 20px;"></div>
+    <h2>Other Tools</h2>
+   
+    <div class="tools-grid">
+        <a href="/api-builder" class="tool-card">
+            <h3>API Request Builder</h3>
+            <p>
+                Generate Fetch, Axios, cURL, C#, Python, PHP, Java and Go code.
+            </p>
+        </a>
+        <a href="zakat-calculator" class="tool-card">
+            <h3>Zakat Calculator</h3>
+            <p>Calculate your Zakat with complete asset & liability breakdown</p>
+        </a>
     </div>
 </section>
 @section HeadContent {
@@ -67,43 +87,96 @@
     <meta property="og:url" content="@fullUrl">
     <meta property="og:type" content="website">
     <meta property="og:image" content="@Configuration["AppSettings:BaseUrl"]/images/tools-preview.png">
-<script type="application/ld+json">
-    {
-      "@@context": "https://schema.org",
-          "@@type": "ItemList",
-      "name": "DevToolsWorld Online Tools",
-      "itemListElement": [
+    <script type="application/ld+json">
         {
-              "@@type": "ListItem",
-          "position": 1,
-              "url": "@Configuration["AppSettings:BaseUrl"]/json-formatter",
-          "name": "JSON Formatter"
-        },
-        {
-              "@@type": "ListItem",
-          "position": 2,
-              "url": "@Configuration["AppSettings:BaseUrl"]/json-comparer",
-          "name": "JSON Comparer"
-        },
-        {
-              "@@type": "ListItem",
-          "position": 3,
-              "url": "@Configuration["AppSettings:BaseUrl"]/json-converter",
-          "name": "JSON Converter"
-        },
-        {
-              "@@type": "ListItem",
-          "position": 4,
-              "url": "@Configuration["AppSettings:BaseUrl"]/base64-encoder-decoder",
-          "name": "Base64 Encoder Decoder"
-        },
-        {
-              "@@type": "ListItem",
-          "position": 5,
-              "url": "@Configuration["AppSettings:BaseUrl"]/javascript-obfuscator",
-          "name": "JavaScript Obfuscator"
+          "@@context": "https://schema.org",
+              "@@type": "ItemList",
+          "name": "DevToolsWorld Online Tools",
+          "itemListElement": [
+            {
+                  "@@type": "ListItem",
+              "position": 1,
+                  "url": "@Configuration["AppSettings:BaseUrl"]/json-formatter",
+              "name": "JSON Formatter"
+            },
+            {
+                  "@@type": "ListItem",
+              "position": 2,
+                  "url": "@Configuration["AppSettings:BaseUrl"]/json-comparer",
+              "name": "JSON Comparer"
+            },
+            {
+                  "@@type": "ListItem",
+              "position": 3,
+                  "url": "@Configuration["AppSettings:BaseUrl"]/json-converter",
+              "name": "JSON Converter"
+            },
+            {
+                  "@@type": "ListItem",
+              "position": 4,
+                  "url": "@Configuration["AppSettings:BaseUrl"]/base64-encoder-decoder",
+              "name": "Base64 Encoder Decoder"
+            },
+            {
+                  "@@type": "ListItem",
+              "position": 5,
+                  "url": "@Configuration["AppSettings:BaseUrl"]/javascript-obfuscator",
+              "name": "JavaScript Obfuscator"
+            },
+            {
+                    "@@type": "ListItem",
+                "position": 5,
+                        "url": "@Configuration["AppSettings:BaseUrl"]/api-builder",
+                "name": "JavaScript Obfuscator"
+            }            ,
+            {
+                "@@type": "ListItem",
+            "position": 5,
+                        "url": "@Configuration["AppSettings:BaseUrl"]/zakat-calculator",
+            "name": "JavaScript Obfuscator"
+            } ,
+            {
+                    "@@type": "ListItem",
+                "position": 5,
+                                "url": "@Configuration["AppSettings:BaseUrl"]/box-shadow-generator",
+                "name": "JavaScript Obfuscator"
+            }
+            ,
+            {
+                    "@@type": "ListItem",
+                "position": 5,
+                "url": "@Configuration["AppSettings:BaseUrl"]/css-formatter",
+                "name": "JavaScript Obfuscator"
+            }
+            ,
+            {
+                    "@@type": "ListItem",
+                "position": 5,
+                "url": "@Configuration["AppSettings:BaseUrl"]/json-to-csharp",
+                "name": "JavaScript Obfuscator"
+            }
+            ,
+            {
+                    "@@type": "ListItem",
+                "position": 5,
+                "url": "@Configuration["AppSettings:BaseUrl"]/json-to-typescript",
+                "name": "JavaScript Obfuscator"
+            }
+            ,
+            {
+                    "@@type": "ListItem",
+                "position": 5,
+                "url": "@Configuration["AppSettings:BaseUrl"]/json-to-sql",
+                "name": "JavaScript Obfuscator"
+            }
+            ,
+            {
+                    "@@type": "ListItem",
+                "position": 5,
+                "url": "@Configuration["AppSettings:BaseUrl"]/json-to-xml",
+                "name": "JavaScript Obfuscator"
+            }
+          ]
         }
-      ]
-    }
-</script>
+    </script>
 }

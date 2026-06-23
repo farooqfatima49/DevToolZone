@@ -9,5 +9,10 @@ namespace DevToolsWeb.Controllers
         {
             return View();
         }
+        [Route("blob-converter")]
+        public IActionResult BlobConverter()
+        {
+            return View();
+        }
     }
 }

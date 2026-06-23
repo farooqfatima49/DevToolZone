@@ -1,0 +1,414 @@
+﻿@{
+    ViewData["Title"] = "API Request Builder & cURL Converter - DevToolsWorld";
+    var faqs = new List<dynamic>
+{
+    new { Question = "What is an API Request Builder?", Answer = "An API Request Builder is a tool that helps developers create, test, and structure API requests visually without manually writing code. It can generate cURL, Fetch, Axios, C#, Python, and other code formats automatically." },
+
+    new { Question = "What is cURL used for in API testing?", Answer = "cURL is a command-line tool used to send HTTP requests. Developers use it to test APIs, send data, and debug endpoints quickly from terminal or convert it into code formats." },
+
+    new { Question = "How does cURL to Fetch conversion work?", Answer = "The tool parses a cURL command, extracts URL, method, headers, and body, then converts it into a JavaScript Fetch API request that can be used directly in frontend applications." },
+
+    new { Question = "Can I test APIs directly in this tool?", Answer = "Yes, the API Builder allows you to send HTTP requests directly from the browser and view real-time responses, similar to Postman." },
+
+    new { Question = "Is this tool free to use?", Answer = "Yes, the API Request Builder and cURL converter tool is completely free for developers to use without any signup or installation required." },
+
+    new { Question = "Does the tool support authentication headers?", Answer = "Yes, it supports Bearer Token, Basic Auth, and API Key authentication methods, which are automatically added to request headers." },
+
+    new { Question = "Can I export API requests to Postman?", Answer = "Yes, you can export generated requests as a Postman Collection (v2.1 format) and import them directly into Postman." },
+
+    new { Question = "What programming languages are supported for code generation?", Answer = "The tool supports multiple languages including JavaScript Fetch, Axios, C#, Python Requests, PHP cURL, and Go HTTP client." },
+
+    new { Question = "Is my API data stored on the server?", Answer = "No, all API requests are processed in your browser or temporarily during testing. No sensitive data is stored permanently on the server." },
+
+    new { Question = "Why is cURL conversion useful for developers?", Answer = "It saves time by converting complex API requests into ready-to-use code instantly, reducing manual errors and improving productivity during development and debugging." }
+};
+}
+
+<link rel="stylesheet" href="~/css/api-builder.css" />
+<div>
+    <div class="glass-card">
+        <h1>API Request Builder & cURL Converter</h1>
+        <p class="subtitle">
+            Build API requests visually and instantly generate
+            Fetch, Axios, cURL, C#, Python, PHP, Java and Go code.
+        </p>
+        <div class="">
+
+
+            <div class="builder-grid">
+
+                <!-- LEFT PANEL -->
+
+                <div class="builder-panel">
+                    <button id="openCurlModalBtn" class="primary-btn">
+                        Import cURL
+                    </button>
+                    <div class="card">
+
+                        <h3>Authentication</h3>
+
+                        <div class="form-group">
+
+                            <label>Auth Type</label>
+
+                            <select id="authType">
+                                <option value="none">None</option>
+                                <option value="bearer">Bearer Token</option>
+                                <option value="basic">Basic Auth</option>
+                                <option value="apikey">API Key</option>
+                            </select>
+
+                        </div>
+
+                        <div id="authContainer">
+                        </div>
+
+                    </div>
+
+                    @*  <div class="card">
+
+                    <div class="section-header">
+
+                    <h3>Import cURL</h3>
+
+                    <button id="parseCurlBtn">
+                    Import
+                    </button>
+
+                    </div>
+
+                    <textarea id="curlInput"
+                    rows="8"
+                    placeholder='Paste your cURL command here...'></textarea>
+
+                    </div> *@
+
+                    <div class="card">
+
+                        <h3>Request Builder</h3>
+
+                        <div class="form-group">
+
+                            <label>Method</label>
+
+                            <select id="httpMethod">
+
+                                <option>GET</option>
+                                <option>POST</option>
+                                <option>PUT</option>
+                                <option>PATCH</option>
+                                <option>DELETE</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Request URL</label>
+
+                            <input id="requestUrl"
+                                   type="text"
+                                   placeholder="https://api.example.com/users" />
+
+                        </div>
+
+                    </div>
+
+                    <!-- HEADERS -->
+
+                    <div class="card">
+
+                        <div class="section-header">
+
+                            <h3>Headers</h3>
+
+                            <button id="addHeaderBtn">
+                                + Add Header
+                            </button>
+
+                        </div>
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Key</th>
+                                    <th>Value</th>
+                                    <th></th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="headersBody">
+
+                                <tr>
+
+                                    <td>
+                                        <input class="header-key" />
+                                    </td>
+
+                                    <td>
+                                        <input class="header-value" />
+                                    </td>
+
+                                    <td>
+                                        <button class="remove-btn">
+                                            ✕
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- QUERY PARAMS -->
+
+                    <div class="card">
+
+                        <div class="section-header">
+
+                            <h3>Query Parameters</h3>
+
+                            <button id="addQueryBtn">
+                                + Add Parameter
+                            </button>
+
+                        </div>
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Key</th>
+                                    <th>Value</th>
+                                    <th></th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="queryBody">
+
+                                <tr>
+
+                                    <td>
+                                        <input class="query-key" />
+                                    </td>
+
+                                    <td>
+                                        <input class="query-value" />
+                                    </td>
+
+                                    <td>
+                                        <button class="remove-btn">
+                                            ✕
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- BODY -->
+
+                    <div class="card">
+
+                        <h3>Request Body</h3>
+
+                        <textarea id="requestBody"
+                                  rows="14"
+                                  placeholder='{
+  "name": "John"
+}'></textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT PANEL -->
+
+                <div class="preview-panel">
+
+                    <div class="card">
+
+                        <div class="tab-container">
+
+                            <button class="tab active" data-type="fetch">Fetch</button>
+                            <button class="tab" data-type="axios">Axios</button>
+                            <button class="tab" data-type="curl">cURL</button>
+                            <button class="tab" data-type="csharp">C#</button>
+                            <button class="tab" data-type="python">Python</button>
+                            <button class="tab" data-type="php">PHP</button>
+                            <button class="tab" data-type="go">Go</button>
+
+                        </div>
+
+                        <textarea id="generatedCode"
+                                  rows="30"
+                                  readonly></textarea>
+
+                        <div class="action-bar">
+
+                            <button class="copy-btn">
+                                Copy
+                            </button>
+
+                            <button class="download-btn">
+                                Download
+                            </button>
+                            <button id="clearStorageBtn">
+                                Clear
+                            </button>
+                            @*  <button id="showHistoryBtn">
+                            History
+                            </button> *@
+                            @*  <button id="saveFavoriteBtn">
+                            Favorite
+                            </button> *@
+                            <button id="generateShareBtn">
+                                Share
+                            </button>
+                            <button id="postmanBtn">
+                                Postman
+                            </button>
+                            <button id="swaggerBtn">
+                                OpenAPI
+                            </button>
+                            <button id="sendRequestBtn">
+                                Send
+                            </button>
+                        </div>
+
+                    </div>
+                    <div id="responseCard" class="card response-card" style="display:none;">
+
+                        <div class="response-header">
+                            <h3>Response</h3>
+                            <span id="responseStatus">Ready</span>
+                        </div>
+
+                        <textarea id="responseOutput" rows="15" readonly></textarea>
+
+                    </div>
+                </div>
+
+
+
+            </div>
+            <section class="seo-content">
+
+                <h2>Features of Our API Request Builder</h2>
+                <ul>
+                    <li>Convert <strong>cURL commands into Fetch, Axios, C#, Python, PHP, and Go code</strong> instantly.</li>
+                    <li>Built-in <strong>API testing tool</strong> to send requests and view real-time responses.</li>
+                    <li>Supports <strong>GET, POST, PUT, PATCH, DELETE</strong> HTTP methods.</li>
+                    <li>Automatically parses <strong>headers, authentication, and request body</strong> from cURL.</li>
+                    <li>Supports <strong>Bearer Token, Basic Auth, and API Key authentication</strong>.</li>
+                    <li>Export requests directly to <strong>Postman Collection (v2.1)</strong>.</li>
+                    <li>Generate <strong>OpenAPI (Swagger) specifications</strong> from requests.</li>
+                    <li>Share API requests using a <strong>unique shareable URL</strong>.</li>
+                    <li>Works completely in-browser with a <strong>fast, lightweight, and secure interface</strong>.</li>
+                </ul>
+
+                <!-- Benefits Section -->
+                <h2>Why Use This API Request Builder?</h2>
+                <ol>
+                    <li>Convert cURL into ready-to-use code instantly without manual effort.</li>
+                    <li>Test APIs directly in the browser without needing Postman or external tools.</li>
+                    <li>Reduce errors while writing API requests in multiple programming languages.</li>
+                    <li>Improve developer productivity during API development and debugging.</li>
+                    <li>Quickly analyze API responses with real-time response viewer.</li>
+                    <li>One tool replaces multiple utilities like converters, testers, and exporters.</li>
+                </ol>
+
+                <!-- Instructions Section -->
+                <h2>How to Use the API Request Builder</h2>
+                <p>
+                    1. Paste your cURL command or build a request manually.<br>
+                    2. Select HTTP method (GET, POST, PUT, DELETE, etc.).<br>
+                    3. Add headers, authentication, and request body if required.<br>
+                    4. Click <strong>Send Request</strong> to test the API instantly.<br>
+                    5. Copy generated code or export it to Postman or OpenAPI format.
+                </p>
+
+                <!-- Who Can Benefit Section -->
+                <h2>Who Should Use This API Builder?</h2>
+                <ul>
+                    <li>Frontend developers working with APIs and integrations</li>
+                    <li>Backend developers testing and debugging endpoints</li>
+                    <li>Full-stack developers switching between multiple API formats</li>
+                    <li>QA engineers testing REST APIs quickly</li>
+                    <li>Students and beginners learning API development</li>
+                </ul>
+
+                <!-- FAQ Section -->
+                <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+
+                <!-- Internal Links -->
+                <p>
+                    Explore more tools like our
+                    <a href="/box-shadow-generator">Box Shadow Generator</a> or
+                    <a href="/base64-encoder-decoder">Base64 Encoder</a>
+                </p>
+
+            </section>
+        </div>
+    </div>
+</div>
+<div id="curlModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h3>Import cURL</h3>
+
+            <span id="closeCurlModal"
+                  class="close">
+                ✕
+            </span>
+
+        </div>
+
+        <textarea id="curlInput"
+                  placeholder="Paste your cURL here...">
+        </textarea>
+
+        <div class="modal-actions">
+
+            <button id="parseCurlBtn">
+                Import
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="~/js/generators.js"></script>
+<script src="~/js/curl-parser.js"></script>
+<script src="~/js/api-builder.js"></script>
+@section HeadContent {
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs"
+             view-data='new ViewDataDictionary(ViewData)
+         {
+             ["Title"] = "Free API Request Builder & cURL Converter Online - Generate Fetch, Axios, C#, Python Code Instantly",
+             ["Description"] = "Convert cURL to Fetch, Axios, C#, Python, PHP, and Go instantly. Test APIs online, send HTTP requests, export Postman collections, and generate OpenAPI specs with our free API Request Builder.",
+             ["keywords"] = "API Request Builder, cURL to Fetch, cURL to Axios, API testing tool, Postman alternative, OpenAPI generator, REST API tester online, cURL converter, API code generator, HTTP request builder, API debugging tool",
+             ["image"] = "api-builder.png"
+         }' />
+}

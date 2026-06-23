@@ -3,7 +3,7 @@
     Layout = "_Layout"; // or your layout page
 }
 
-<section class="page-bg about-page">
+<section class="about-page">
     <div class="container">
 
         <h1>About DevToolsWorld</h1>
@@ -97,27 +97,14 @@
     }
 </script>
 @section HeadContent {
-     @inject Microsoft.Extensions.Configuration.IConfiguration Configuration
-
-    @{
-        var baseUrl = Configuration["AppSettings:BaseUrl"];
-
-        var fullUrl = $"{baseUrl}{Context.Request.Path}";
-    }
-    <meta name="description" content="Learn about DevToolsWorld, your free online toolkit for developers. Format JSON, validate data, calculate quickly, and more.">
-    <meta name="keywords" content="DevToolsWorld, developer tools, JSON formatter, online utilities, free tools, web tools">
-
-    <!-- Open Graph / Social Sharing -->
-    <meta property="og:title" content="About DevToolsWorld - Free Online Developer Tools">
-    <meta property="og:description" content="DevToolsWorld offers free online tools for developers including JSON formatter, validators, calculators and more.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="@fullUrl">
-    @* <meta property="og:image" content="https://yourdomain.com/images/seo-about.jpg"> *@
-    <meta property="og:site_name" content="DevToolsWorld">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="About DevToolsWorld - Free Online Developer Tools">
-    <meta name="twitter:description" content="DevToolsWorld offers free online tools for developers including JSON formatter, validators, calculators and more.">
-   @*  <meta name="twitter:image" content="https://yourdomain.com/images/seo-about.jpg"> *@
+    
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" ,
+             view-data='new ViewDataDictionary(ViewData)
+         {
+             ["Title"] = "About DevToolsWorld | Free Online Developer Tools",
+             ["Description"] = "Learn about DevToolsWorld, your free online toolkit for developers. Format JSON, validate data, calculate quickly, and more.",
+             ["keywords"] = "About DevToolsWorld, DevToolsWorld, developer tools, JSON formatter, online utilities, free tools, web tools",
+             ["image"]="json-formatter-preview.png"
+     }' />
 }
+    
