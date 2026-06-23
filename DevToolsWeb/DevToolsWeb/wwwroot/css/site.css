@@ -1153,9 +1153,12 @@ h5 {
         transform: translateY(-5px);
         box-shadow: 0 10px 25px rgba(0,0,0,0.15);
     }
-    .about-card p {
+    .about-card p, li {
         color: var(--text-color);
     }
+.cta-section h3, p  {
+    color: var(--text-color);
+}
 
 .cta-section {
     text-align: center;
