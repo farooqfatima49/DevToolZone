@@ -5,7 +5,7 @@
 const GOLD_NISAB_GRAMS = 87.48;
 const SILVER_NISAB_GRAMS = 612.36;
 const TOLA_TO_GRAM = 11.66;
-const USD_TO_PKR = 278; // TODO: replace with live FX API later
+var USD_TO_PKR = 278; // TODO: replace with live FX API later
 const FX_CACHE_KEY = "fx_rate_usd_pkr";
 const FX_CACHE_DURATION = 60 * 60 * 1000; // 1 hour
 

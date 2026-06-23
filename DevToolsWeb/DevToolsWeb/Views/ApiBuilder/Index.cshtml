@@ -40,7 +40,7 @@
                 <!-- LEFT PANEL -->
 
                 <div class="builder-panel">
-                    <button id="openCurlModalBtn" class="primary-btn">
+                    <button id="openCurlModalBtn" class="primary-btn btn btn-primary btn-sm">
                         Import cURL
                     </button>
                     <div class="card">
@@ -65,23 +65,7 @@
 
                     </div>
 
-                    @*  <div class="card">
-
-                    <div class="section-header">
-
-                    <h3>Import cURL</h3>
-
-                    <button id="parseCurlBtn">
-                    Import
-                    </button>
-
-                    </div>
-
-                    <textarea id="curlInput"
-                    rows="8"
-                    placeholder='Paste your cURL command here...'></textarea>
-
-                    </div> *@
+                   
 
                     <div class="card">
 
@@ -262,34 +246,34 @@
                                   readonly></textarea>
 
                         <div class="action-bar">
-
-                            <button class="copy-btn">
-                                Copy
-                            </button>
-
-                            <button class="download-btn">
-                                Download
-                            </button>
-                            <button id="clearStorageBtn">
-                                Clear
-                            </button>
                             @*  <button id="showHistoryBtn">
                             History
                             </button> *@
                             @*  <button id="saveFavoriteBtn">
                             Favorite
                             </button> *@
-                            <button id="generateShareBtn">
-                                Share
-                            </button>
-                            <button id="postmanBtn">
+                            
+                            <button id="postmanBtn" class="btn btn-postman btn-sm">
                                 Postman
                             </button>
-                            <button id="swaggerBtn">
+                            <button id="swaggerBtn" class="btn btn-openapi btn-sm">
                                 OpenAPI
                             </button>
-                            <button id="sendRequestBtn">
-                                Send
+                           
+                            <button id="sendRequestBtn" class="btn btn-primary btn-sm"  title="Hit API">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                            <button id="generateShareBtn" class="btn btn-warning btn-sm" title="Share">
+                                <i class="fa-solid fa-share"></i>
+                            </button>
+                            <button class="btn btn-copy copy-btn btn-sm" title="Copy">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+                            <button class="download-btn btn btn-success btn-sm" title="Download">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                            <button id="clearStorageBtn" class="btn btn-danger btn-sm" title="Clear">
+                                <i class="fa-solid fa-broom"></i>
                             </button>
                         </div>
 

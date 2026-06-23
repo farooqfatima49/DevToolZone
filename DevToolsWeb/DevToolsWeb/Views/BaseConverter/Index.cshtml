@@ -26,17 +26,18 @@
                 <div class="editor-box">
                     <textarea id="inputText" placeholder="Enter text or Base64 string here..."></textarea>
                     <div class="button-group" aria-label="Encoder tool actions">
+                        <span >
+                            <label class="btn btn-primary btn-sm" title="Upload File">
+                                <i class="fa-solid fa-upload"></i>
+                                <input type="file" id="encoderInput" hidden accept=".txt,.base64,.json">
+                            </label>
+                        </span>
                         <button onclick="encodeBase64()" class="btn btn-light" id="btnEncode" disabled>Encode</button>
                         <button onclick="decodeBase64()" class="btn btn-light" id="btnDecode" disabled>Decode</button>
-                        <button onclick="clearFields(0)" class="btn btn-light" id="btnClear" disabled>Clear</button>
+                        <button onclick="clearFields(0)" class="btn btn-danger btn-sm" id="btnClear" title="Clear" disabled><i class="fa-solid fa-broom"></i></button>
 
                     </div>
-                    <div class="mb-3">
-                        <label class="btn btn-light">
-                            Upload File
-                            <input type="file" id="encoderInput" hidden accept=".txt,.base64,.json">
-                        </label>
-                    </div>
+                    
                     
                 </div>
             </div>
@@ -44,14 +45,15 @@
                 <div class="editor-box">
                    <textarea id="outputText" placeholder="Result will appear here..."></textarea>
                     <div class="button-group" aria-label="JSON tool actions">
-                      
+                        <button onclick="copy()" class="btn btn-copy " id="btnCopy" title="Copy" disabled> <i class="fa-solid fa-copy"></i></button>
+
                         <div class="download-dropdown">
-                            <button class="download-btn btn btn-light" id="btnDownload" disabled>Download ▾</button>
+                            <button class="download-btn btn btn-success btn-sm" id="btnDownload" title="Download" disabled><i class="fa-solid fa-download"></i></button>
                             <div class="download-menu">
                                 <button onclick="download('txt')">TXT</button>                                
                             </div>
-                        </div><button onclick="copy()" class="btn btn-light" id="btnCopy" disabled>Copy</button>
-                        <button onclick="clearFields(1)" class="btn btn-light" id="btnOutputClear" disabled>Clear</button>
+                        </div>
+                        <button onclick="clearFields(1)" class="btn btn-danger btn-sm" id="btnOutputClear" title="Clear" disabled> <i class="fa-solid fa-broom"></i></button>
                     </div>
                 </div>
             </div>

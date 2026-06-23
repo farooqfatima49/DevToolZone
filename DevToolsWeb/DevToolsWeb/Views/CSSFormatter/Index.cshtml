@@ -45,7 +45,14 @@
                     <label for="cssInput">Input CSS</label>
                         <div class="card-body p-0">
                             <div id="inputEditor" style="height: 500px;"></div>
-                        </div>                    
+                        </div>
+                    <div class="button-group" aria-label="Tool actions">
+                        <button class="btn btn-format btn-sm" onclick="formatCSS()">Format</button>
+                        <button class="btn btn-minify btn-sm" onclick="minifyCSS()">Minify</button>
+                        <button class="btn btn-success btn-sm" onclick="beautifyCSS()">Beautify</button>
+                        <button class="btn btn-beautify btn-sm" onclick="validateCSS()">Validate</button>
+                        <button class="btn btn-fix btn-sm" onclick="autoPrefix()">Auto Prefix</button>
+                    </div>
                 </div>
             </div>
             <div class="editor-card">
@@ -57,21 +64,17 @@
                         <div class="card-body p-0">
                             <div id="outputEditor" style="height: 500px;"></div>  
                         </div>
+                    <div class="button-group" aria-label="Tool actions">
+                        <button class="btn  btn-copy btn-sm" onclick="copyOutput()" title="Copy"><i class="fa-solid fa-copy"></i></button>
+                        <button class="btn btn-success btn-sm" onclick="downloadCSS()" title="Download"><i class="fa-solid fa-download"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="clearAll()" title="Clear"><i class="fa-solid fa-broom"></i></button>
+                    </div>
                    
                 </div>
             </div>
 
         </div>
-        <div class="d-flex flex-wrap gap-2 justify-content-center mb-3">
-            <button class="btn btn-primary btn-sm" onclick="minifyCSS()">Minify</button>
-            <button class="btn btn-success btn-sm" onclick="beautifyCSS()">Beautify</button>
-            <button class="btn btn-danger btn-sm" onclick="validateCSS()">Validate</button>
-            <button class="btn btn-dark btn-sm" onclick="autoPrefix()">Auto Prefix</button>
-            <button class="btn btn-success btn-sm" onclick="formatCSS()">Format</button>
-            <button class="btn btn-dark btn-sm" onclick="downloadCSS()">Download</button>
-            <button class="btn  btn-primary btn-sm" onclick="copyOutput()">Copy</button>
-            <button class="btn btn-secondary btn-sm" onclick="clearAll()">Clear</button>
-        </div>
+       
         <p id="cssformatter" class="message" role="status" aria-live="polite"></p>
         <section class="seo-content">
             <h2>About CSS Formatter, Minifier & Auto Prefix Tool</h2>

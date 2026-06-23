@@ -13,7 +13,7 @@
     };
 }
 
-<div >
+<div>
     <div class="glass-card">
         <h1>Free Online JSON Formatter & Validator</h1>
         <p class="subtitle">
@@ -21,88 +21,91 @@
         </p>
 
         <div class="editor-wrapper">
-            <div class="editor-card">               
-                    <div class="editor-box">
-                        <label>Input JSON</label>
-                        <div id="jsonInput" class="editor1"></div>
-                        <div class="button-group" aria-label="JSON tool actions">
-                            <button id="btnFormat" class="btn btn-light" onclick="formatJson()" disabled>Format</button>
-                            <button id="btnMinify" class="btn btn-light" onclick="minifyJson()" disabled>Minify</button>
-                            <button id="btnValidate" class="btn btn-light" onclick="validateJson()" disabled>Validate</button>
-                            <button id="btnFix" class="btn btn-light" onclick="fixJson()" disabled>Fix Json</button>
-
-                        </div>
-                        <div class="mb-3">
-                            <label class="btn btn-light">
-                                Upload JSON File
+            <div class="editor-card">
+                <div class="editor-box">
+                    <label>Input JSON</label>
+                    <div id="jsonInput" class="editor1"></div>
+                    <div class="button-group" aria-label="JSON tool actions">
+                        <span>
+                            <label class="btn btn-primary " title="Upload JSON File">
+                                <i class="fa-solid fa-upload"></i>
                                 <input type="file" id="jsonFileInput" hidden accept=".json">
                             </label>
-                        </div>
-                    </div>                
+                        </span>
+                        <button id="btnFormat" class="btn btn-format btn-sm" onclick="formatJson()" disabled>Format</button>
+                        <button id="btnMinify" class="btn btn-minify btn-sm" onclick="minifyJson()" disabled>Minify</button>
+                        <button id="btnValidate" class="btn btn-beautify btn-sm" onclick="validateJson()" disabled>Validate</button>
+                        <button id="btnFix" class="btn btn-fix btn-sm" onclick="fixJson()" disabled>Fix</button>
+
+                    </div>
+
+                </div>
             </div>
-            <div class="editor-card"> 
-                    <div class="editor-box">
-                        <label>Formatted Output</label>
-                        <div id="jsonOutput" class="editor"></div>
-                        <div id="editorFindBar" class="editor-find-bar hidden">
+            <div class="editor-card">
+                <div class="editor-box">
+                    <label>Formatted Output</label>
+                    <div id="jsonOutput" class="editor"></div>
+                    <div id="editorFindBar" class="editor-find-bar hidden">
 
-                            <!-- Find Section -->
-                            <button onclick="closeFindBar()" class="icon-btn close-btn" title="Close">
-                                <i class="fa fa-times"></i>
-                            </button>
-                            <div class="editor-card">
-                                <div class="find-group">
-                                    <div class="input-wrapper">
-                                        <input type="text" id="editorFind" placeholder="Find..." autocomplete="off" />
-                                        <button id="searchBtn" class="icon-btn search-btn" title="Search">
-                                            <i class="fa fa-search"></i>
-                                        </button>
-                                    </div>
-
-                                    <button onclick="findPrev()" class="icon-btn nav-btn" title="Previous">
-                                        <i class="fa fa-chevron-up"></i>
+                        <!-- Find Section -->
+                        <button onclick="closeFindBar()" class="icon-btn close-btn" title="Close">
+                            <i class="fa fa-times"></i>
+                        </button>
+                        <div class="editor-card">
+                            <div class="find-group">
+                                <div class="input-wrapper">
+                                    <input type="text" id="editorFind" placeholder="Find..." autocomplete="off" />
+                                    <button id="searchBtn" class="icon-btn search-btn" title="Search">
+                                        <i class="fa fa-search"></i>
                                     </button>
-                                    <button onclick="findNext()" class="icon-btn nav-btn" title="Next">
-                                        <i class="fa fa-chevron-down"></i>
-                                    </button>
-
-                                    <span id="matchCount" class="match-counter">0 / 0</span>
-
-
                                 </div>
 
-                                <!-- Replace Section -->
-                                <div class="replace-group" id="replaceGroup">
-                                    <div class="input-wrapper">
-                                        <input type="text" id="editorReplace" placeholder="Replace..." />
-                                        <div class="dropdown">
-                                            <button class="btn-light btn-dropdown">Actions <i class="fa fa-caret-down"></i></button>
-                                            <div class="dropdown-content">
-                                                <a href="#" onclick="replaceCurrent()">Replace</a>
-                                                <a href="#" onclick="replaceAll()">Replace All</a>
-                                                <a href="#" onclick="replaceKeyValue()">Replace Key-Value</a>
-                                            </div>
+                                <button onclick="findPrev()" class="icon-btn nav-btn" title="Previous">
+                                    <i class="fa fa-chevron-up"></i>
+                                </button>
+                                <button onclick="findNext()" class="icon-btn nav-btn" title="Next">
+                                    <i class="fa fa-chevron-down"></i>
+                                </button>
+
+                                <span id="matchCount" class="match-counter">0 / 0</span>
+
+
+                            </div>
+
+                            <!-- Replace Section -->
+                            <div class="replace-group" id="replaceGroup">
+                                <div class="input-wrapper">
+                                    <input type="text" id="editorReplace" placeholder="Replace..." />
+                                    <div class="dropdown">
+                                        <button class="btn-light btn-dropdown">Actions <i class="fa fa-caret-down"></i></button>
+                                        <div class="dropdown-content">
+                                            <a href="#" onclick="replaceCurrent()">Replace</a>
+                                            <a href="#" onclick="replaceAll()">Replace All</a>
+                                            <a href="#" onclick="replaceKeyValue()">Replace Key-Value</a>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-
                         </div>
-                        <div class="button-group" aria-label="JSON tool actions">
-                            <div class="download-dropdown">
-                                <button class="download-btn btn btn-light" id="btnDownload" disabled>Download ▾</button>
 
-                                <div class="download-menu" disabled>
-                                    <button onclick="download('txt')">TXT</button>
-                                    <button onclick="download('json')">JSON</button>
+                    </div>
+                    <div class="button-group" aria-label="JSON tool actions">
+                        <button id="btnExpand" class="btn btn-light btn-sm" disabled>Expand</button>
+                        <button id="btnCopy" class="btn btn-copy btn-sm" onclick="copyOutput()" title="Copy" disabled> <i class="fa-solid fa-copy"></i></button>
+                        <div class="download-dropdown">
+                            <button class="download-btn btn btn-success btn-sm" id="btnDownload" title="Download" disabled>  <i class="fa-solid fa-download"></i> </button>
 
-                                </div>
+                            <div class="download-menu" disabled>
+                                <button onclick="download('txt')">TXT</button>
+                                <button onclick="download('json')">JSON</button>
+
                             </div>
-                            <button id="btnClear" class="btn btn-light" onclick="clearFields()" disabled>Clear</button>
-                            <button id="btnCopy" class="btn btn-light" onclick="copyOutput()" disabled>Copy</button>
-                            <button id="btnExpand" class="btn btn-light" disabled>Expand</button>
                         </div>
-                    </div>               
+                        <button id="btnClear" class="btn btn-danger btn-sm" onclick="clearFields()" title="Clear" disabled> <i class="fa-solid fa-broom"></i></button>
+
+
+                    </div>
+                </div>
             </div>
 
         </div>
@@ -130,7 +133,7 @@
                 <li>No data is stored on the server</li>
                 <li>Works on all modern browsers and devices</li>
             </ul>
-            <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />            
+            <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
             <p>Check out our <a href="/json-comparer">JSON Comparer</a> or <a href="/json-converter">JSON Converter</a> for easy formatting.</p>
 
         </section>
@@ -140,7 +143,7 @@
 <script src="~/js/json-formatter.js"></script>
 @section HeadContent {
     <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" ,
-         view-data='new ViewDataDictionary(ViewData)
+             view-data='new ViewDataDictionary(ViewData)
          {
              ["Title"] = "Free JSON Formatter & Validator Online",
              ["Description"] = "Format, validate, beautify and minify JSON instantly with our free online JSON Formatter tool. Fast, secure, and easy-to-use JSON validator with error detection.",

@@ -45,9 +45,9 @@
                 <option value="xml">XML</option>
             </select>
 
-            <button id="convertBtn" class="btn btn-light" disabled>Convert</button>
-            <button id="clearBtn" class="btn btn-light" disabled>Clear</button>
-            <button id="copyBtn" class="btn btn-light" disabled>Copy Output</button>
+            
+            <button id="clearBtn" class="btn btn-danger btn-sm" title="Clear" disabled><i class="fa-solid fa-broom"></i></button>
+
         </div>
 
         <!-- Editors Section -->
@@ -55,15 +55,19 @@
 
             <!-- Input JSON -->
             <div class="editor-card">
-            <div class="editor-box">
+                <div class="editor-box">
                 <label>Input JSON</label>
                 <div id="jsonInput" class="editor"></div>
-                    <div class="mb-3">
-                        <label class="btn btn-light">
-                            Upload JSON File
-                            <input type="file" id="jFConverterInput" hidden accept=".json">
-                        </label>
+                    <div class="button-group" aria-label="Encoder tool actions">
+                        <span>
+                            <label class="btn btn-primary btn-sm" title="Upload JSON File">
+                                <i class="fa-solid fa-upload"></i>
+                                <input type="file" id="jFConverterInput" hidden accept=".json">
+                            </label>
+                        </span>
+                        <button id="convertBtn" class="btn btn-light btn-sm" disabled><i class="fa-solid fa-right-left"></i></button>
                     </div>
+                   
                 </div>
             </div>
             <!-- Output -->
@@ -71,14 +75,18 @@
             <div class="editor-box">
                 <label>Generated Model</label>
                 <pre id="outputEditor" class="output-editor"></pre>
-                    <div class="download-dropdown">
-                        <button class="download-btn btn btn-light" id="btnDownload" disabled>Download ▾</button>
+                    <div class="button-group" aria-label="Encoder tool actions">
+                        <button id="copyBtn" class="btn btn-copy btn-sm" title="Copy" disabled><i class="fa-solid fa-copy"></i></button>
+
+                        <div class="download-dropdown">
+                        <button class="download-btn btn btn-success btn-sm" id="btnDownload" title="Download" disabled><i class="fa-solid fa-download"></i></button>
 
                         <div class="download-menu">
                             <button onclick="download('txt')">TXT</button>
                             <button onclick="download('json')">JSON</button>
                             <button onclick="download('xml')">XML</button>
                         </div>
+                    </div>
                     </div>
             </div>
         </div>

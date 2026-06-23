@@ -36,7 +36,7 @@
         <p class="subtitle">Create professional CSS shadows with presets & live preview</p>
 
         <div class="editor-card">
-            <div class="row g-4">
+            <div class="row box-shadow g-4">
                 <!-- CONTROLS -->
                 <div class="col-md-4">
 
@@ -106,17 +106,18 @@
 
                         <div class="card-body">
                             <textarea id="outputCSS" class="form-control" rows="4" readonly></textarea>
+                            <button class="btn btn-sm btn-copy" onclick="copyCSS()"><i class="fa-solid fa-copy"></i></button>
                         </div>
-
+                       
+                           
+                        
                     </div>
 
                 </div>
 
             </div>
         </div>
-        <div class="button-group">
-            <button class="btn btn-sm btn-primary" onclick="copyCSS()">Copy</button>
-            </div>
+        
 
         <p id="boxgenerator" class="message" role="status" aria-live="polite"></p>
         <section class="seo-content">

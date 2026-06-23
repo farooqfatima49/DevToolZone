@@ -47,9 +47,9 @@
 }
 
     // COPY CSS
-function copyCSS() {
+function copyCSS() {    
+    let output = document.getElementById("outputCSS");
     CopyOutput(output)
-        let output = document.getElementById("outputCSS");
     //output.select();
     //document.execCommand("copy");
 }

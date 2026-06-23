@@ -20,7 +20,8 @@ namespace DevToolsWeb.Controllers
                 "/json-converter",
                 "/json-to-csharp","/json-to-typescript","/json-to-sql",
                 "/contact","/base64-encoder-decoder","/javascript-obfuscator"
-                ,"/about","/terms-and-conditions","/privacy-policy","/faq","/tools","/box-shadow-generator","/css-formatter"
+                ,"/about","/terms-and-conditions","/privacy-policy","/faq","/tools"
+                ,"/box-shadow-generator","/css-formatter","/api-builder","/zakat-calculator"
             };
 
             XNamespace ns = "http://www.sitemaps.org/schemas/sitemap/0.9";

@@ -23,6 +23,9 @@
         <p class="subtitle">
             Compare two JSON objects online. Highlight differences and validate JSON.
         </p>
+        <div class="text-end">
+            <button class="btn btn-danger btn-sm" onclick="clearJs()" id="btnClear" title="Clear" disabled><i class="fa-solid fa-broom"></i></button>
+        </div>
         <div class="editor-wrapper">
             <!-- Input -->
             <div class="editor-card">
@@ -31,9 +34,9 @@
                     <textarea id="jsInput" class="editor"></textarea>
 
                     <div class="button-group">
-                        <button class="btn btn-light" onclick="obfuscateJs()" id="btnObfuscate" disabled>Obfuscate</button>
-                        <button class="btn btn-light" onclick="minifyJs()" id="btnMinify" disabled>Minify</button>
-                        <button class="btn btn-light" onclick="clearJs()" id="btnClear" disabled>Clear</button>
+                        <button class="btn btn-light btn-sm" onclick="obfuscateJs()" id="btnObfuscate" disabled>Obfuscate</button>
+                        <button class="btn btn-minify btn-sm" onclick="minifyJs()" id="btnMinify" disabled>Minify</button>
+                        
                     </div>
                 </div>
             </div>
@@ -44,9 +47,9 @@
                     <label>Obfuscated Output</label>
                     <textarea id="jsOutput" class="editor"></textarea>
 
-                    <div class="button-group">
-                        <button class="btn btn-light" onclick="copyJs()" id="btnCopy" disabled>Copy</button>
-                        <button class="btn btn-light" onclick="downloadJs()" id="btnDownload" disabled>Download</button>
+                    <div class="button-group"> 
+                        <button class="btn btn-copy btn-sm" onclick="copyJs()" id="btnCopy" title="Copy" disabled><i class="fa-solid fa-copy"></i></button>
+                        <button class="btn btn-success btn-sm" onclick="downloadJs()" id="btnDownload" title="Download" disabled> <i class="fa-solid fa-download"></i></button>
                     </div>
                 </div>
             </div>

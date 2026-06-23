@@ -26,37 +26,43 @@
         <p class="subtitle">
             Compare two JSON objects online. Highlight differences and validate JSON.
         </p>
+        <div class="text-end">
+            <button onclick="clearEditors()" class="btn btn-danger btn-sm" id="btnClear" title="Clear" disabled><i class="fa-solid fa-broom"></i></button>
+        </div>
         <div class="editor-wrapper">
             <div class="editor-card">
                 <div class="editor-box">
                     <label>First JSON</label>
                     <div id="editor1" class="editor"></div>
-                    <div class="mb-3">
-                        <label class="btn btn-light">
-                            Upload JSON File
-                            <input type="file" id="jsonFileInput1" hidden accept=".json">
-                        </label>
+                    <div class="button-group">
+                        <span>
+                            <label class="btn btn-primary btn-sm" title="Upload JSON File">
+                                <i class="fa-solid fa-upload"></i>
+                                <input type="file" id="jsonFileInput1" hidden accept=".json">
+                            </label>
+                        </span>
                     </div>
+                   
                 </div>
             </div>
             <div class="editor-card">
                 <div class="editor-box">
                     <label>Second JSON</label>
                     <div id="editor2" class="editor"></div>
-                    <div class="mb-3">
-                        <label class="btn btn-light">
-                            Upload JSON File
+                    <div class="button-group">
+                    <span>
+                        <label class="btn btn-primary btn-sm" title="Upload JSON File">
+                            <i class="fa-solid fa-upload"></i>
                             <input type="file" id="jsonFileInput2" hidden accept=".json">
                         </label>
+                    </span>
+                        <button onclick="compareJson()" class="btn btn-light btn-sm" id="btnCompare" title="Compare" disabled><i class="fa-solid fa-code-compare"></i></button>
                     </div>
                 </div>
             </div>
 
         </div>
-        <div class="button-group">
-            <button onclick="compareJson()" class="btn btn-light" id="btnCompare" disabled>Compare JSONs</button>
-            <button onclick="clearEditors()" class="btn btn-light" id="btnClear" disabled>Clear</button>
-        </div>
+       
         <p id="comparermessage" class="message" role="status" aria-live="polite"></p>
         <section class="seo-content">
 

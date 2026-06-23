@@ -19,6 +19,7 @@
     --btn-devTool-light-bg-hov: #4f46e5;
     --pg-devTool-dark-bg: #1e1e1e;
     --pg-devTool-dark-col: #ddd;
+    --text-white-bg: #333
 }
 
 body.dark-mode {
@@ -34,7 +35,8 @@ body.dark-mode {
     --btn-dark-color: #f1f5f9;
     --btn-devTool-dark-bg: #6ab7ff;
     --btn-devTool-dark-col: #1e1e1e;
-    --btn-devTool-dark-bg-hov: #4e95e0
+    --btn-devTool-dark-bg-hov: #4e95e0;
+    
 }
 
 /* ================== BODY ================== */
@@ -80,7 +82,35 @@ html {
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
     transition: 0.3s ease;
 }
+.btn-format {
+    background: #3B82F6;
+    color: white;
+}
 
+.btn-minify {
+    background: #F59E0B;
+    color: white;
+}
+.btn-postman {
+    background: #FF6C37;
+    color: white;
+}
+.btn-openapi {
+    background: #85EA2D;
+    color: white;
+}
+.btn-beautify {
+    background: #10B981;
+    color: white;
+}
+
+.btn-fix {
+    background: #EF4444;
+    color: white;
+}
+.dark-mode .btn {
+    color: white;
+}
 /* ================== HEADINGS ================== */
 h1 {
     text-align: center;
@@ -173,7 +203,7 @@ input:checked + .slider {
 .card-body label {
     margin-bottom: 10px;
     font-weight: 600;
-    color: var(--text-color)
+    color: var(--text-white-bg)
 }
 .card-panel label {
     margin-bottom: 10px;
@@ -268,7 +298,7 @@ button {
 /* Dark mode buttons */
 .dark-mode .btn-light {
     background: var(--btn-devTool-dark-bg); /* lighter blue in dark mode */
-    color: var(--btn-devTool-dark-col); /* dark text for contrast */
+    /*color: var(--btn-devTool-dark-col);*/ 
 }
 
     .dark-mode .btn-light:hover {
@@ -1003,8 +1033,8 @@ seo-content {
     border-left: 4px solid #4f46e5;
     padding-left: 12px;
 }
-h5 {
-    color: #222;
+.card-body h5, .card-body h6 {
+    color: #333;
 }
 .dark-mode .resultpnl {
     color: #222;
@@ -1228,7 +1258,6 @@ h5 {
     background: rgba(255, 255, 255, 0.85);
     border-radius: 15px;
     padding: 40px;
-    max-width: 600px;
     width: 100%;
     box-shadow: 0 8px 25px rgba(0,0,0,0.1);
     backdrop-filter: blur(10px);
@@ -1283,7 +1312,7 @@ h5 {
 }
 
 .dark-mode .form-group label {
-    color: #ddd;
+    /*color: #ddd;*/
 }
 
 .dark-mode .form-group input,
@@ -1309,7 +1338,7 @@ th {
 }
 
 .download-btn {
-   background: #007bff;
+   /*background: #007bff;*/
     color: white;
     border: none;
     border-radius: 5px;
@@ -1446,7 +1475,16 @@ th {
     border-radius: 10px;
     gap: 30px; /* keep spacing */
 }
+.btn-copy {
+    background: #6F42C1;
+    color: white;
+    border: none;
+}
 
+    .btn-copy:hover {
+        background: #5b35a5;
+        color: white;
+    }
 .mega-menu:hover .mega-menu-content {
     display: flex;
 }
@@ -1582,6 +1620,9 @@ button {
     padding: 10px 18px;
     cursor: pointer;
     margin: 5px;
+}
+.box-shadow {
+    display: -webkit-box;
 }
 /* ================== RESPONSIVE ================== */
 @media (min-width: 400px) {
