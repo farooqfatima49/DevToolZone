@@ -1,5 +1,5 @@
 ﻿@{
-    ViewData["Title"] = "Box Shadow Generator - DevToolsWorld";
+    ViewData["Title"] = "Free Online CSS Box Shadow Generator";
     var faqs = new List<dynamic>
 {
     new {
@@ -32,8 +32,10 @@
 <div>
     <div class="glass-card">
         <!-- Header -->
-        <h1>Box Shadow Generator</h1>
-        <p class="subtitle">Create professional CSS shadows with presets & live preview</p>
+        <h1>Free Online CSS Box Shadow Generator – Live Preview</h1>
+        <p class="subtitle">
+            Generate custom CSS box shadows online with real-time preview. Adjust offset, blur, spread, color, opacity, and copy the CSS instantly.
+        </p>
 
         <div class="editor-card">
             <div class="row box-shadow g-4">
@@ -101,24 +103,16 @@
                             <label for="outputCSS">
                                 Generated CSS
                             </label>
-
+                            <button class="btn btn-sm btn-copy" onclick="copyCSS()"><i class="fa-solid fa-copy"></i></button>
                         </div>
 
                         <div class="card-body">
-                            <textarea id="outputCSS" class="form-control" rows="4" readonly></textarea>
-                            <button class="btn btn-sm btn-copy" onclick="copyCSS()"><i class="fa-solid fa-copy"></i></button>
-                        </div>
-                       
-                           
-                        
+                            <textarea id="outputCSS" class="form-control box-textarea" rows="4" readonly></textarea>                           
+                        </div>                        
                     </div>
-
                 </div>
-
             </div>
-        </div>
-        
-
+        </div>  
         <p id="boxgenerator" class="message" role="status" aria-live="polite"></p>
         <section class="seo-content">
             <h2>About CSS Box Shadow Generator</h2>

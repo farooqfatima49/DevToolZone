@@ -49,14 +49,14 @@ function copy() {
 
 function clearFields(bit) {
     showMessage('', '', "encodermessage");
-    if (bit == 1) {
+   // if (bit == 1) {
         document.getElementById("outputText").value = "";
         toggleOutputButtons()
-    }
-    else {
+  //  }
+  //  else {
         document.getElementById("inputText").value = "";
         toggleButtons()
-    }     
+   // }     
 }
 function download(type) {
     const output = document.getElementById("outputText").value;

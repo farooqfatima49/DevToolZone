@@ -467,7 +467,7 @@ function initCurlImport() {
                     .value;
 
             if (!curl.trim()) {
-                alert("Paste cURL first");
+                showInfo("Paste cURL first")
                 return;
             }
 
@@ -483,8 +483,8 @@ function initCurlImport() {
                     .style.display = "none";
 
             } catch {
-
-                alert("Invalid cURL");
+                showError("Invalid cURL")
+                //alert("Invalid cURL");
             }
 
         });
@@ -822,8 +822,8 @@ document
 
         navigator.clipboard
             .writeText(url);
-
-        alert("Link copied");
+        showSuccess("Link copied")
+        //alert("Link copied");
 
     });
 function loadSharedRequest() {

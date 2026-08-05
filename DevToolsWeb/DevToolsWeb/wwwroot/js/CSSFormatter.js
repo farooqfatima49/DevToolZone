@@ -23,6 +23,12 @@ require(["vs/editor/editor.main"], function () {
         readOnly: true,
         automaticLayout: true
     });
+    inputEditor.onDidChangeModelContent(() => {
+        toggleButtons();
+    });
+    outputEditor.onDidChangeModelContent(() => {
+        toggleOutputButtons();
+    });
 
 }, function (err) {
     console.error("Monaco failed to load:", err);
@@ -31,9 +37,34 @@ function getInput() {
     return inputEditor.getValue();
 }
 
-function setOutput(val, msg) {
+const btnFormat = document.getElementById("btnFormat");
+const btnValidate = document.getElementById("btnValidate");
+const btnMinify = document.getElementById("btnMinify");
+const btnBeautify = document.getElementById("btnBeautify");
+const btnPrefix = document.getElementById("btnPrefix");
+
+const textareaButtons = [btnFormat, btnValidate, btnBeautify, btnMinify, btnPrefix];
+
+const btnCopy = document.getElementById("btnCopy");
+const btnDownload = document.getElementById("btnDownload");
+const btnClear = document.getElementById("btnClear");
+const OutputButtons = [btnCopy, btnDownload, btnClear];
+function setOutput(val) {
     outputEditor.setValue(val);
-    //document.getElementById("cssformatter").innerText = msg;
+}
+function toggleButtons() {
+    if (!inputEditor) return;
+
+    const css = inputEditor.getValue().trim();
+    const hasText = css.length > 0;
+    toggleMainButtons(hasText, textareaButtons);
+}
+function toggleOutputButtons() {
+    if (!outputEditor) return;
+
+    const css = outputEditor.getValue().trim();
+    const hasText = css.length > 0;
+    toggleMainButtons(hasText, OutputButtons);
 }
 function formatCSS() {
 
@@ -48,24 +79,12 @@ function formatCSS() {
             outputEditor.setValue(inputEditor.getValue());
         }
     }, 200);
-    showMessage("Formatted + synced to output ✅", "success", "cssformatter");
-    //document.getElementById("cssformatter").innerText = "Formatted + synced to output ✅";
+    showMessage("Formatted + synced to output", "success", "cssformatter");   
 }
 function downloadCSS() {
 
     let css = outputEditor.getValue() || inputEditor.getValue();   
-    downloadOutput("text/css", css);
-    //let blob = new Blob([css], { type: "text/css" });
-    //let url = URL.createObjectURL(blob);
-
-    //let a = document.createElement("a");
-    //a.href = url;
-    //a.download = "styles.css";
-    //a.click();
-
-    //URL.revokeObjectURL(url);
-
-    //document.getElementById("cssformatter").innerText = "Download started ✅";
+    downloadOutput("text/css", css);   
 }
 
 
@@ -82,8 +101,8 @@ function minifyCSS() {
         .replace(/\s*:\s*/g, ":")
         .trim();
 
-    setOutput(result, "Minified ✅");
-    showMessage("Minified ✅", "success", "cssformatter");
+    setOutput(result);
+    showMessage("Minified", "success", "cssformatter");
 }
 
     // ✅ BEAUTIFY
@@ -96,8 +115,8 @@ function beautifyCSS() {
         .replace(/;/g, ";\n  ")
         .replace(/\n\s*\n/g, "\n");
 
-    setOutput(formatted, "Beautified ✅");
-    showMessage("Beautified ✅", "success", "cssformatter");
+    setOutput(formatted);
+    showMessage("Beautified", "success", "cssformatter");
 }
     // ✅ VALIDATE (basic)
 function validateCSS() {
@@ -122,7 +141,7 @@ function validateCSS() {
         return;
     }
 
-    showMessage("CSS looks valid ✅", "success", "cssformatter");
+    showMessage("CSS looks valid", "success", "cssformatter");
 }
 
     // ✅ AUTO PREFIX (basic demo)
@@ -192,7 +211,7 @@ function autoPrefix() {
     // 🔥 OUTPUT goes to output editor (NOT input)
     outputEditor.setValue(outputLines.join("\n"));
 
-    showMessage("Auto Prefix Applied → Output Ready ✅", "success", "cssformatter");
+    showMessage("Auto Prefix Applied → Output Ready", "success", "cssformatter");
 }
 
 

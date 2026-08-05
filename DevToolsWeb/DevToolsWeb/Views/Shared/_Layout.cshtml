@@ -7,8 +7,15 @@
     <title>@ViewData["Title"] - DevToolsWorld</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />   
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+   @*  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"> *@
+ @*    <link href="~/lib/fonts/fontapis.css" rel="stylesheet" /> *@
+    @* <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" /> *@
+    <link rel="stylesheet" href="~/lib/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="~/lib/toastr/toastr.min.css" />
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/toastr/toastr.min.js"></script>
+    
+  
     <!-- Include Ace Editor -->
     <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.23.1/src-min-noconflict/ace.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.23.1/src-min-noconflict/ext-language_tools.js"></script>
@@ -137,70 +144,78 @@
             <div class="footer-column" style="line-height: normal;">
                 <h5>DevToolsWorld</h5>
                 <p>
-                    DevToolsWorld provides free online developer tools including
-                    JSON formatter, validators, converters, encoders, and productivity
-                    utilities to help developers work faster and smarter.
+                    DevToolsWorld is a free collection of developer tools for formatting, validating, converting, comparing, encoding, and transforming JSON, XML, SQL, Base64, JavaScript, and more—all directly in your browser.
                 </p>
             </div>
 
             <!-- JSON Tools -->
             <div class="footer-column">
                 <h6>JSON Tools</h6>
+                <nav aria-label="Footer Navigation">
                 <ul class="footer-links">
                     <li><a href="/json-formatter">JSON Formatter</a></li>
                     <li><a href="/json-comparer">JSON Comparer</a></li>
-                    <li class="dropdown">
-                        <a href="/json-converter" class="dropbtn">JSON Converter</a>
-                        <ul class="dropdown-content">
-                            <li><a href="/json-to-csharp" class="droplnk">JSON to C#</a></li>
-                            <li><a href="/json-to-typescript" class="droplnk">JSON to TS</a></li>
-                            <li><a href="/json-to-sql" class="droplnk">JSON to SQL</a></li>
-                            <li><a href="/json-to-xml" class="droplnk">JSON to XML</a></li>
-                        </ul>
-                    </li>
-                </ul>
+                    <li><a href="/json-to-csharp">JSON to C#</a></li>
+                    <li><a href="/json-to-typescript">JSON to TS</a></li>
+                    <li><a href="/json-to-sql">JSON to SQL</a></li>
+                    <li><a href="/json-to-xml">JSON to XML</a></li>
+                </ul></nav>
+
             </div>
           
 
             <!-- Encoding & Code Tools -->
             <div class="footer-column">
-                <h6>Encoding & Code Tools</h6>
+                <h6>Developer Tools</h6>
+                <nav aria-label="Footer Navigation">
                 <ul class="footer-links">
+                    <li><a href="/api-builder">API Request Builder</a></li>
                     <li><a href="/base64-encoder-decoder">Base64 Encode/Decode</a></li>
                     <li><a href="/javascript-obfuscator">JavaScript Obfuscator</a></li>
-                    <li><a href="/tools">Check Other Tools</a></li>
+                    <li><a href="/css-formatter">CSS Formatter</a></li>
+                    <li><a href="/box-shadow-generator">Box Shadow</a></li>
+                    
                 </ul>
+                </nav>
             </div>
 
             <!-- Resources -->
             <div class="footer-column">
                 <h6>Resources</h6>
+                <nav aria-label="Footer Navigation">
                 <ul class="footer-links">
-                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/faq">FAQ</a></li>
                     <li><a href="/privacy-policy">Privacy Policy</a></li>
                     <li><a href="/terms-and-conditions">Terms & Conditions</a></li>
-                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/sitemap.xml">Sitemap</a></li>
                 </ul>
+                </nav>
+
             </div>
 
             <!-- Quick Links -->
             <div class="footer-column">
                 <h6>Quick Access</h6>
+                <nav aria-label="Footer Navigation">
                 <ul class="footer-links">
                     <li><a href="/">Home</a></li>
-                    <li><a href="/tools">All Tools</a></li>
-                    <li><a href="/faq">FAQ</a></li>
+                    <li><a href="/tools">All Tools</a></li>                   
                 </ul>
+                </nav>
             </div>
 
         </div>
 
         <div class="footer-bottom">
-            © 2026 DevToolsWorld — Free Online Developer Tools
+            © 2026 DevToolsWorld.
+            All Rights Reserved.
+            Made for Developers ❤️
         </div>
     </footer>
-    
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+   @*  <script src="~/lib/jquery/jquery.js"></script> *@
+   
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js?v=1323" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)

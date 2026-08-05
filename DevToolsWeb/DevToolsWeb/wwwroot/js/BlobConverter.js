@@ -54,7 +54,8 @@ function convertBlob() {
     link.style.display = "inline-block";
         }
     catch (e) {
-        alert("Invalid input. Please paste valid Base64 or Hex.");
+        showError("Invalid input. Please paste valid Base64 or Hex.")
+       // alert("Invalid input. Please paste valid Base64 or Hex.");
         }
     }
 

@@ -21,21 +21,31 @@ const btnConvert = document.getElementById("convertBtn");
 const btnClear = document.getElementById("clearBtn");
 const btnCopy = document.getElementById("copyBtn");
 const btnDownload = document.getElementById("btnDownload");
-const textareaButtons = [btnConvert, btnClear, btnCopy, btnDownload];
+const textareaButtons = [btnConvert];
+const outputButtons = [btnClear, btnCopy, btnDownload];
 btnConvert.addEventListener("click", convertJson);
 
 btnClear.addEventListener("click", function () {
     showMessage('', '', "converterMessage");
     editor.set({});
     document.getElementById("outputEditor").textContent = "";
-    toggleButtons()
+    toggleButtons();
+    toggleOutputButtons();
 });
 btnCopy.addEventListener("click", function () {
     navigator.clipboard.writeText(
         document.getElementById("outputEditor").textContent
     );
 });
-
+const jsonOutput = document.getElementById("outputEditor");
+jsonOutput.addEventListener("input", () => {
+    toggleOutputButtons();
+});
+function toggleOutputButtons() {
+    debugger
+    const hasText = jsonOutput.textContent.trim().length > 0;
+    toggleMainButtons(hasText, outputButtons);
+}
 function toggleButtons() {
     let hasText = false;
     try {
@@ -52,7 +62,7 @@ function toggleButtons() {
 // ================================
 
 function convertJson() {
-    showMessage('', '', "converterMessage");
+   
     const type = document.getElementById("converterType").value;
 
     try {
@@ -78,7 +88,8 @@ function convertJson() {
         }
 
         document.getElementById("outputEditor").textContent = output;
-
+        toggleOutputButtons();
+        showMessage('Json converted successfully', '', "converterMessage");
     } catch (err) {
         showMessage("Invalid JSON: " + err.message, "err", "converterMessage")
     }

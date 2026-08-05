@@ -11,7 +11,11 @@ const options = {
 const editor1 = new JSONEditor(container1, options);
 const editor2 = new JSONEditor(container2, options);
 let markers1 = [], markers2 = [];
+editor1.updateText('');
+editor2.updateText('');
+
 function clearEditors() {
+    debugger
     const ace1 = editor1.aceEditor;
     const ace2 = editor2.aceEditor;
 
@@ -60,7 +64,7 @@ function compareJson() {
         highlightDifferences(text1, text2);
 
         if (JSON.stringify(obj1) === JSON.stringify(obj2)) {
-            showMessage("JSONs are identical ✅", "success", "comparermessage") 
+            showMessage("JSONs are identical", "success", "comparermessage") 
            
         } else {
             showMessage("JSONs have differences ❌", "err", "comparermessage") 

@@ -1,5 +1,5 @@
 ﻿@{
-    ViewData["Title"] = "Free Online JSON Formatter & Validator – Format, Minify & Validate JSON";
+    ViewData["Title"] = "Free Online Base64 Encoder & Decoder";
     var faqs = new List<dynamic>
 {
     new { Question = "What is Base64 encoding?", Answer = "Base64 encoding converts binary or text data into an ASCII string format using a specific character set. It is commonly used to safely transmit data through systems that only support text." },
@@ -17,9 +17,10 @@
 }
 <div class="page-bg">
     <div class="glass-card">
-        <h1>Base64 Encoder / Decoder</h1>
+        <h1>Free Online Base64 Encoder & Decoder</h1>
         <p class="subtitle">
-            Encode plain text into Base64 or decode Base64 into readable text instantly.
+            Encode text to Base64 or decode Base64 strings instantly. Fast, secure, and works entirely in your browser.
+
         </p>
         <div class="editor-wrapper">
             <div class="editor-card">
@@ -34,8 +35,8 @@
                         </span>
                         <button onclick="encodeBase64()" class="btn btn-light" id="btnEncode" disabled>Encode</button>
                         <button onclick="decodeBase64()" class="btn btn-light" id="btnDecode" disabled>Decode</button>
-                        <button onclick="clearFields(0)" class="btn btn-danger btn-sm" id="btnClear" title="Clear" disabled><i class="fa-solid fa-broom"></i></button>
-
+                        @* <button onclick="clearFields(0)" class="btn btn-danger btn-sm" id="btnClear" title="Clear" disabled><i class="fa-solid fa-broom"></i></button>
+ *@
                     </div>
                     
                     

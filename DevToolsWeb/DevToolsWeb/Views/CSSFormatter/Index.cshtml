@@ -35,8 +35,8 @@
 <div>
     <div class="glass-card">
         <!-- Header -->
-        <h1>CSS Formatter</h1>
-        <p class="subtitle">Format, minify and validate CSS instantly</p>
+        <h1>Free Online CSS Formatter & Beautifier</h1>
+        <p class="subtitle"> Format, beautify, and organize your CSS code online for better readability and maintenance.</p>
 
         <div class="editor-wrapper">
                         <!-- Editors -->
@@ -47,11 +47,11 @@
                             <div id="inputEditor" style="height: 500px;"></div>
                         </div>
                     <div class="button-group" aria-label="Tool actions">
-                        <button class="btn btn-format btn-sm" onclick="formatCSS()">Format</button>
-                        <button class="btn btn-minify btn-sm" onclick="minifyCSS()">Minify</button>
-                        <button class="btn btn-success btn-sm" onclick="beautifyCSS()">Beautify</button>
-                        <button class="btn btn-beautify btn-sm" onclick="validateCSS()">Validate</button>
-                        <button class="btn btn-fix btn-sm" onclick="autoPrefix()">Auto Prefix</button>
+                        <button class="btn btn-format btn-sm" id="btnFormat" onclick="formatCSS()" disabled>Format</button>
+                        <button class="btn btn-minify btn-sm" id="btnMinify" onclick="minifyCSS()" disabled>Minify</button>
+                        <button class="btn btn-success btn-sm" id="btnBeautify" onclick="beautifyCSS()" disabled>Beautify</button>
+                        <button class="btn btn-beautify btn-sm" id="btnValidate" onclick="validateCSS()" disabled>Validate</button>
+                        <button class="btn btn-fix btn-sm" id="btnPrefix" onclick="autoPrefix()" disabled>Auto Prefix</button>
                     </div>
                 </div>
             </div>
@@ -65,9 +65,9 @@
                             <div id="outputEditor" style="height: 500px;"></div>  
                         </div>
                     <div class="button-group" aria-label="Tool actions">
-                        <button class="btn  btn-copy btn-sm" onclick="copyOutput()" title="Copy"><i class="fa-solid fa-copy"></i></button>
-                        <button class="btn btn-success btn-sm" onclick="downloadCSS()" title="Download"><i class="fa-solid fa-download"></i></button>
-                        <button class="btn btn-danger btn-sm" onclick="clearAll()" title="Clear"><i class="fa-solid fa-broom"></i></button>
+                        <button class="btn  btn-copy btn-sm" id="btnCopy" onclick="copyOutput()" title="Copy" disabled><i class="fa-solid fa-copy"></i></button>
+                        <button class="btn btn-success btn-sm" id="btnDownload" onclick="downloadCSS()" title="Download" disabled><i class="fa-solid fa-download"></i></button>
+                        <button class="btn btn-danger btn-sm" id="btnClear" onclick="clearAll()" title="Clear" disabled><i class="fa-solid fa-broom"></i></button>
                     </div>
                    
                 </div>

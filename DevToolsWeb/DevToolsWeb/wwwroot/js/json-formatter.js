@@ -32,6 +32,11 @@ const btnFix = document.getElementById("btnFix");
 const btnDownload = document.getElementById("btnDownload");
 const editorButtons = [btnClear, btnCopy, btnDownload];
 const textareaButtons = [btnFormat, btnValidate, btnFix, btnMinify];
+clearEditors();
+function clearEditors(){
+    editor.setText("");
+    editor1.setText("");
+}
 
 // -------------------- Update Buttons State --------------------
 function updateToggleButton() {
@@ -59,15 +64,13 @@ function expandCollapse() {
 }
 
 function toggleButtons() {
-    debugger
     let hasText = false;
     try {
         const json = editor1.getText();
         if (json && (Object.keys(json).length > 0 || Array.isArray(json) && json.length > 0)) {
             hasText = true;
         }
-    } catch (e) {
-        debugger
+    } catch (e) {       
         // invalid JSON, still rely on inputText
     }
     toggleMainButtons(hasText, textareaButtons);
@@ -98,7 +101,7 @@ function formatJson() {
         }
         editor.set(parsed);
         toggleButtons()
-        showMessage("Valid JSON formatted successfully ✅", "success","formattermessage");
+        showMessage("Valid JSON formatted successfully", "success","formattermessage");
     } catch (e) {
         showMessage("Invalid JSON:" + e.message, "err", "formattermessage");       
     }
@@ -106,11 +109,11 @@ function formatJson() {
 }
 function minifyJson() {
     try {
-        const input = editor1.getText();//editor1.get(); //document.getElementById("jsonInput").value;
+        const input = editor1.getText();
         const parsed = JSON.parse(input);
         const minified = JSON.stringify(parsed);
        editor.set(minified);
-        showMessage("JSON minified successfully ✅", "success", "formattermessage");
+        showMessage("JSON minified successfully", "success", "formattermessage");
     } catch (e) {
         showMessage("Invalid JSON: " + e.message, "err", "formattermessage");
     }
@@ -129,7 +132,7 @@ function validateJson() {
     try {
         const parsed = JSON.parse(rawInput); // try parsing
         editor.set(parsed);                  // load JSON into editor if valid
-        showMessage("Valid JSON ✅", "success", "formattermessage");
+        showMessage("Valid JSON", "success", "formattermessage");
         updateEditorButtons();
     } catch (e) {
         showMessage(`Invalid JSON ❌ — ${e.message}`, "err", "formattermessage");
@@ -137,7 +140,7 @@ function validateJson() {
     }
 }
 function clearFields() {
-    editor.set({});
+    clearEditors();
     showMessage("", "success", "formattermessage");
     updateEditorButtons();
 }
@@ -145,7 +148,7 @@ function copyOutput() {
     try {
         const jsonText = editor.getText();
         navigator.clipboard.writeText(jsonText);
-        showMessage("Copied to clipboard 📋", "success","formattermessage");
+        showMessage("Copied to clipboard", "success","formattermessage");
     } catch (e) {
         showMessage("Nothing to copy ❌", "err", "formattermessage");
     }
@@ -180,7 +183,7 @@ function fixJson() {
     try {
         const parsed = JSON.parse(fixedInput);
         editor.set(parsed);
-        showMessage("JSON parsed successfully after auto-fix ✅", "success", "formattermessage");
+        showMessage("JSON parsed successfully after auto-fix", "success", "formattermessage");
     } catch (err) {
         showMessage("Invalid JSON: " + err.message, "err", "formattermessage")
     }
@@ -391,7 +394,7 @@ function validateAndRefresh() {
 
     try {
         JSON.parse(aceEditor.getValue());
-        showMessage("Replace successful ✅", "green");
+        showMessage("Replace successful", "green");
     } catch {
         showMessage("Warning: JSON is invalid ❌", "red");
     }
@@ -447,7 +450,7 @@ function replaceKeyValue() {
 
     aceEditor.setValue(JSON.stringify(jsonData, null, 2), -1);
 
-    showMessage(`${replaceCount} key value(s) replaced ✅`, "success","formattermessage");
+    showMessage(`${replaceCount} key value(s) replaced`, "success","formattermessage");
 }
 function download(type) {
     const output = editor.getText();//document.getElementById("jsonOutput").value;

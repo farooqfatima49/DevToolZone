@@ -56,7 +56,7 @@ function showMessage(text, type, id) {
     }
     else {
         const msg = document.getElementById(id);
-        msg.innerText = text;
+        msg.innerText = type == "err"? text  : text +" ✅";
         msg.style.color = type == "err" ? "red" : "green";
     }
     
@@ -80,7 +80,8 @@ function validateFileInput(file,msgId) {
 }
 function downloadOutput(type,output) {
     if (!output) {
-        alert("Nothing to download");
+        showInfo("Nothing to download")
+        //alert("Nothing to download");
         return;
     }
 
@@ -94,7 +95,8 @@ function downloadOutput(type,output) {
             mimeType = "application/json";
             fileName += ".json";
         } catch {
-            alert("Invalid JSON");
+            showError("Invalid JSON")
+           // alert("Invalid JSON");
             return;
         }
     }
@@ -126,8 +128,12 @@ function downloadOutput(type,output) {
     URL.revokeObjectURL(url);
 }
 function CopyOutput(output) {
+    output.focus();
     output.select();
-    document.execCommand("copy");
+    output.setSelectionRange(0, output.value.length);
+
+    const success = document.execCommand("copy");
+    console.log(success ? "Copied" : "Copy failed");
 }
 function toggleMainButtons(hasText, inputButtons) {
     inputButtons.forEach(btn => {
@@ -135,4 +141,16 @@ function toggleMainButtons(hasText, inputButtons) {
         btn.style.opacity = hasText ? 1 : 0.5;
         btn.style.cursor = hasText ? "pointer" : "not-allowed";
     });
+}
+function showWarning(msg){  
+    toastr.warning(msg);
+}
+function showError(msg) {   
+    toastr.error(msg);
+}
+function showInfo(msg) {   
+    toastr.info(msg);
+}
+function showSuccess(msg) {
+    toastr.success(msg);    
 }
