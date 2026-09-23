@@ -1,0 +1,915 @@
+﻿@{
+    ViewData["Title"] = "HTML Magic Lab";
+    var faqs = new List<dynamic>
+    {
+        new
+        {
+            Question = "What is the HTML Magical Lab?",
+            Answer = "HTML Magical Lab is an interactive learning and practice tool that helps beginners learn HTML tags by writing code and seeing the results in a live preview. It is designed to make learning HTML simple, interactive, and fun."
+        },
+
+        new
+        {
+            Question = "Who is the HTML Magical Lab for?",
+            Answer = "The HTML Magical Lab is designed for children, students, beginners, and anyone who wants to learn the basics of HTML through hands-on practice."
+        },
+
+        new
+        {
+            Question = "What HTML tags can I practice in the lab?",
+            Answer = "The HTML Magical Lab provides practice for essential HTML tags such as html, head, title, h1, img, a, and button. More HTML tags and lessons can be added as you progress."
+        },
+
+        new
+        {
+            Question = "How does the HTML practice lab work?",
+            Answer = "Choose an HTML tag to practice, write or edit the code in the editor, and run your code to see the result in the live preview. The lab checks your HTML and provides guidance to help you understand each tag."
+        },
+
+        new
+        {
+            Question = "Can I see my HTML code results immediately?",
+            Answer = "Yes. The HTML Magical Lab includes a live preview area where you can run your HTML code and see how your webpage is rendered."
+        },
+
+        new
+        {
+            Question = "Do I need coding experience to use the HTML Magical Lab?",
+            Answer = "No. The HTML Magical Lab is designed for beginners and does not require previous programming experience. Each practice activity introduces an HTML tag and explains what it does."
+        },
+
+        new
+        {
+            Question = "What is the purpose of the HTML tag?",
+            Answer = "The html tag is the main container of an HTML document. It represents the structure of the webpage and contains elements such as the head and body sections."
+        },
+
+        new
+        {
+            Question = "What will I learn from the HTML Magical Lab?",
+            Answer = "You will learn how HTML tags create the structure and content of a webpage. You will practice adding headings, links, images, buttons, page titles, and other essential HTML elements."
+        },
+
+        new
+        {
+            Question = "Can children learn HTML using this practice lab?",
+            Answer = "Yes. The HTML Magical Lab is designed to make HTML learning approachable for children by combining simple explanations, interactive coding exercises, visual feedback, and guided practice."
+        },
+
+        new
+        {
+            Question = "Is the HTML Magical Lab free to use?",
+            Answer = "Yes. The HTML Magical Lab is available as a free online HTML learning and practice tool and can be used directly in a web browser without installing additional software."
+        },
+
+        new
+        {
+            Question = "Do I need to install any software?",
+            Answer = "No. The HTML Magical Lab runs directly in your web browser. You can practice HTML without installing a code editor or other development software."
+        },
+
+        new
+        {
+            Question = "What happens when I complete all the HTML practices?",
+            Answer = "After completing all required HTML practice activities, you can unlock the completion certificate and celebrate your progress in the HTML Magical Lab."
+        }
+    };
+}
+
+<div class="glass-card ">
+    <h1>HTML Magical Lab</h1> 
+    <p class="subtitle"> Join Pixel Panda and Professor Owl on a magical coding adventure. Practice HTML tags, write your code, and watch your webpage come to life! </p>
+    <!-- =========================
+         TOP NAVIGATION
+    ========================== -->
+    <div>
+    <header class="lab-navbar">
+
+        <div class="brand">
+            <div class="character-avatars">
+                <div class="avatar panda-avatar">🐼</div>
+                <div class="avatar owl-avatar">🦉</div>
+            </div>
+
+            <span>Pixel Panda & Professor Owl</span>
+        </div>
+
+        <nav class="lab-nav">
+            <a href="#practice" class="certificate-link active">HTML Practice</a>
+            <a href="#progress" class="certificate-link">My Progress</a>
+
+            <!-- Locked initially -->
+            <a href="/Certificate" class="certificate-link locked" id="certificateNav">
+                🔒 Certificate
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         PAGE HEADER
+    ========================== -->
+    <section class="lab-intro">
+
+        <div class="intro-content">
+
+            @* <span class="section-label">HTML PRACTICE LAB</span> *@
+
+            @* <h1>HTML Magic Lab</h1>
+
+            <p class="intro-text">
+                Practice the HTML tags you've learned and build your first webpage.
+            </p> *@
+
+            <div class="owl-message">
+                <div class="message-avatar">🦉</div>
+
+                <div>
+                    <strong>Professor Owl</strong>
+                    <p>
+                        Choose a tag, write some HTML, and see your webpage come alive!
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Progress -->
+        <div class="progress-card" id="progress">
+
+            <div class="progress-header">
+                <p>Your Progress</p>
+                <strong id="progressText">0 / 9</strong>
+                <button type="button"
+                        class="reset-progress-btn"
+                        onclick="resetProgress()"
+                        title="Reset your progress">
+                    ↻ Reset
+                </button>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="progress-dots" id="progressDots">
+                <span>○</span>
+                <span>○</span>
+                <span>○</span>
+                <span>○</span>
+                <span>○</span>
+                <span>○</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         TAG SELECTION
+    ========================== -->
+    <main id="practice">
+
+        <!-- =====================================================
+             HTML TAG PRACTICE SECTION
+             ===================================================== -->
+
+        <section class="tag-practice-section">
+
+            <div class="section-heading">
+               @*  <span class="section-eyebrow">HTML TAGS TO PRACTICE</span> *@
+
+                <h2>Build Your HTML Skills</h2>
+
+                <p>
+                    Practice each tag and watch your webpage come alive.
+                </p>
+            </div>
+
+
+            <div class="tag-cards-grid">
+
+
+                <!-- =================================================
+                     1. HTML
+                     ================================================= -->
+
+                <article class="tag-card tag-html-card"
+                         data-tag="html">
+
+                    <div class="tag-card-accent"></div>
+
+                    <div class="tag-card-content">
+
+                        <div class="tag-icon tag-html-icon">
+                            &lt;html&gt;
+                        </div>
+
+                       
+
+                        <p>
+                            Main Container
+
+                        </p>
+
+                        <button type="button"
+                                class="practice-btn"
+                                onclick="openPractice('html')">
+
+                            Practice
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================================
+                     2. HEAD
+                     ================================================= -->
+
+                <article class="tag-card tag-head-card"
+                         data-tag="head">
+
+                    <div class="tag-card-accent"></div>
+
+                    <div class="tag-card-content">
+
+                        <div class="tag-icon tag-head-icon">
+                            &lt;head&gt;
+                        </div>
+
+                        
+
+                        <p>
+                            Page Information
+                        </p>
+
+                        <button type="button"
+                                class="practice-btn"
+                                onclick="openPractice('head')">
+
+                            Practice
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================================
+                     3. TITLE
+                     ================================================= -->
+
+                <article class="tag-card tag-title-card"
+                         data-tag="title">
+
+                    <div class="tag-card-accent"></div>
+
+                    <div class="tag-card-content">
+
+                        <div class="tag-icon tag-title-icon">
+                            &lt;title&gt;
+                        </div>
+
+                       
+
+                        <p>
+                            Page Name
+                        </p>
+
+                        <button type="button"
+                                class="practice-btn"
+                                onclick="openPractice('title')">
+
+                            Practice
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================================
+                     4. BODY
+                     ================================================= -->
+
+                <article class="tag-card tag-body-card"
+                         data-tag="body">
+
+                    <div class="tag-card-accent"></div>
+
+                    <div class="tag-card-content">
+
+                        <div class="tag-icon tag-body-icon">
+                            &lt;body&gt;
+                        </div>
+
+                       
+
+                        <p>
+                            Page Content
+                        </p>
+
+                        <button type="button"
+                                class="practice-btn"
+                                onclick="openPractice('body')">
+
+                            Practice
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================================
+                     5. H1
+                     ================================================= -->
+
+                <article class="tag-card tag-h1-card"
+                         data-tag="h1">
+
+                    <div class="tag-card-accent"></div>
+
+                    <div class="tag-card-content">
+
+                        <div class="tag-icon tag-h1-icon">
+                            &lt;h1&gt;
+                        </div>
+
+                         <p>
+                            Main Heading
+                        </p>
+
+                        <button type="button"
+                                class="practice-btn"
+                                onclick="openPractice('h1')">
+
+                            Practice
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================================
+                     6. P
+                     ================================================= -->
+
+                <article class="tag-card tag-p-card"
+                         data-tag="p">
+
+                    <div class="tag-card-accent"></div>
+
+                    <div class="tag-card-content">
+
+                        <div class="tag-icon tag-p-icon">
+                            &lt;p&gt;
+                        </div>
+
+                        <p>
+                            Paragraph
+                        </p>
+
+                        <button type="button"
+                                class="practice-btn"
+                                onclick="openPractice('p')">
+
+                            Practice
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================================
+                     7. IMG
+                     ================================================= -->
+
+                <article class="tag-card tag-img-card"
+                         data-tag="img">
+
+                    <div class="tag-card-accent"></div>
+
+                    <div class="tag-card-content">
+
+                        <div class="tag-icon tag-img-icon">
+                            &lt;img&gt;
+                        </div>
+
+                        
+                        <p>
+                            Add a Picture
+                        </p>
+
+                        <button type="button"
+                                class="practice-btn"
+                                onclick="openPractice('img')">
+
+                            Practice
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================================
+                     8. A
+                     ================================================= -->
+
+                <article class="tag-card tag-a-card"
+                         data-tag="a">
+
+                    <div class="tag-card-accent"></div>
+
+                    <div class="tag-card-content">
+
+                        <div class="tag-icon tag-a-icon">
+                            &lt;a&gt;
+                        </div>
+                        <p>
+                            Create a Link
+                        </p>
+
+                        <button type="button"
+                                class="practice-btn"
+                                onclick="openPractice('a')">
+
+                            Practice
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================================
+                     9. BUTTON
+                     ================================================= -->
+
+                <article class="tag-card tag-button-card"
+                         data-tag="button">
+
+                    <div class="tag-card-accent"></div>
+
+                    <div class="tag-card-content">
+
+                        <div class="tag-icon tag-button-icon">
+                            &lt;button&gt;
+                        </div>
+                                              
+
+                        <p>
+                            Add a Button
+                        </p>
+
+                        <button type="button"
+                                class="practice-btn"
+                                onclick="openPractice('button')">
+
+                            Practice
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+       
+
+
+
+        <!-- =========================
+             PRACTICE WORKSPACE
+        ========================== -->
+        <section class="practice-workspace" id="workspace">
+
+            <div class="workspace-header">
+
+                <button class="back-button" onclick="closePractice()">
+                    ← Back to Tags
+                </button>
+
+                <div class="workspace-title">
+                    Practice <span id="currentTag">&lt;h1&gt;</span>
+                </div>
+
+            </div>
+
+
+            <div class="challenge-box">
+
+                <div class="challenge-avatar">
+                    🦉
+                </div>
+
+                <div>
+                    <span class="challenge-label">YOUR CHALLENGE</span>
+
+                    <h3 id="challengeTitle">
+                        Create a main heading for your webpage.
+                    </h3>
+
+                    <p>
+                        <strong>Hint:</strong>
+                        Use the <code id="challengeTag">&lt;h1&gt;</code> tag.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="editor-layout">
+
+                <!-- CODE EDITOR -->
+                <div class="editor-panel">
+
+                    <div class="panel-header">
+                        <span>YOUR HTML</span>
+
+                        <span class="language-label">
+                            HTML
+                        </span>
+                    </div>
+
+                    <div class="code-editor">
+
+                        <div class="line-numbers">
+                            <span>1</span>
+                            <span>2</span>
+                            <span>3</span>
+                        </div>
+
+                        <textarea id="htmlEditor"
+                                  spellcheck="false"></textarea>
+
+                    </div>
+
+                    <button class="run-button" onclick="runCode()">
+                        ▶ Run Code
+                    </button>
+                    <div id="tagDefinition" class="tag-definition">
+                        <div class="definition-icon">💡</div>
+
+                        <div class="definition-content">
+                            <strong>About this tag</strong>
+                            <p id="tagDefinitionText"></p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- LIVE PREVIEW -->
+                <div class="preview-panel">
+
+                    <div class="panel-header">
+                        <span>LIVE PREVIEW</span>
+
+                        <span class="live-indicator">
+                            <span></span>
+                            LIVE
+                        </span>
+                    </div>
+
+                    <div class="preview-window" id="previewWindow">
+
+                        <div class="preview-placeholder">
+                            <span>✨</span>
+                            <p>Your webpage will appear here.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- COMPLETION MESSAGE -->
+            <div class="completion-message" id="completionMessage">
+
+                <div class="completion-icon">✓</div>
+
+                <div>
+                    <strong>Tag Complete!</strong>
+
+                    <p>
+                        🐼 Awesome! You mastered the
+                        <code id="completedTag">&lt;h1&gt;</code>
+                        tag!
+                    </p>
+                </div>
+
+            </div>
+            <div class="practice-next-container">
+
+                <button type="button"
+                        id="practiceNextBtn"
+                        class="practice-next-btn"
+                        onclick="practiceNextTag()">
+                    <span id="practiceNextText">Practice Next</span>
+                    <span>→</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- =========================
+             CERTIFICATE LOCK
+        ========================== -->
+        <section class="certificate-section" id="certificateSection">
+
+            <div class="certificate-icon">
+                🔒
+            </div>
+
+            <div class="certificate-content">
+
+                <span class="section-label">
+                    ACHIEVEMENT
+                </span>
+
+                <h2>Complete All 9 Tags</h2>
+
+                <p>
+                    Practice all six HTML tags to unlock your
+                    <strong>HTML Magic Certificate</strong>.
+                </p>
+
+            </div>
+
+            <button class="certificate-button" disabled id="certificateButton">
+                🔒 Certificate Locked
+            </button>
+
+        </section>
+
+
+        <!-- =========================
+             CERTIFICATE UNLOCKED
+        ========================== -->
+        <section class="certificate-unlocked" id="certificateUnlocked">
+
+            <div class="celebration-icon">
+                🏆
+            </div>
+
+            <div>
+                <span class="section-label">
+                    CONGRATULATIONS!
+                </span>
+
+                <h2>You completed all 9 HTML challenges!</h2>
+
+                <p>
+                    You are now an HTML Magic Master.
+                </p>
+            </div>
+
+            @* <a href="/Certificate" target="_blank" class="view-certificate-button">
+                View Certificate →
+            </a> *@
+            <button type="button"
+                    class="view-certificate-button"
+                    onclick="openCertificatePopup()">
+                View Certificate →
+            </button>
+        </section>
+
+    </main>
+    </div>
+   
+<section class="seo-content">
+
+    <h2>Features of Our HTML Magical Lab</h2>
+    <ul>
+        <li>Practice essential <strong>HTML tags</strong> through interactive coding activities.</li>
+        <li>Write HTML code in a <strong>built-in code editor</strong> without installing any software.</li>
+        <li>See your webpage results using the <strong>live HTML preview</strong>.</li>
+        <li>Learn what each HTML tag does with <strong>simple explanations and guided examples</strong>.</li>
+        <li>Practice tags such as <strong>&lt;html&gt;, &lt;head&gt;, &lt;title&gt;, &lt;h1&gt;, &lt;img&gt;, &lt;a&gt;, and &lt;button&gt;</strong>.</li>
+        <li>Get <strong>instant feedback</strong> when practicing HTML tags.</li>
+        <li>Track your learning progress as you <strong>complete each HTML practice activity</strong>.</li>
+        <li>Move through the lessons step by step with <strong>guided HTML challenges</strong>.</li>
+        <li>Unlock a <strong>completion certificate</strong> after completing all required HTML practices.</li>
+        <li>Learn HTML in a <strong>fun and interactive environment</strong> with Pixel Panda and Professor Owl.</li>
+    </ul>
+
+    <!-- Benefits Section -->
+    <h2>Why Use the HTML Magical Lab?</h2>
+    <ol>
+        <li>Learn HTML by <strong>writing and practicing real code</strong> instead of only reading tutorials.</li>
+        <li>Understand how HTML tags work by seeing their results in a <strong>live webpage preview</strong>.</li>
+        <li>Build confidence through <strong>small, guided coding exercises</strong>.</li>
+        <li>Learn at your own pace without needing complicated development software.</li>
+        <li>Develop a strong foundation in <strong>HTML webpage structure and elements</strong>.</li>
+        <li>Make coding more enjoyable through the <strong>Pixel Panda and Professor Owl magical adventure</strong>.</li>
+        <li>Track your progress and celebrate your achievement with a <strong>completion certificate</strong>.</li>
+    </ol>
+
+    <!-- How It Works Section -->
+    <h2>How to Use the HTML Magical Lab</h2>
+    <p>
+        1. Choose an HTML tag from the practice list.<br>
+        2. Read the simple explanation to understand what the tag does.<br>
+        3. Write or edit the HTML code in the code editor.<br>
+        4. Click <strong>Run Code</strong> to see your webpage in the live preview.<br>
+        5. Check the feedback and correct your code if necessary.<br>
+        6. Click <strong>Practice Next</strong> to continue to the next HTML tag.<br>
+        7. Complete all required practices to unlock your <strong>HTML completion certificate</strong>.
+    </p>
+
+    <!-- What You Learn Section -->
+    <h2>What Will You Learn in the HTML Magical Lab?</h2>
+    <p>
+        The HTML Magical Lab introduces the fundamental building blocks of webpages.
+        You will learn how HTML provides the structure of a webpage and how different
+        HTML tags are used to add headings, page titles, images, links, buttons, and
+        other content.
+    </p>
+
+    <ul>
+        <li><strong>&lt;html&gt;</strong> – The main container of an HTML document.</li>
+        <li><strong>&lt;head&gt;</strong> – Contains information about the webpage.</li>
+        <li><strong>&lt;title&gt;</strong> – Defines the title of the webpage.</li>
+        <li><strong>&lt;h1&gt;</strong> – Creates a main heading.</li>
+        <li><strong>&lt;img&gt;</strong> – Adds an image to a webpage.</li>
+        <li><strong>&lt;a&gt;</strong> – Creates a link to another page or resource.</li>
+        <li><strong>&lt;button&gt;</strong> – Creates a clickable button.</li>
+    </ul>
+
+    <!-- Who Can Benefit Section -->
+    <h2>Who Should Use the HTML Magical Lab?</h2>
+    <ul>
+        <li>Children who are discovering coding for the first time</li>
+        <li>Students learning the basics of HTML</li>
+        <li>Beginners who want to practice HTML online</li>
+        <li>Parents looking for an interactive coding activity for children</li>
+        <li>Teachers introducing HTML and web development to students</li>
+        <li>Anyone who wants to learn HTML through hands-on practice</li>
+    </ul>
+
+    <!-- Learning Journey Section -->
+    <h2>Learn HTML Through a Magical Coding Adventure</h2>
+    <p>
+        Join <strong>Pixel Panda</strong> and <strong>Professor Owl</strong> as they
+        explore the magical world of HTML. Instead of simply memorizing tags,
+        learners practice each tag, write code, run their webpage, and discover
+        how HTML brings a website to life.
+    </p>
+
+    <p>
+        Complete each challenge, track your progress, and continue your journey
+        toward becoming an HTML coding explorer.
+    </p>
+
+    <!-- FAQ Section -->
+    <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+
+    <!-- Internal Links -->
+    <p>
+        Ready to explore more?
+        Try our
+        <a href="/box-shadow-generator">Box Shadow Generator</a>
+        or explore the
+        <a href="/css-formatter">CSS Formatter</a>
+        to continue building your developer skills.
+    </p>
+
+</section>
+
+
+</div>
+<!-- Certificate Name Popup -->
+<div id="certificateModal" class="certificate-modal">
+
+    <div class="certificate-modal-content">
+
+        <button type="button"
+                class="certificate-modal-close"
+                onclick="closeCertificatePopup()">
+            &times;
+        </button>
+
+        <div class="certificate-popup-icon">
+            🎓
+        </div>
+
+        <h2>You did it!</h2>
+
+        <p>
+            You completed the Magical HTML Lab!
+        </p>
+
+        <label for="certificateChildName">
+            What's your name?
+        </label>
+
+        <input type="text"
+               id="certificateChildName"
+               placeholder="Enter your name"
+               maxlength="50"
+               autocomplete="off">
+
+        <div id="certificateNameError"
+             class="certificate-name-error">
+            Please enter your name.
+        </div>
+
+        <button type="button"
+                class="get-certificate-button"
+                onclick="getCertificate()">
+            Get My Certificate ✨
+        </button>
+
+    </div>
+
+</div>
+<!-- =========================================================
+     CERTIFICATE CELEBRATION
+     ========================================================= -->
+
+<div id="certificateCelebration" class="certificate-celebration">
+
+    <div class="celebration-card">
+
+        <button type="button"
+                class="celebration-close"
+                onclick="closeCertificateCelebration()">
+            &times;
+        </button>
+
+        <div class="celebration-characters">
+
+            <div class="celebration-panda">
+                🐼
+            </div>
+
+            <div class="celebration-owl">
+                🦉
+            </div>
+
+        </div>
+
+        <div class="celebration-stars">
+            ✨ ⭐ ✨
+        </div>
+
+        <h1>You Did It!</h1>
+
+        <h2>Magical HTML Lab Complete!</h2>
+
+        <p>
+            You've completed all the lessons and challenges
+            in <strong>Pixel Panda HTML Adventures</strong>.
+        </p>
+
+        <div class="completion-badge">
+            <span>✓</span>
+            <strong>9 / 9 Challenges Complete</strong>
+        </div>
+
+        <p class="celebration-message">
+            Pixel Panda and Professor Owl are proud of you!
+            🎉
+        </p>
+
+        <button type="button"
+                class="celebration-certificate-btn"
+                onclick="openCertificateFromCelebration()">
+            🎓 View My Certificate
+        </button>
+
+    </div>
+
+</div>
+
+<script src="~/js/html-practice-lab.js"></script>
+@section HeadContent {
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" 
+    view-data='new ViewDataDictionary(ViewData) 
+{
+    ["Title"] = "HTML Magical Lab - Free Interactive HTML Practice for Beginners | DevToolsWorld",
+    ["Description"] = "Learn and practice HTML with our free interactive HTML Magical Lab. Practice HTML tags, write code, see live results, complete challenges, and earn a certificate.",
+    ["keywords"] = "HTML Magical Lab, HTML practice lab, learn HTML online, HTML practice for beginners, interactive HTML editor, HTML coding practice, HTML learning tool, HTML exercises, HTML playground, learn HTML for kids, HTML practice online, beginner HTML tutorial, HTML coding for children, HTML live preview, HTML practice exercises",
+    ["image"] = "html-magical-lab.png" }' />
+}

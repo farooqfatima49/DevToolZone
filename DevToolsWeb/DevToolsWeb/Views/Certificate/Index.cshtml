@@ -1,0 +1,197 @@
+﻿@{
+    ViewData["Title"] = "HTML Certificate";
+}
+<style>
+    @@page {
+    size: A4 portrait;
+}
+    .certificate {
+        position: relative;
+        width: 100%;
+        max-width: 1054px;
+        margin: auto;
+    }
+
+        .certificate img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+
+    /* =========================================
+           CHILD NAME
+           ========================================= */
+
+    .certificate-name {
+        position: absolute;
+        top: 35.3%;        
+        left: 50%;
+        transform: translateX(-50%);
+        width: 70%;
+        text-align: center;
+        font-family: Georgia, serif;
+        font-size: 38px;
+        font-weight: bold;
+        color: #08295f;
+        white-space: nowrap;
+    }
+
+    /* =========================================
+       CERTIFICATE ACTIONS
+       ========================================= */
+
+    /* =========================================
+       CERTIFICATE WRAPPER
+       ========================================= */
+
+    .certificate-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 1054px;
+        margin: 0 auto;
+    }
+
+
+    /* =========================================
+       CERTIFICATE
+       ========================================= */
+
+    .certificate {
+        position: relative;
+        width: 100%;
+    }
+
+        .certificate img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+
+    /* =========================================
+       CERTIFICATE ACTIONS
+       TOP RIGHT
+       ========================================= */
+
+    .certificate-actions {
+        position: absolute;
+        top: 90px;
+        right: 15px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        z-index: 10;
+    }
+
+    .certificate-action-btn {
+        border: none;
+        border-radius: 8px;
+        padding: 10px 16px;
+        background: #022296;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .certificate-action-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .certificate-action-btn.secondary {
+            background: #ffffff;
+            color: #022296;
+            border: 2px solid #022296;
+        }
+
+
+    /* =========================================
+       MOBILE
+       ========================================= */
+
+    @@media (max-width: 600px) {
+
+        .certificate-actions {
+            top: 8px;
+            right: 8px;
+            gap: 5px;
+        }
+
+        .certificate-action-btn {
+            padding: 7px 10px;
+            font-size: 11px;
+            border-radius: 6px;
+        }
+    }
+    /* =========================================
+           COMPLETION DATE
+           ========================================= */
+
+    .certificate-date {
+        position: absolute;
+        top: 91.0%;
+        left: 24%;
+        transform: translateX(-50%);
+        width: 25%;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        color: #08295f;
+    }
+
+
+    /* =========================================
+           MOBILE
+           ========================================= */
+
+    @@media (max-width: 768px) {
+        .certificate-name
+
+    {
+        font-size: 24px;
+    }
+
+    .certificate-date {
+        font-size: 12px;
+    }
+
+    }
+</style>
+<div class="glass-card">
+<div class="certificate-actions">
+
+    <button type="button"
+            class="certificate-action-btn"
+            onclick="downloadCertificate()">
+        ⬇ Download Certificate
+    </button>
+
+    <button type="button"
+            class="certificate-action-btn secondary"
+            onclick="printCertificate()">
+        🖨 Print Certificate
+    </button>
+
+</div>
+<div class="certificate">
+
+    <img src="/images/certificate.png"
+         alt="Magical HTML Lab Certificate">
+
+    <div id="certificateName"
+         class="certificate-name">
+    </div>
+
+    <div id="certificateDate"
+         class="certificate-date">
+    </div>
+
+</div>
+
+</div>
+<script src="~/js/certificate.js"></script>

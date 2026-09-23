@@ -127,6 +127,11 @@ app.MapControllerRoute(
     pattern: "api-builder",
     defaults: new { controller = "ApiBuilder", action = "Index" }
 );
+app.MapControllerRoute(
+    name: "htnl practice",
+    pattern: "html-practice",
+    defaults: new { controller = "HtmlPractice", action = "Index" }
+);
 app.UseResponseCompression();
 
 app.UseStaticFiles();
