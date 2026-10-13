@@ -15,7 +15,6 @@ editor1.updateText('');
 editor2.updateText('');
 
 function clearEditors() {
-    debugger
     const ace1 = editor1.aceEditor;
     const ace2 = editor2.aceEditor;
 

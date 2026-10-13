@@ -1,38 +1,46 @@
-﻿let inputEditor, outputEditor;
-require.config({
-    paths: {
-        vs: 'https://unpkg.com/monaco-editor@0.45.0/min/vs'
-    }
-});
+﻿//let inputEditor, outputEditor;
 
-require(["vs/editor/editor.main"], function () {
+//require.config({
+//    paths: {
+//        vs: 'https://unpkg.com/monaco-editor@0.45.0/min/vs'
+//    }
+//});
+//window.MonacoEnvironment = {
+//    getWorkerUrl: function () {
+//        return `data:text/javascript;charset=utf-8,${encodeURIComponent(`
+//                    self.MonacoEnvironment = { baseUrl: 'https://unpkg.com/monaco-editor@0.45.0/min/' };
+//                    importScripts('https://unpkg.com/monaco-editor@0.45.0/min/vs/base/worker/workerMain.js');
+//                `)}`;
+//    }
+//};
+//require(["vs/editor/editor.main"], function () {
 
-    inputEditor = monaco.editor.create(document.getElementById("inputEditor"), {
-        value: "",
-        language: "css",
-        theme: "vs",
-        automaticLayout: true,
-        formatOnPaste: true,
-        formatOnType: true
-    });
+//    inputEditor = monaco.editor.create(document.getElementById("inputEditor"), {
+//        value: "",
+//        language: "css",
+//        theme: "vs",
+//        automaticLayout: true,
+//        formatOnPaste: true,
+//        formatOnType: true
+//    });
 
-    outputEditor = monaco.editor.create(document.getElementById("outputEditor"), {
-        value: "",
-        language: "css",
-        theme: "vs",
-        readOnly: true,
-        automaticLayout: true
-    });
-    inputEditor.onDidChangeModelContent(() => {
-        toggleButtons();
-    });
-    outputEditor.onDidChangeModelContent(() => {
-        toggleOutputButtons();
-    });
+//    outputEditor = monaco.editor.create(document.getElementById("outputEditor"), {
+//        value: "",
+//        language: "css",
+//        theme: "vs",
+//        readOnly: true,
+//        automaticLayout: true
+//    });
+//    inputEditor.onDidChangeModelContent(() => {
+//        toggleButtons();
+//    });
+//    outputEditor.onDidChangeModelContent(() => {
+//        toggleOutputButtons();
+//    });
 
-}, function (err) {
-    console.error("Monaco failed to load:", err);
-});
+//}, function (err) {
+//    console.error("Monaco failed to load:", err);
+//});
 function getInput() {
     return inputEditor.getValue();
 }

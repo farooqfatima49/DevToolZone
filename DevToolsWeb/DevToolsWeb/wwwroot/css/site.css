@@ -1,5 +1,5 @@
 
-/* ================== THEME VARIABLES ================== */
+
 :root {
     --bg-color: #f8fafc;
     --card-bg: #ffffff;
@@ -56,7 +56,7 @@ body.dark-mode {
     --button: #4169E1;
 }
 
-/* ================== BODY ================== */
+
 body {
     margin: 0;
     font-family: 'Inter', sans-serif;
@@ -81,7 +81,7 @@ html {
     flex: 1;
     padding-bottom: 20px;
 }
-/* ================== PAGE WRAPPER ================== */
+
 .page-bg {
     min-height: 100vh;
     padding: 60px 20px;
@@ -89,16 +89,18 @@ html {
     justify-content: center;
 }
 
-/* ================== MAIN CARD ================== */
+
 .glass-card {
     width: 100%;
     max-width: 1500px;
+    
     background: var(--card-bg);
     border-radius: 18px;
     padding: 50px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
     transition: 0.3s ease;
 }
+
 .btn-format {
     background: #3B82F6;
     color: white;
@@ -108,14 +110,17 @@ html {
     background: #F59E0B;
     color: white;
 }
+
 .btn-postman {
     background: #FF6C37;
     color: white;
 }
+
 .btn-openapi {
     background: #85EA2D;
     color: white;
 }
+
 .btn-beautify {
     background: #10B981;
     color: white;
@@ -125,10 +130,11 @@ html {
     background: #EF4444;
     color: white;
 }
+
 .dark-mode .btn {
     color: white;
 }
-/* ================== HEADINGS ================== */
+
 h1 {
     text-align: center;
     font-weight: 700;
@@ -143,7 +149,7 @@ h1 {
     opacity: 0.8;
 }
 
-/* ================== TOP BAR & THEME TOGGLE ================== */
+
 .top-bar {
     display: flex;
     justify-content: flex-end;
@@ -156,7 +162,7 @@ h1 {
     gap: 8px;
 }
 
-/* Switch */
+
 .switch {
     position: relative;
     display: inline-block;
@@ -199,7 +205,7 @@ input:checked + .slider {
         transform: translateX(26px);
     }
 
-/* ================== EDITOR LAYOUT ================== */
+
 
 
 .editor-box {
@@ -214,22 +220,25 @@ input:checked + .slider {
         font-weight: 600;
         color: #333
     }
+
 .resultbox {
     background: #F8F9FA;
 }
+
 .card-body label {
     margin-bottom: 10px;
     font-weight: 600;
     color: var(--text-white-bg)
 }
+
 .card-panel label {
     margin-bottom: 10px;
     font-weight: 600;
     color: #333
 }
-/* ================== TEXTAREAS ================== */
+
 textarea {
-    height: 450px;
+    height: 600px;
     padding: 15px;
     font-family: Consolas, monospace;
     font-size: 14px;
@@ -257,7 +266,6 @@ textarea {
     border-radius: 8px;
     transition: all 0.3s ease;
     outline: none;
-    
 }
 
 body.dark-mode .contact-box input,
@@ -265,15 +273,15 @@ body.dark-mode .contact-box textarea {
     border: 1px solid #555;
 }
 
-/* Focus highlight */
+
 .contact-box input:focus,
 .contact-box textarea:focus {
-    border-color: #007bff; /* Blue border on focus */
+    border-color: #007bff;
     box-shadow: 0 0 5px rgba(0,123,255,0.5);
 }
 
 
-/* ================== BUTTONS ================== */
+
 
 button {
     border-radius: 8px;
@@ -287,45 +295,39 @@ button {
 .button-group {
     margin-top: 35px;
     text-align: center;
-    /*display: flex;
-    flex-wrap: wrap;
-    gap: 10px;*/
 }
-    /*.button-group .btn {
-        flex: 1 1 auto;
-    }*/
-/* Light mode buttons */
+
+
 .btn-light {
-    background: var(--btn-devTool-light-bg); /* blue button */
-    color: var(--btn-devTool-light-col); /* white text */
+    background: var(--btn-devTool-light-bg);
+    color: var(--btn-devTool-light-col);
 }
 
     .btn-light:hover {
-        background: var(--btn-devTool-light-bg-hov); /* darker blue on hover */
+        background: var(--btn-devTool-light-bg-hov);
         color: var(--btn-devTool-light-col);
     }
 
-/* Disabled buttons */
-.btn-light:disabled {
-    background: #cbd5e1; /* light gray */
-    color: #94a3b8;
-    cursor: not-allowed;
-}
 
-/* Dark mode buttons */
+    .btn-light:disabled {
+        background: #cbd5e1;
+        color: #94a3b8;
+        cursor: not-allowed;
+    }
+
+
 .dark-mode .btn-light {
-    background: var(--btn-devTool-dark-bg); /* lighter blue in dark mode */
-    /*color: var(--btn-devTool-dark-col);*/ 
+    background: var(--btn-devTool-dark-bg);
 }
 
     .dark-mode .btn-light:hover {
         background: var(--btn-devTool-dark-bg-hov);
     }
 
-.dark-mode .btn-light:disabled {
-    background: #334155;
-    color: #94a3b8;
-}
+    .dark-mode .btn-light:disabled {
+        background: #334155;
+        color: #94a3b8;
+    }
 
 .btn {
     padding: 12px 22px;
@@ -334,9 +336,11 @@ button {
     font-weight: 600;
     cursor: pointer;
 }
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
+
+    .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+        box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    }
+
 #matchCount {
     background: #e9f0ff;
     padding: 4px 8px;
@@ -344,14 +348,14 @@ button {
     font-size: 12px;
 }
 
-/* ================== MESSAGE ================== */
+
 .message {
     margin-top: 25px;
     text-align: center;
     font-weight: 600;
 }
 
-/* ================== FAQ ================== */
+
 .faq-card {
     background: rgba(255, 255, 255, 0.85);
     border-radius: 15px;
@@ -361,10 +365,12 @@ button {
     box-shadow: 0 8px 25px rgba(0,0,0,0.1);
     backdrop-filter: blur(10px);
 }
+
 .faq-item {
     border-bottom: 1px solid var(--border-color);
     margin-bottom: 10px;
 }
+
     .faq-item button.faq-question {
         width: 100%;
         text-align: left;
@@ -398,9 +404,11 @@ button {
     background: var(--btn-devTool-dark-bg);
     color: var(--btn-devTool-dark-col);
 }
+
     .dark-mode .faq-question:hover {
         background: var(--btn-devTool-dark-bg-hov);
     }
+
 .dark-mode .page-bg.faq-page {
     background: var(--btn-devTool-dark-col);
 }
@@ -409,6 +417,7 @@ button {
     background: rgba(40, 40, 40, 0.85);
     color: #ddd;
 }
+
 .faq-answer {
     max-height: 0;
     overflow: hidden;
@@ -417,9 +426,10 @@ button {
     background: var(--card-bg);
 }
 
-.faq-answer p {
-    margin: 10px 0;
-}
+    .faq-answer p {
+        margin: 10px 0;
+    }
+
 .faq-question::after {
     content: '+';
     font-weight: bold;
@@ -429,7 +439,7 @@ button {
 .faq-question.active::after {
     content: '-';
 }
-/* ================== FIND REPLACE ================== */
+
 .find-replace {
     margin: 15px 0;
     display: flex;
@@ -437,16 +447,17 @@ button {
     flex-wrap: wrap;
 }
 
-.find-replace input {
-    padding: 8px 12px;
-    border-radius: 6px;
-    border: 1px solid #cbd5e1;
-    flex: 1 1 150px;
-}
+    .find-replace input {
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        flex: 1 1 150px;
+    }
 
-.find-replace button {
-    flex: 0 0 auto;
-}
+    .find-replace button {
+        flex: 0 0 auto;
+    }
+
 .find-replace,
 .replace-key-value {
     margin: 15px 0;
@@ -455,16 +466,16 @@ button {
     flex-wrap: wrap;
 }
 
-/* Input fields styling */
-.find-replace input,
-.replace-key-value input {
-    padding: 10px 14px;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
-    flex: 1 1 150px;
-    font-size: 14px;
-    transition: border-color 0.3s, box-shadow 0.3s;
-}
+
+    .find-replace input,
+    .replace-key-value input {
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        flex: 1 1 150px;
+        font-size: 14px;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
 
 .editor-find-bar {
     display: flex !important;
@@ -480,24 +491,24 @@ button {
 }
 
 
-.editor-find-bar input {
-    background: #f5f5f5;
-    border: none;
-    border-radius: 8px;
-}
+    .editor-find-bar input {
+        background: #f5f5f5;
+        border: none;
+        border-radius: 8px;
+    }
 
-.editor-find-bar input {
-    padding: 6px 10px;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-}
+    .editor-find-bar input {
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
 
-.editor-find-bar button {
-    padding: 5px 10px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
+    .editor-find-bar button {
+        padding: 5px 10px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
 
 .editor-card {
     background: #ffffff;
@@ -507,7 +518,6 @@ button {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    /*flex: 1 1 48%;*/
 }
 
 .editor-wrapper {
@@ -516,7 +526,7 @@ button {
     gap: 28px;
     margin-top: 30px;
 }
-/* Dark mode */
+
 .dark-mode .editor-card {
     background: #1c1c1c;
     box-shadow: 0 8px 24px rgba(0,0,0,0.5);
@@ -526,20 +536,20 @@ button {
     display: none !important;
 }
 
-/* Dark Mode */
+
 .dark-mode .navbar {
     background-color: #1e1e1e !important;
     border-bottom: 1px solid #444 !important;
 }
 
-.dark-mode .navbar .nav-link,
-.dark-mode .navbar .navbar-brand {
-    color: #e6e6e6 !important;
-}
+    .dark-mode .navbar .nav-link,
+    .dark-mode .navbar .navbar-brand {
+        color: #e6e6e6 !important;
+    }
 
-.dark-mode .navbar .nav-link:hover {
-    color: #4da3ff !important;
-}
+        .dark-mode .navbar .nav-link:hover {
+            color: #4da3ff !important;
+        }
 
 .dark-mode .navbar-toggler-icon {
     filter: invert(1);
@@ -550,35 +560,38 @@ button {
     border-bottom: 1px solid #333;
 }
 
-.dark-mode .editor-find-bar input {
-    background: #2a2a2a;
-    color: white;
-    border: 1px solid #444;
-}
+    .dark-mode .editor-find-bar input {
+        background: #2a2a2a;
+        color: white;
+        border: 1px solid #444;
+    }
+
 .find-group, .replace-group {
     display: flex;
     align-items: center;
     gap: 6px;
     flex-wrap: wrap;
 }
+
 .input-wrapper {
     position: relative;
     flex: 1;
 }
 
-.input-wrapper input {
-    width: 100%;
-    padding: 6px 30px 6px 10px; /* space for search icon */
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-}
+    .input-wrapper input {
+        width: 100%;
+        padding: 6px 30px 6px 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+    }
 
 .dark-mode .input-wrapper input {
     background: #3c3c3c;
     border-color: #555;
     color: #eee;
 }
+
 .search-btn {
     position: absolute;
     right: 4px;
@@ -591,6 +604,7 @@ button {
 .dark-mode .search-btn {
     color: #ddd;
 }
+
 .nav-btn {
     background: #e0e0e0;
     border: none;
@@ -601,15 +615,16 @@ button {
     transition: 0.2s;
 }
 
-.nav-btn:hover {
-    background: #d0d0d0;
-}
+    .nav-btn:hover {
+        background: #d0d0d0;
+    }
+
 .match-counter {
     font-size: 13px;
     color: #333;
 }
 
-/* Close button small top-right */
+
 .close-btn {
     position: absolute;
     top: 4px;
@@ -629,13 +644,14 @@ button {
 .dark-mode .close-btn {
     color: #e9f0ff;
 }
+
 .dark-mode .nav-btn {
     background: #555;
 }
 
-.dark-mode .nav-btn:hover {
-    background: #666;
-}
+    .dark-mode .nav-btn:hover {
+        background: #666;
+    }
 
 .footer {
     background: #f8f9fa;
@@ -668,14 +684,15 @@ button {
     list-style: none;
     padding: 0;
 }
+
 .footer a {
     text-decoration: none;
     color: #333;
 }
 
-.footer a:hover {
-    color: #0d6efd;
-}
+    .footer a:hover {
+        color: #0d6efd;
+    }
 
 .footer-bottom {
     text-align: center;
@@ -683,29 +700,32 @@ button {
     padding-top: 15px;
     border-top: 1px solid #ddd;
 }
-.footer-social-youtube i{
+
+.footer-social-youtube i {
     color: #FF0000 !important;
 }
 
-.footer-social-tiktok i{
+.footer-social-tiktok i {
     color: #000000 !important;
 }
-.dark-mode  .footer-social-tiktok i {
+
+.dark-mode .footer-social-tiktok i {
     color: #ffffff !important;
 }
 
-    .footer-social-youtube i,
-    .footer-social-tiktok i {
-        margin-right: 6px;
-    }
+.footer-social-youtube i,
+.footer-social-tiktok i {
+    margin-right: 6px;
+}
+
 .dark-mode .footer {
     background: #1e1e1e;
     color: #ccc;
 }
 
-.dark-mode .footer a {
-    color: #ddd;
-}
+    .dark-mode .footer a {
+        color: #ddd;
+    }
 
 .dark-mode .footer-bottom {
     border-color: #444;
@@ -713,7 +733,6 @@ button {
 
 .hero {
     background: url('/images/devtoolsbanner.png') no-repeat center center/cover;
-    /*height: 70vh;*/
     display: flex;
     align-items: center;
     justify-content: center;
@@ -724,7 +743,7 @@ button {
     z-index: 1;
 }
 
-    /* optional dark overlay for better text visibility */
+
     .hero::before {
         content: "";
         position: absolute;
@@ -747,17 +766,18 @@ button {
     font-size: 18px;
     color: #ffffff;
 }
+
 .hero a {
     margin: 20px 0;
     font-size: 18px;
     color: #ffffff;
 }
-.hero a:hover {
-    
-    color: #ffffff;
-}
 
-/* Tools Section */
+    .hero a:hover {
+        color: #ffffff;
+    }
+
+
 .tools {
     padding: 60px 80px;
     text-align: center;
@@ -770,7 +790,7 @@ button {
     margin-top: 40px;
 }
 
-/* Footer */
+
 
 .contact-box {
     max-width: 600px;
@@ -781,22 +801,22 @@ button {
     box-shadow: 0 4px 15px rgba(0,0,0,0.08);
 }
 
-.contact-box input,
-.contact-box textarea {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 15px;
-    border-radius: 6px;
-    border: 1px solid #ddd;
-}
+    .contact-box input,
+    .contact-box textarea {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+    }
 
-.contact-box button {
-    background: #4e73df;
-    color: white;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 6px;
-}
+    .contact-box button {
+        background: #4e73df;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 6px;
+    }
 
 .alert-success {
     background: #d4edda;
@@ -821,6 +841,7 @@ button {
     color: #721c24;
     margin-bottom: 15px;
 }
+
 .footer .footer-links li {
     position: relative;
 }
@@ -831,38 +852,43 @@ button {
     padding: 5px 10px;
     display: block;
 }
+
 .dark-mode .footer .footer-links a {
     text-decoration: none;
     color: #333;
     padding: 5px 10px;
     display: block;
 }
-.dark-mode .footer .footer-links a:not(.droplnk) {
-    color: #ccc;
-}
+
+    .dark-mode .footer .footer-links a:not(.droplnk) {
+        color: #ccc;
+    }
+
 .footer .footer-links a:hover {
     color: #2563eb;
 }
 
-/* Dropdown container (hidden by default) */
 
 
 
-/* Dropdown items */
+
+
 .dropdown-content li a {
     padding: 8px 12px;
     color: #333;
 }
 
-/* Show dropdown on hover */
+
 .dropdown:hover .dropdown-content {
     display: block;
 }
+
 .input-wrapper > .dropdown {
     position: relative;
     display: inline-block;
     margin-top: 6px;
 }
+
 .btn-dropdown {
     background: #2575fc;
     color: #fff;
@@ -873,9 +899,9 @@ button {
     font-size: 13px;
 }
 
-.btn-dropdown i {
-    margin-left: 4px;
-}
+    .btn-dropdown i {
+        margin-left: 4px;
+    }
 
 .dropdown-content {
     display: none;
@@ -888,22 +914,19 @@ button {
     top: 30px;
     left: 0;
 }
-.dropdown-content a {
-    display: block;
-    padding: 6px 10px;
-    text-decoration: none;
-    color: #333;
-    font-size: 13px;
-}
 
-.dropdown-content a:hover {
-    background: #e0e0e0;
-}
+    .dropdown-content a {
+        display: block;
+        padding: 6px 10px;
+        text-decoration: none;
+        color: #333;
+        font-size: 13px;
+    }
 
-.dropdown:hover .dropdown-content {
-    display: block;
-}
-/*JsonConverter*/
+        .dropdown-content a:hover {
+            background: #e0e0e0;
+        }
+
 .converter-wrapper {
     max-width: 1400px;
     margin: auto;
@@ -923,14 +946,12 @@ button {
 }
 
     .converter-toolbar select {
-        /* padding: 8px 12px;*/
         border-radius: 6px;
         border: 1px solid #ccc;
         margin: 6px;
-        /* font-size: 14px;*/
     }
 
-/* ============Editor=============== */
+
 .editor-box {
     flex: 1;
     background: white;
@@ -948,31 +969,23 @@ button {
     border: 1px solid #ddd;
     border-radius: 6px;
     width: 100%;
-    min-height: 500px; /* starting height */
+    min-height: 600px;
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
-    white-space: pre; /* preserve JSON formatting */
+    white-space: pre;
     font-family: monospace;
     border: 1px solid #ddd;
     padding: 10px;
     box-sizing: border-box;
-    min-width: 600px;
+    min-width: 0;
 }
-/*.editor {
-    width: 100%;
-    min-height: 250px;
-    height: auto;
-    max-height: none;*/ /* allow unlimited growth */
-    /*overflow: visible;*/ /* important */
-    /*white-space: pre;*/ /* preserve JSON formatting */
-    /*font-family: monospace;
-    border: 1px solid #ddd;
-    padding: 10px;
-    box-sizing: border-box;
-}*/
+
+
+
+
 .output-editor {
-    height: 500px;
+    height: 600px;
     overflow: auto;
     text-wrap: auto;
     padding: 10px;
@@ -980,20 +993,22 @@ button {
     border: 1px solid #ddd;
     color: #333
 }
+
 .jsoneditor {
     border: 1px solid #ddd !important
 }
+
 .dark-mode .seo-content {
-    color:white
+    color: white
 }
 
-    
+
 .navbar .nav-item.dropdown {
     position: relative;
     z-index: 1000
 }
 
-/* Hide dropdown initially */
+
 .navbar .dropdown-content {
     display: none;
     position: absolute;
@@ -1007,37 +1022,36 @@ button {
     z-index: 1000;
 }
 
-    /* Dropdown links */
-.navbar .dropdown-content li {
-    list-style: none;
-}
 
-.navbar .dropdown-content li a {
-    display: block;
-    padding: 10px 16px;
-    text-decoration: none;
-    color: #333;
-    font-size: 14px;
-    transition: 0.2s;
-}
+    .navbar .dropdown-content li {
+        list-style: none;
+    }
 
-/* Hover effect */
-.navbar .dropdown-content li a:hover {
-    background-color: #f5f5f5;
-    color: #000;
-}
+        .navbar .dropdown-content li a {
+            display: block;
+            padding: 10px 16px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            transition: 0.2s;
+        }
 
-/* Show on hover */
+
+            .navbar .dropdown-content li a:hover {
+                background-color: #f5f5f5;
+                color: #000;
+            }
+
+
 .navbar .nav-item.dropdown:hover .dropdown-content {
     display: block;
 }
-.dark-mode h2{
+
+.dark-mode h2 {
     color: #ffffff
 }
-/*.dark-mode .card h3 {
-    color: #ffffff
-}*/
-seo-content {
+
+.seo-content {
     max-width: 900px;
     margin: 60px auto;
     padding: 40px;
@@ -1049,45 +1063,49 @@ seo-content {
     color: #333;
 }
 
-/* Headings */
-.seo-content h1 {
-    font-size: 32px;
-    font-weight: 700;
-    margin-bottom: 20px;
-    color: #111;
-}
 
-.seo-content h2 {
-    font-size: 22px;
-    margin-top: 35px;
-    margin-bottom: 15px;
-    font-weight: 600;
-    color: #222;
-    border-left: 4px solid #4f46e5;
-    padding-left: 12px;
-}
+    .seo-content h1 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #111;
+    }
+
+    .seo-content h2 {
+        font-size: 22px;
+        margin-top: 35px;
+        margin-bottom: 15px;
+        font-weight: 600;
+        color: #222;
+        border-left: 4px solid #4f46e5;
+        padding-left: 12px;
+    }
+
 .card-body h5, .card-body h6 {
     color: #333;
 }
+
 .dark-mode .resultpnl {
     color: #222;
 }
+
 .card h3, .modal-header h3, .close {
     color: #222
 }
+
 .seo-content h3 {
     font-size: 18px;
     margin-top: 20px;
     font-weight: 600;
 }
 
-/* Paragraph */
+
 .seo-content p {
     margin-bottom: 16px;
     color: #555;
 }
 
-/* Lists */
+
 .seo-content ul,
 .seo-content ol {
     padding-left: 20px;
@@ -1098,7 +1116,7 @@ seo-content {
     margin-bottom: 8px;
 }
 
-/* Code Blocks */
+
 .seo-content pre {
     background: #f5f7fa;
     padding: 20px;
@@ -1115,16 +1133,17 @@ seo-content {
     font-size: 14px;
 }
 
-/* Links */
+
 .seo-content a {
     color: #4f46e5;
     text-decoration: none;
     font-weight: 500;
 }
 
-.seo-content a:hover {
-    text-decoration: underline;
-}
+    .seo-content a:hover {
+        text-decoration: underline;
+    }
+
 .dark-mode .seo-content {
     background: #1e1e1e;
     color: #ddd;
@@ -1133,28 +1152,28 @@ seo-content {
     padding: 16px;
 }
 
-.dark-mode .seo-content h1,
-.dark-mode .seo-content h2,
-.dark-mode .seo-content h3 {
-    color: #fff;
-}
+    .dark-mode .seo-content h1,
+    .dark-mode .seo-content h2,
+    .dark-mode .seo-content h3 {
+        color: #fff;
+    }
 
-.dark-mode .seo-content p {
-    color: #ccc;
-}
+    .dark-mode .seo-content p {
+        color: #ccc;
+    }
 
-.dark-mode .seo-content pre {
-    background: #111827;
-    border: 1px solid #2d3748;
-}
+    .dark-mode .seo-content pre {
+        background: #111827;
+        border: 1px solid #2d3748;
+    }
 
-.dark-mode .seo-content code {
-    background: #2d3748;
-}
+    .dark-mode .seo-content code {
+        background: #2d3748;
+    }
 
-.dark-mode .seo-content a {
-    color: #818cf8;
-}
+    .dark-mode .seo-content a {
+        color: #818cf8;
+    }
 
 .replace-buttons {
     display: contents;
@@ -1163,9 +1182,8 @@ seo-content {
 .about-page {
     padding: 60px 20px;
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    /*background-color: #f9f9f9;*/
     color: #333;
-}  
+}
 
 .about-content {
     display: grid;
@@ -1184,12 +1202,14 @@ seo-content {
     .card:hover {
         transform: translateY(-5px);
     }
+
 .editor-card:hover {
     transform: translateY(-5px);
 }
-    .card h3 {
-        margin-bottom: 15px;
-    }
+
+.card h3 {
+    margin-bottom: 15px;
+}
 
 .about-card {
     background: #fff;
@@ -1197,29 +1217,33 @@ seo-content {
     padding: 25px;
     box-shadow: 0 6px 18px rgba(0,0,0,0.08);
 }
-    transition: transform 0.3s, box-shadow 0.3s;
 
-    .about-card h2 {
-        margin-bottom: 12px;
-        color: #2575fc;
-    }
+transition: transform 0.3s, box-shadow 0.3s;
 
-    .about-card ul {
-        padding-left: 20px;
-    }
+.about-card h2 {
+    margin-bottom: 12px;
+    color: #2575fc;
+}
 
-    .about-card li {
-        margin-bottom: 8px;
-    }
+.about-card ul {
+    padding-left: 20px;
+}
 
-    .about-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    }
-    .about-card p, li {
-        color: var(--text-color);
-    }
-.cta-section h3, p  {
+.about-card li {
+    margin-bottom: 8px;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.about-card p, li {
+    color: var(--text-color);
+}
+
+.cta-section h3,
+.cta-section p {
     color: var(--text-color);
 }
 
@@ -1238,7 +1262,7 @@ seo-content {
             text-decoration: underline;
         }
 
-/* Dark mode support */
+
 
 
 .dark-mode .about-card {
@@ -1250,17 +1274,18 @@ seo-content {
     .dark-mode .cta-section a {
         color: #6ab7ff;
     }
+
 .about-card a {
     color: #6ab7ff;
     ;
     text-decoration: none;
 }
 
-        .about-card a:hover {
-            text-decoration: underline;
-        }
+    .about-card a:hover {
+        text-decoration: underline;
+    }
 
-/* Dark mode support */
+
 .dark-mode .privacy-page {
     background: #1e1e1e;
     color: #ddd;
@@ -1276,7 +1301,7 @@ seo-content {
         color: #6ab7ff;
     }
 
- /*   Contact Page*/
+
 .page-bg {
     padding: 60px 20px;
     display: flex;
@@ -1332,6 +1357,7 @@ seo-content {
     margin-bottom: 20px;
     font-weight: 600;
 }
+
 .builder-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1365,18 +1391,11 @@ label {
 
     .data-table th,
     .data-table td {
-        /* border: 1px solid var(--border);*/
         color: #333;
         padding: 10px;
     }
 
-/*.data-table tbody tr {
-        background: var(--card);
-    }
 
-        .data-table tbody tr:hover {
-            background: var(--hover);
-        }*/
 
 .section-header {
     display: flex;
@@ -1431,7 +1450,7 @@ button {
     background: white;
     width: 65%;
     max-width: 800px;
-    margin: 8% auto; /* vertical + horizontal center */
+    margin: 8% auto;
     padding: 20px;
     border-radius: 12px;
     box-shadow: 0 10px 40px rgba(0,0,0,0.3);
@@ -1498,7 +1517,7 @@ button {
         grid-template-columns: 1fr;
     }
 }
-/* Dark mode support */
+
 .dark-mode .page-bg {
     background: var(--pg-devTool-dark-bg);
     color: var(--pg-devTool-dark-col);
@@ -1510,7 +1529,6 @@ button {
 }
 
 .dark-mode .form-group label {
-    /*color: #ddd;*/
 }
 
 .dark-mode .form-group input,
@@ -1525,18 +1543,19 @@ button {
         border-color: #6ab7ff;
         box-shadow: 0 0 5px rgba(106, 183, 255, 0.4);
     }
+
 .dark-mode td,
 th {
     border-color: #6ab7ff;
     color: #ddd;
 }
+
 .download-dropdown {
     position: relative;
     display: inline-block;
 }
 
 .download-btn {
-   /*background: #007bff;*/
     color: white;
     border: none;
     border-radius: 5px;
@@ -1569,14 +1588,12 @@ th {
 .download-dropdown:hover .download-menu {
     display: block;
 }
-.download-dropdown:hover .download-menu {
-    display: block;
-}
 
 .download-btn:disabled + .download-menu {
     display: none;
     pointer-events: none;
 }
+
 .logo-container {
     display: flex;
     align-items: center;
@@ -1588,28 +1605,25 @@ th {
     font-weight: bold;
     color: #333;
 }
-/* Allow logo to go outside navbar */
 
 
-/* Floating logo */
+
+
 .logo-wrapper {
     position: absolute;
-    top: -35px; /* controls how much it comes out */
-   
+    top: -35px;
     z-index: 1050;
 }
 
-/* Logo image */
+
 .logo {
     height: 185px;
-    width: auto;
-    display: block;
 }
 
-/* Prevent menu overlapping logo */
 .navbar .container-fluid {
     padding-left: 200px;
 }
+
 .tools-section {
     padding: 40px 20px;
     max-width: 1200px;
@@ -1658,35 +1672,15 @@ th {
         color: #666;
         line-height: 1.4;
     }
-/*html lab*/
 
 
-/* =========================================================
-   HTML MAGIC LAB
-   Clean / Modern / Educational
-   ========================================================= */
-/*:root {
-    --primary: #022296;
-    --text: #172033;
-    --muted: #697386;
-    --border: #e5e8ef;
-    --background: #f7f9fc;
-    --white: #ffffff;*/
-/* HTML Tag Colors */
-/*--html: #FFC107;
-    --head: #1E90FF;
-    --title: #FF4500;
-    --body: #E53935;
-    --h1: #63B32E;
-    --p: #8E44AD;
-    --img: #8E44AD;
-    --a: #8E44AD;
-    --button: #8E44AD;
-}*/
 
-/* =========================================================
-   CERTIFICATE POPUP
-   ========================================================= */
+
+
+
+
+
+
 
 .certificate-modal {
     display: none;
@@ -1809,9 +1803,7 @@ th {
     font-size: 13px;
     text-align: left;
 }
-/* =========================================================
-   CERTIFICATE CELEBRATION
-   ========================================================= */
+
 
 .certificate-celebration {
     display: none;
@@ -1827,7 +1819,7 @@ th {
 }
 
 
-/* Celebration card */
+
 
 .celebration-card {
     position: relative;
@@ -1861,7 +1853,7 @@ th {
 }
 
 
-/* Close */
+
 
 .celebration-close {
     position: absolute;
@@ -1877,7 +1869,7 @@ th {
 }
 
 
-/* Characters */
+
 
 .celebration-characters {
     display: flex;
@@ -1910,7 +1902,7 @@ th {
 }
 
 
-/* Stars */
+
 
 .celebration-stars {
     font-size: 26px;
@@ -1919,7 +1911,7 @@ th {
 }
 
 
-/* Heading */
+
 
 .celebration-card h1 {
     margin: 0;
@@ -1936,7 +1928,7 @@ th {
 }
 
 
-/* Description */
+
 
 .celebration-card > p {
     color: #555;
@@ -1947,7 +1939,7 @@ th {
 }
 
 
-/* Completion badge */
+
 
 .completion-badge {
     display: inline-flex;
@@ -1973,7 +1965,7 @@ th {
     }
 
 
-/* Message */
+
 
 .celebration-message {
     margin-top: 20px !important;
@@ -1982,7 +1974,7 @@ th {
 }
 
 
-/* Certificate button */
+
 
 .celebration-certificate-btn {
     width: 100%;
@@ -2005,7 +1997,7 @@ th {
     }
 
 
-/* Mobile */
+
 
 @media (max-width: 600px) {
 
@@ -2032,9 +2024,7 @@ th {
     }
 }
 
-/* =========================================================
-   PAGE
-   ========================================================= */
+
 .practice-next-container {
     display: flex;
     justify-content: flex-end;
@@ -2070,9 +2060,11 @@ th {
 .preview-empty-state h3 {
     color: #000;
 }
+
 .preview-empty-state p {
     color: #000;
 }
+
 .preview-empty-icon {
     color: #000;
 }
@@ -2251,9 +2243,7 @@ th {
         font-size: 13px;
         line-height: 1.6;
     }
-/* =========================================
-   COMPLETE HTML SECTION
-========================================= */
+
 .complete-html-section {
     width: 100%;
     margin-top: 24px;
@@ -2356,7 +2346,7 @@ th {
     word-break: break-word;
 }
 
-/* Mobile */
+
 
 @media (max-width: 700px) {
 
@@ -2377,9 +2367,7 @@ th {
 }
 
 
-/* =========================================================
-   NAVIGATION
-   ========================================================= */
+
 .lab-navbar {
     height: 72px;
     background: #f4f7f9;
@@ -2467,9 +2455,7 @@ th {
     }
 
 
-/* =========================================================
-   INTRO
-   ========================================================= */
+
 
 .lab-intro {
     max-width: 1180px;
@@ -2543,9 +2529,7 @@ th {
 }
 
 
-/* =========================================================
-   PROGRESS
-   ========================================================= */
+
 
 .progress-card {
     width: 250px;
@@ -2596,15 +2580,9 @@ th {
 }
 
 
-/* =========================================================
-   MAIN CONTENT
-   ========================================================= */
 
-/*main {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 30px 60px;
-}*/
+
+
 
 
 .tags-section {
@@ -2637,9 +2615,7 @@ th {
 }
 
 
-/* =========================================================
-   TAG GRID
-   ========================================================= */
+
 
 .tag-grid {
     display: grid;
@@ -2677,18 +2653,7 @@ th {
 }
 
 
-/*.tag-icon {
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f7f8fa;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 15px;
-}*/
+
 
 
 .tag-name {
@@ -2735,7 +2700,7 @@ th {
     }
 
 
-/* Tag colors */
+
 
 .tag-html .tag-accent {
     background: var(--html);
@@ -2791,9 +2756,7 @@ th {
 }
 
 
-/* =========================================================
-   PRACTICE WORKSPACE
-   ========================================================= */
+
 
 .practice-workspace {
     display: none;
@@ -2841,9 +2804,7 @@ th {
     }
 
 
-/* =========================================================
-   CHALLENGE
-   ========================================================= */
+
 
 .challenge-box {
     display: flex;
@@ -2899,9 +2860,7 @@ th {
 }
 
 
-/* =========================================================
-   EDITOR + PREVIEW
-   ========================================================= */
+
 
 .editor-layout {
     display: grid;
@@ -2926,7 +2885,6 @@ th {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    /* background: #f5f6f8;*/
     border-bottom: 1px solid #dfe3ea;
     font-size: 10px;
     font-weight: 750;
@@ -2956,9 +2914,7 @@ th {
     }
 
 
-/* =========================================================
-   CODE EDITOR
-   ========================================================= */
+
 
 .code-editor {
     min-height: 230px;
@@ -3001,8 +2957,6 @@ th {
     padding: 10px;
     border: none;
     border-radius: 6px;
-    /*background: var(--primary);
-    color: #ffffff;*/
     font-size: 12px;
     font-weight: 650;
     cursor: pointer;
@@ -3014,9 +2968,7 @@ th {
     }
 
 
-/* =========================================================
-   PREVIEW
-   ========================================================= */
+
 
 .preview-window {
     min-height: 230px;
@@ -3042,9 +2994,7 @@ th {
     }
 
 
-/* =========================================================
-   COMPLETION MESSAGE
-   ========================================================= */
+
 
 .completion-message {
     display: none;
@@ -3074,13 +3024,15 @@ th {
     border-radius: 50%;
     font-weight: 700;
 }
+
 .explore-tools p {
     color: #000
 }
 
 .dark-mode .explore-tools p {
-    color: #ffffff ;
+    color: #ffffff;
 }
+
 .completion-message strong {
     font-size: 13px;
 }
@@ -3093,9 +3045,7 @@ th {
 }
 
 
-/* =========================================================
-   CERTIFICATE LOCK
-   ========================================================= */
+
 
 .certificate-section {
     margin-top: 40px;
@@ -3150,9 +3100,7 @@ th {
 }
 
 
-/* =========================================================
-   CERTIFICATE UNLOCKED
-   ========================================================= */
+
 
 .certificate-unlocked {
     display: none;
@@ -3201,9 +3149,7 @@ th {
 }
 
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
+
 
 @media (max-width: 900px) {
 
@@ -3240,10 +3186,6 @@ th {
         gap: 10px;
     }
 
-    .nav-link {
-        display: none;
-    }
-
     main {
         padding: 0 18px 40px;
     }
@@ -3268,11 +3210,11 @@ th {
     }
 }
 
-/* --------------------------------------------------------- MAIN PAGE --------------------------------------------------------- */ .dark-mode {
+.dark-mode {
     background: #111827;
     color: #f3f4f6;
 }
-    /* --------------------------------------------------------- TOP NAVIGATION --------------------------------------------------------- */
+
 
     .dark-mode .lab-navbar, .dark-mode .navbar, .dark-mode .top-nav {
         background: #151c2b;
@@ -3290,7 +3232,7 @@ th {
         .dark-mode .nav-link:hover {
             color: #ffffff;
         }
-    /* --------------------------------------------------------- PAGE HEADER --------------------------------------------------------- */
+
 
     .dark-mode .lab-header {
         background: #111827;
@@ -3303,7 +3245,7 @@ th {
         .dark-mode .lab-header p {
             color: #cbd5e1;
         }
-    /* --------------------------------------------------------- PROFESSOR OWL MESSAGE --------------------------------------------------------- */
+
 
     .dark-mode .owl-message {
         background: #182235;
@@ -3314,7 +3256,7 @@ th {
         .dark-mode .owl-message p {
             color: #d1d5db;
         }
-    /* --------------------------------------------------------- PROGRESS SECTION --------------------------------------------------------- */
+
 
     .dark-mode .progress-section {
         background: #151c2b;
@@ -3328,7 +3270,7 @@ th {
     .dark-mode .progress-text {
         color: #cbd5e1;
     }
-    /* Progress bar */
+
 
     .dark-mode .progress-bar {
         background: #2a3445;
@@ -3337,7 +3279,7 @@ th {
     .dark-mode .progress-fill {
         background: #4169E1;
     }
-    /* Progress circles */
+
 
     .dark-mode .progress-dot {
         background: #263246;
@@ -3348,7 +3290,7 @@ th {
             background: #63B32E;
             border-color: #63B32E;
         }
-    /* --------------------------------------------------------- TAG PRACTICE SECTION --------------------------------------------------------- */
+
 
     .dark-mode .tag-section {
         background: #111827;
@@ -3357,7 +3299,7 @@ th {
     .dark-mode .tag-section-title {
         color: #f9fafb;
     }
-    /* --------------------------------------------------------- TAG CARDS --------------------------------------------------------- */
+
 
     .dark-mode .tag-card {
         background: #182235;
@@ -3369,17 +3311,17 @@ th {
             background: #1c2739;
             border-color: #40516b;
         }
-        /* Card title */
+
 
         .dark-mode .tag-card h3 {
             color: #f8fafc;
         }
-        /* Card description */
+
 
         .dark-mode .tag-card p {
             color: #aeb9c9;
         }
-        /* Practice button */
+
 
         .dark-mode .tag-card .practice-btn {
             background: #24324a;
@@ -3390,7 +3332,7 @@ th {
             .dark-mode .tag-card .practice-btn:hover {
                 background: #30415d;
             }
-        /* Completed card */
+
 
         .dark-mode .tag-card.completed {
             background: #17251b;
@@ -3402,7 +3344,7 @@ th {
                 color: #9fe184;
                 border-color: #3f7131;
             }
-    /* --------------------------------------------------------- TAG COLORS Keep your established HTML color system. --------------------------------------------------------- */
+
 
     .dark-mode .tag-html {
         color: #63B32E;
@@ -3427,13 +3369,13 @@ th {
     .dark-mode .tag-p {
         color: #8E44AD;
     }
-    /* --------------------------------------------------------- PRACTICE WORKSPACE --------------------------------------------------------- */
+
 
     .dark-mode .practice-workspace {
         background: #111827;
         border-color: #2d3b52;
     }
-    /* Workspace header */
+
 
     .dark-mode .practice-header {
         background: #151c2b;
@@ -3451,7 +3393,7 @@ th {
         .dark-mode .back-btn:hover {
             color: #ffffff;
         }
-    /* --------------------------------------------------------- CHALLENGE PANEL --------------------------------------------------------- */
+
 
     .dark-mode .challenge-panel {
         background: #182235;
@@ -3465,7 +3407,7 @@ th {
         .dark-mode .challenge-panel p {
             color: #cbd5e1;
         }
-    /* --------------------------------------------------------- OWL CHALLENGE BOX --------------------------------------------------------- */
+
 
     .dark-mode .challenge-box {
         background: #202c40;
@@ -3476,20 +3418,20 @@ th {
         .dark-mode .challenge-box strong {
             color: #ffffff;
         }
-    /* --------------------------------------------------------- CODE EDITOR --------------------------------------------------------- */
+
 
     .dark-mode .editor-panel {
         background: #0d1117;
         border-color: #303b4d;
     }
-    /* Editor header */
+
 
     .dark-mode .editor-header {
         background: #161d29;
         border-color: #303b4d;
         color: #d1d5db;
     }
-    /* Textarea */
+
 
     .dark-mode #htmlEditor {
         background: #0d1117;
@@ -3498,17 +3440,17 @@ th {
         caret-color: #ffffff;
         color-scheme: dark;
     }
-        /* Selection */
+
 
         .dark-mode #htmlEditor::selection {
             background: #264f78;
         }
-        /* Placeholder */
+
 
         .dark-mode #htmlEditor::placeholder {
             color: #6b7280;
         }
-    /* --------------------------------------------------------- RUN CODE BUTTON --------------------------------------------------------- */
+
 
     .dark-mode .run-code-btn {
         background: #4169E1;
@@ -3519,7 +3461,7 @@ th {
         .dark-mode .run-code-btn:hover {
             background: #5578e8;
         }
-    /* --------------------------------------------------------- LIVE PREVIEW --------------------------------------------------------- */
+
 
     .dark-mode .preview-panel {
         background: #182235;
@@ -3531,84 +3473,85 @@ th {
         border-color: #2d3b52;
         color: #f3f4f6;
     }
-    /* The actual child webpage remains WHITE. This is intentional. The child is learning HTML and should see the webpage they are building, not your application's dark theme. */
+
 
     .dark-mode .preview-window {
         background: #ffffff;
         border-color: #3a4658;
     }
-.progress-header p{
+
+.progress-header p {
     color: #000000
 }
-/* iframe itself */
+
 .dark-mode .live-preview-frame {
     background: #ffffff;
 }
-    /* --------------------------------------------------------- COMPLETION MESSAGE --------------------------------------------------------- */
 
-    .dark-mode .completion-message {
-        background: #17251b;
-        border-color: #3f7131;
-        color: #dff5d7;
+
+.dark-mode .completion-message {
+    background: #17251b;
+    border-color: #3f7131;
+    color: #dff5d7;
+}
+
+    .dark-mode .completion-message h3 {
+        color: #9fe184;
     }
 
-        .dark-mode .completion-message h3 {
-            color: #9fe184;
-        }
-
-        .dark-mode .completion-message p {
-            color: #ccebc4;
-        }
-    /* --------------------------------------------------------- CERTIFICATE LOCKED --------------------------------------------------------- */
-
-    .dark-mode .certificate-section {
-        background: #151c2b;
-        border-color: #273449;
+    .dark-mode .completion-message p {
+        color: #ccebc4;
     }
 
-        .dark-mode .certificate-section h2 {
-            color: #f9fafb;
-        }
 
-        .dark-mode .certificate-section p {
-            color: #aeb9c9;
-        }
+.dark-mode .certificate-section {
+    background: #151c2b;
+    border-color: #273449;
+}
 
-    .dark-mode .certificate-locked {
-        background: #202938;
-        border-color: #37465d;
-        color: #9ca3af;
-    }
-    /* --------------------------------------------------------- CERTIFICATE UNLOCKED --------------------------------------------------------- */
-
-    .dark-mode .certificate-unlocked {
-        background: #1b2535;
-        border-color: #4169E1;
+    .dark-mode .certificate-section h2 {
+        color: #f9fafb;
     }
 
-        .dark-mode .certificate-unlocked h2 {
-            color: #ffffff;
-        }
-
-        .dark-mode .certificate-unlocked p {
-            color: #cbd5e1;
-        }
-    /* --------------------------------------------------------- GENERAL INPUTS --------------------------------------------------------- */
-
-    .dark-mode input, .dark-mode textarea, .dark-mode select {
-        color-scheme: dark;
+    .dark-mode .certificate-section p {
+        color: #aeb9c9;
     }
-    /* --------------------------------------------------------- GENERAL BORDERS --------------------------------------------------------- */
 
-    .dark-mode .border {
-        border-color: #2d3b52 !important;
-    }
-    /* --------------------------------------------------------- MUTED TEXT --------------------------------------------------------- */
+.dark-mode .certificate-locked {
+    background: #202938;
+    border-color: #37465d;
+    color: #9ca3af;
+}
 
-    .dark-mode .text-muted {
-        color: #94a3b8 !important;
+
+.dark-mode .certificate-unlocked {
+    background: #1b2535;
+    border-color: #4169E1;
+}
+
+    .dark-mode .certificate-unlocked h2 {
+        color: #ffffff;
     }
-/* --------------------------------------------------------- LINKS --------------------------------------------------------- */
+
+    .dark-mode .certificate-unlocked p {
+        color: #cbd5e1;
+    }
+
+
+.dark-mode input, .dark-mode textarea, .dark-mode select {
+    color-scheme: dark;
+}
+
+
+.dark-mode .border {
+    border-color: #2d3b52 !important;
+}
+
+
+.dark-mode .text-muted {
+    color: #94a3b8 !important;
+}
+
 
 .lab-nav .dark-mode a {
     color: var(--muted) !important;
@@ -3618,9 +3561,7 @@ th {
         color: #a9beff !important;
     }
 
-/* =========================================================
-   HTML TAG PRACTICE SECTION
-   ========================================================= */
+
 .tag-practice-section {
     width: 100%;
     max-width: 1200px;
@@ -3629,9 +3570,7 @@ th {
 }
 
 
-/* ---------------------------------------------------------
-   SECTION HEADING
-   --------------------------------------------------------- */
+
 
 .section-heading {
     text-align: center;
@@ -3661,9 +3600,7 @@ th {
 }
 
 
-/* =========================================================
-   3 × 3 GRID
-   ========================================================= */
+
 
 .tag-cards-grid {
     display: grid;
@@ -3672,9 +3609,7 @@ th {
 }
 
 
-/* =========================================================
-   TAG CARD
-   ========================================================= */
+
 
 .tag-card {
     position: relative;
@@ -3688,7 +3623,7 @@ th {
 }
 
 
-    /* Card hover */
+
 
     .tag-card:hover {
         transform: translateY(-3px);
@@ -3696,9 +3631,7 @@ th {
     }
 
 
-/* ---------------------------------------------------------
-   TOP COLOR LINE
-   --------------------------------------------------------- */
+
 
 .tag-card-accent {
     width: 100%;
@@ -3706,9 +3639,7 @@ th {
 }
 
 
-/* ---------------------------------------------------------
-   CARD CONTENT
-   --------------------------------------------------------- */
+
 
 .tag-card-content {
     display: flex;
@@ -3719,9 +3650,7 @@ th {
 }
 
 
-/* ---------------------------------------------------------
-   TAG SYMBOL
-   --------------------------------------------------------- */
+
 
 .tag-icon {
     display: inline-flex;
@@ -3738,9 +3667,7 @@ th {
 }
 
 
-/* ---------------------------------------------------------
-   CARD TITLE
-   --------------------------------------------------------- */
+
 
 .tag-card h3 {
     margin: 0 0 7px;
@@ -3750,9 +3677,7 @@ th {
 }
 
 
-/* ---------------------------------------------------------
-   CARD DESCRIPTION
-   --------------------------------------------------------- */
+
 
 .tag-card p {
     margin: 0;
@@ -3761,9 +3686,7 @@ th {
 }
 
 
-/* ---------------------------------------------------------
-   PRACTICE BUTTON
-   --------------------------------------------------------- */
+
 
 .practice-btn {
     margin-top: auto;
@@ -3785,12 +3708,10 @@ th {
     }
 
 
-/* =========================================================
-   TAG COLORS
-   ========================================================= */
 
 
-/* <html> */
+
+
 
 .tag-html-card
 .tag-card-accent {
@@ -3803,7 +3724,7 @@ th {
 }
 
 
-/* <head> */
+
 
 .tag-head-card
 .tag-card-accent {
@@ -3816,7 +3737,7 @@ th {
 }
 
 
-/* <title> */
+
 
 .tag-title-card
 .tag-card-accent {
@@ -3829,7 +3750,7 @@ th {
 }
 
 
-/* <body> */
+
 
 .tag-body-card
 .tag-card-accent {
@@ -3842,7 +3763,7 @@ th {
 }
 
 
-/* <h1> */
+
 
 .tag-h1-card
 .tag-card-accent {
@@ -3855,7 +3776,7 @@ th {
 }
 
 
-/* <p> */
+
 
 .tag-p-card
 .tag-card-accent {
@@ -3868,7 +3789,7 @@ th {
 }
 
 
-/* <img> */
+
 
 .tag-img-card
 .tag-card-accent {
@@ -3881,7 +3802,7 @@ th {
 }
 
 
-/* <a> */
+
 
 .tag-a-card
 .tag-card-accent {
@@ -3894,7 +3815,7 @@ th {
 }
 
 
-/* <button> */
+
 
 .tag-button-card
 .tag-card-accent {
@@ -3907,9 +3828,7 @@ th {
 }
 
 
-/* =========================================================
-   COMPLETED STATE
-   ========================================================= */
+
 
 .tag-card.completed {
     border-color: #63B32E;
@@ -3923,9 +3842,7 @@ th {
     }
 
 
-/* =========================================================
-   DARK MODE
-   ========================================================= */
+
 
 .dark-mode .section-eyebrow {
     color: #94a3b8;
@@ -3959,11 +3876,6 @@ th {
 }
 
 
-.dark-mode .tag-card p {
-    color: #aeb9c9;
-}
-
-
 .dark-mode .practice-btn {
     background: #202a3b;
     border-color: #3a4a62;
@@ -3989,12 +3901,10 @@ th {
     }
 
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
 
 
-/* Tablet */
+
+
 
 @media (max-width: 900px) {
 
@@ -4004,7 +3914,7 @@ th {
 }
 
 
-/* Mobile */
+
 
 @media (max-width: 600px) {
 
@@ -4026,7 +3936,7 @@ th {
 
 
 
-/*end html lab*/ 
+
 
 .mega-menu {
     position: relative;
@@ -4040,8 +3950,9 @@ th {
     padding: 20px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.1);
     border-radius: 10px;
-    gap: 30px; /* keep spacing */
+    gap: 30px;
 }
+
 .btn-copy {
     background: #6F42C1;
     color: white;
@@ -4052,6 +3963,7 @@ th {
         background: #5b35a5;
         color: white;
     }
+
 .mega-menu:hover .mega-menu-content {
     display: flex;
 }
@@ -4072,14 +3984,14 @@ th {
         margin-bottom: 6px;
         font-size: 14px;
     }
-   /*  Menuuu*/
-/* Trigger */
+
+
 .menu-trigger {
     cursor: pointer;
     position: relative;
 }
 
-/* Mega Menu Container */
+
 .mega-menu-content {
     position: absolute;
     top: 100%;
@@ -4092,22 +4004,23 @@ th {
     z-index: 1000;
     border: 1px solid #eee;
 }
-.box-textarea{
+
+.box-textarea {
     height: 285px;
 }
-/* Show on hover */
+
 .mega-menu:hover .mega-menu-content {
     display: block;
 }
 
-/* Grid layout */
+
 .menu-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 25px;
 }
 
-/* Column */
+
 .menu-column h6 {
     font-weight: 600;
     margin-bottom: 12px;
@@ -4115,7 +4028,7 @@ th {
     font-size: 14px;
 }
 
-/* Links */
+
 .menu-column a {
     display: block;
     text-decoration: none;
@@ -4125,19 +4038,19 @@ th {
     transition: all 0.2s ease;
 }
 
-    /* Hover effect */
+
     .menu-column a:hover {
         color: #0d6efd;
         transform: translateX(3px);
     }
 
-/* Navbar links */
+
 .nav-link {
     font-weight: 500;
     color: #333 !important;
 }
 
-/* Smooth animation */
+
 .mega-menu-content {
     opacity: 0;
     transform: translateY(10px);
@@ -4148,6 +4061,7 @@ th {
     opacity: 1;
     transform: translateY(0);
 }
+
 .api-container {
     max-width: 1200px;
     margin: auto;
@@ -4159,10 +4073,11 @@ th {
     gap: 10px;
     margin-bottom: 20px;
 }
+
 .card p {
     color: #222;
-    
 }
+
 input,
 select,
 textarea {
@@ -4190,10 +4105,11 @@ button {
     cursor: pointer;
     margin: 5px;
 }
+
 .box-shadow {
     display: -webkit-box;
 }
-/* ================== RESPONSIVE ================== */
+
 @media (min-width: 400px) {
     html {
         font-size: 16px;
@@ -4201,21 +4117,14 @@ button {
 
     .editor-wrapper {
         flex-direction: column;
-     }
+    }
 
     .glass-card {
         padding: 30px;
     }
 }
-@media (min-width: 768px) {
-    html {
-        font-size: 16px;
-    }
 
-    
-    .glass-card {
-        padding: 30px;
-    }
+@media (min-width: 768px) {
 }
 
 
@@ -4229,6 +4138,7 @@ button {
         width: 100%;
     }
 }
+
 @media (max-width: 768px) {
     .button-group {
         flex-direction: column;
@@ -4237,14 +4147,10 @@ button {
 
         .button-group .btn {
             width: 100%;
-
         }
-    /*.btn {
-        margin: unset;
-    }*/
+
     .download-dropdown {
         width: 100%;
-        
     }
 
     .editor-wrapper {
@@ -4258,16 +4164,17 @@ button {
         padding: initial;
     }
 
-    
+
 
     .converter-toolbar {
         flex-direction: column;
         padding: inherit;
     }
+
         .converter-toolbar select {
             padding: 10px 12px;
-           /* margin: 0px;*/
         }
+
     .mb-3 {
         width: 100%;
         padding: inherit;
@@ -4288,3 +4195,1448 @@ button {
     }
 }
 
+/* =========================================================
+   RESPONSIVE / MOBILE
+   Consolidated mobile rules
+   ========================================================= */
+
+/* Prevent padding/borders from creating horizontal overflow */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img, video, iframe {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+}
+
+/* Desktop base sizing */
+@media (min-width: 769px) {
+    html {
+        font-size: 16px;
+    }
+    .glass-card {
+        padding: 35px;
+        min-width: 1800px;
+    }
+    .seo-content {
+        min-width: 1700px;
+        padding: 35px;
+    }
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+    .builder-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tools {
+        padding: 50px 30px;
+    }
+
+    .glass-card {
+        padding: 35px;
+        
+    }
+
+    .logo {
+        height: 140px;
+    }
+
+    .navbar .container-fluid {
+        padding-left: 160px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mega-menu-content {
+        width: min(650px, calc(100vw - 30px));
+    }
+}
+
+/* Mobile / small tablets */
+@media (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+
+    .page-bg {
+        min-height: auto;
+        padding: 25px 12px;
+    }
+
+    .glass-card {
+        padding: 20px 15px;
+        border-radius: 14px;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+        line-height: 1.25;
+    }
+
+    .subtitle {
+        margin-bottom: 20px;
+    }
+
+    .top-bar {
+        justify-content: center;
+    }
+
+    /* Tool editors */
+    .editor-wrapper {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 20px;
+    }
+
+    .editor-card {
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .editor-box {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .editor,
+    .editor1 {
+        width: 100%;
+        min-width: 0;
+        min-height: 280px;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    textarea {
+        width: 100%;
+        height: 320px;
+        max-width: 100%;
+    }
+
+    .output-editor {
+        height: 320px;
+        max-width: 100%;
+    }
+
+    /* Buttons */
+    .button-group {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        margin-top: 20px;
+    }
+
+        .button-group .btn,
+        .download-dropdown,
+        .download-dropdown > .btn {
+            width: 100%;
+            margin: 4px 0;
+        }
+
+    .btn {
+        width: 100%;
+        margin: 4px 0;
+        min-height: 44px;
+    }
+
+    /* Find / replace */
+    .find-replace,
+    .replace-key-value,
+    .find-group,
+    .replace-group {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .input-wrapper,
+        .find-replace input,
+        .replace-key-value input,
+        .input-wrapper input {
+            width: 100%;
+            min-width: 0;
+        }
+
+    .nav-btn {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    .editor-find-bar {
+        width: 100%;
+    }
+
+    /* Converter */
+    .converter-wrapper {
+        padding: 10px 0;
+    }
+
+    .converter-toolbar {
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+        .converter-toolbar select {
+            width: 100%;
+            margin: 0;
+            padding: 10px 12px;
+        }
+
+    /* API builder / grids */
+    .builder-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .action-bar {
+        justify-content: stretch;
+        flex-direction: column;
+    }
+
+        .action-bar button {
+            width: 100%;
+        }
+
+    .row {
+        flex-direction: column;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 55px 15px;
+        min-height: 320px;
+    }
+
+        .hero h1 {
+            font-size: clamp(28px, 8vw, 40px);
+        }
+
+        .hero p,
+        .hero a {
+            font-size: 16px;
+        }
+
+    /* Tools */
+    .tools {
+        padding: 40px 15px;
+    }
+
+    .card-grid,
+    .tools-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .tools-section {
+        padding: 30px 15px;
+    }
+
+        .tools-section h2 {
+            font-size: 24px;
+        }
+
+    /* Contact / SEO / About */
+    .contact-box,
+    .glass-card.contact-card,
+    .faq-card,
+    .seo-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 16px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .about-page {
+        padding: 35px 15px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card,
+    .about-card {
+        padding: 20px;
+    }
+
+    .seo-content h1 {
+        font-size: 26px;
+    }
+
+    .seo-content h2 {
+        font-size: 20px;
+    }
+
+    .seo-content pre {
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    /* Tables */
+    .data-table,
+    .api-container table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 25px 15px 10px;
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 15px;
+    }
+
+    /* Navbar / floating logo */
+    .logo {
+        height: 85px;
+    }
+
+    .logo-wrapper {
+        top: -10px;
+    }
+
+    .navbar .container-fluid {
+        padding-left: 95px;
+    }
+
+    /* Mega menu: do not rely on hover on touch devices */
+    .mega-menu-content {
+        width: calc(100vw - 24px);
+        max-width: calc(100vw - 24px);
+        left: 50%;
+        transform: translateX(-50%);
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .mega-menu:hover .mega-menu-content {
+        transform: translateX(-50%);
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* Modals */
+    .modal-content {
+        width: calc(100% - 24px);
+        max-width: none;
+        margin: 8% auto;
+        padding: 16px;
+    }
+
+    .modal textarea {
+        height: 180px;
+    }
+
+    /* Certificate */
+    .certificate-modal {
+        padding: 12px;
+    }
+
+    .certificate-modal-content,
+    .celebration-card {
+        max-width: 100%;
+        padding: 25px 18px;
+        border-radius: 18px;
+    }
+
+        .celebration-card h1 {
+            font-size: 34px;
+        }
+
+        .celebration-card h2 {
+            font-size: 19px;
+        }
+
+        .celebration-card > p {
+            font-size: 14px;
+        }
+
+    .celebration-panda,
+    .celebration-owl {
+        font-size: 55px;
+    }
+
+    /* HTML Magic Lab */
+    .tag-practice-section {
+        padding: 30px 15px;
+    }
+
+    .tag-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .tag-card {
+        min-height: 200px;
+    }
+
+    .progress-card {
+        width: 100%;
+    }
+
+    .progress-actions {
+        flex-wrap: wrap;
+    }
+
+    .preview-window {
+        padding: 15px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 480px) {
+    .glass-card {
+        padding: 16px 12px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 45px 12px;
+    }
+
+        .hero h1 {
+            font-size: 28px;
+        }
+
+        .hero p {
+            font-size: 15px;
+        }
+
+    .faq-card {
+        padding: 15px 10px;
+    }
+
+    .faq-item button.faq-question {
+        padding: 13px 12px;
+        font-size: 15px;
+    }
+
+    .certificate-modal-content h2 {
+        font-size: 23px;
+    }
+
+    .completion-badge {
+        max-width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+
+/* =========================================================
+   DEVTOOLSWORLD - FINAL NAVBAR SAFETY OVERRIDES
+   Keeps Bootstrap navbar links visible on mobile and lets
+   the Bootstrap toggler control #mainNavbar.
+   ========================================================= */
+@media (max-width: 991.98px) {
+    .navbar .container-fluid {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .navbar .navbar-brand {
+        margin-right: 10px;
+    }
+
+    .navbar .logo {
+        height: 75px;
+        width: auto;
+    }
+
+    .navbar-toggler {
+        margin-left: auto;
+        padding: 6px 10px;
+    }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+    .navbar-collapse {
+        width: 100%;
+        padding-top: 10px;
+    }
+
+    .navbar-nav {
+        width: 100%;
+    }
+
+        .navbar-nav .nav-item {
+            width: 100%;
+        }
+
+        .navbar-nav .nav-link {
+            display: block !important;
+            width: 100%;
+            padding: 10px 5px;
+        }
+
+    .navbar .top-bar {
+        justify-content: flex-start;
+        margin: 5px 0 10px;
+    }
+
+    /* Tools mega menu is opened by JS on mobile, not hover. */
+    .navbar .mega-menu-content {
+        position: static !important;
+        width: 100% !important;
+        max-width: 100%;
+        margin-top: 5px;
+        padding: 15px !important;
+        display: none;
+        opacity: 1 !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border: 1px solid var(--border-color);
+    }
+
+    .navbar .mega-menu:hover .mega-menu-content {
+        display: none;
+    }
+
+    .navbar .mega-menu.show .mega-menu-content {
+        display: block;
+    }
+
+    .navbar .menu-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px;
+    }
+}
+
+@media (min-width: 992px) {
+    .navbar .container-fluid {
+        padding-left: 200px;
+        padding-right: 20px;
+    }
+
+    .navbar .logo {
+        height: 185px;
+        width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar .logo {
+        height: 65px;
+    }
+}
+
+
+/* =========================================================
+   DEVTOOLSWORLD - FINAL RESPONSIVE NAVBAR
+   Appended after existing rules so Bootstrap controls the
+   collapse behavior without changing the rest of the site.
+   ========================================================= */
+
+/* Desktop navbar */
+.navbar {
+    position: relative;
+    z-index: 1100;
+    width: 100%;
+}
+
+.navbar .container-fluid {
+    min-height: 76px;
+    padding-left: 200px;
+    padding-right: 20px;
+    align-items: center;
+}
+
+.navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-right: 20px;
+}
+
+.navbar .logo {
+    display: block;
+    width: auto;
+    height: 185px;
+    max-width: 180px;
+    object-fit: contain;
+}
+
+.navbar .navbar-nav {
+    align-items: center;
+}
+
+.navbar .navbar-nav .nav-link {
+    display: block;
+    color: #333 !important;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link:focus {
+    color: #0d6efd !important;
+}
+
+/* Bootstrap hamburger: always visible on collapsed screens */
+.navbar .navbar-toggler {
+    position: relative;
+    z-index: 1200;
+    margin-left: auto;
+    padding: 8px 10px;
+    border: 1px solid rgba(0,0,0,.15);
+    border-radius: 8px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.navbar .navbar-toggler:focus {
+    outline: none;
+    box-shadow: 0 0 0 0.15rem rgba(13,110,253,.20);
+}
+
+/* Do not depend on Bootstrap's navbar-light/navbar-dark class for the icon. */
+.navbar .navbar-toggler-icon {
+    display: block;
+    width: 1.5em;
+    height: 1.5em;
+    background-image: none !important;
+    position: relative;
+}
+
+.navbar .navbar-toggler-icon::before,
+.navbar .navbar-toggler-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+}
+
+.navbar .navbar-toggler-icon::before {
+    top: 4px;
+    box-shadow: 0 7px 0 currentColor, 0 14px 0 currentColor;
+}
+
+/* Mega menu - desktop */
+.navbar .mega-menu {
+    position: relative;
+}
+
+.navbar .mega-menu-content {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 650px;
+    max-width: min(650px, calc(100vw - 30px));
+    margin-top: 4px;
+    padding: 20px 25px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    z-index: 1150;
+    display: none;
+    opacity: 1;
+    transform: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+.navbar .mega-menu:hover > .mega-menu-content,
+.navbar .mega-menu.show > .mega-menu-content {
+    display: block;
+}
+
+.navbar .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* ---------------------------------------------------------
+   Mobile / tablet
+   --------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .navbar .container-fluid {
+        min-height: 72px;
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+        align-items: center;
+    }
+
+    .navbar .navbar-brand {
+        margin-right: 10px;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .navbar .logo {
+        height: 75px !important;
+        max-width: 150px;
+    }
+
+    .navbar .navbar-toggler {
+        display: block;
+        margin-left: auto;
+    }
+
+    /* IMPORTANT: leave display behavior to Bootstrap's .collapse/.show */
+    .navbar .navbar-collapse {
+        width: 100%;
+        flex-basis: 100%;
+        padding-top: 10px;
+    }
+
+    .navbar .navbar-collapse.show {
+        display: block;
+    }
+
+    .navbar .navbar-nav {
+        width: 100%;
+        align-items: stretch;
+        padding-bottom: 8px;
+    }
+
+    .navbar .navbar-nav .nav-item {
+        width: 100%;
+    }
+
+    .navbar .navbar-nav .nav-link {
+        width: 100%;
+        padding: 11px 5px;
+    }
+
+    /* Tools mega menu becomes part of the normal mobile flow. */
+    .navbar .mega-menu-content {
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 4px 0 8px !important;
+        padding: 15px !important;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        box-shadow: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+
+    /* Disable hover opening on touch-sized layouts. */
+    .navbar .mega-menu:hover > .mega-menu-content {
+        display: none;
+    }
+
+    .navbar .mega-menu.show > .mega-menu-content {
+        display: block;
+    }
+
+    .navbar .menu-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+    }
+
+    .navbar .menu-column {
+        width: 100%;
+    }
+
+    .navbar .menu-column a {
+        display: block;
+        padding: 7px 0;
+    }
+
+    .navbar .top-bar {
+        width: 100%;
+        justify-content: flex-start;
+        margin: 5px 0 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar .container-fluid {
+        min-height: 64px;
+    }
+
+    .navbar .logo {
+        height: 65px !important;
+        max-width: 130px;
+    }
+
+    .navbar .navbar-toggler {
+        padding: 7px 9px;
+    }
+
+    .navbar .navbar-toggler-icon {
+        width: 1.35em;
+        height: 1.35em;
+    }
+
+    .navbar .mega-menu-content {
+        padding: 12px !important;
+        max-height: 65vh;
+    }
+}
+
+/* Dark mode */
+.dark-mode .navbar .navbar-toggler {
+    color: #fff;
+    border-color: rgba(255,255,255,.25);
+}
+
+.dark-mode .navbar .navbar-toggler-icon::before,
+.dark-mode .navbar .navbar-toggler-icon::after {
+    background: #fff;
+}
+
+.dark-mode .navbar .mega-menu-content {
+    background: #1e1e1e;
+    border-color: #444;
+}
+
+.dark-mode .navbar .menu-column h6,
+.dark-mode .navbar .menu-column a {
+    color: #ddd;
+}
+
+.dark-mode .navbar .menu-column a:hover {
+    color: #6ab7ff;
+}
+/* =========================================================
+   DEVTOOLSWORLD NAVBAR - FINAL RESPONSIVE FIX
+   ========================================================= */
+
+/* Navbar base */
+.dev-navbar {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    position: relative;
+    z-index: 2000;
+}
+
+    /* Navbar container */
+    .dev-navbar .container-fluid {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding-left: 200px;
+        padding-right: 20px;
+    }
+
+    /* Logo */
+    .dev-navbar .navbar-brand {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        margin-right: 25px;
+    }
+
+    .dev-navbar .logo {
+        height: 120px;
+        width: auto;
+        display: block;
+    }
+
+    /* Desktop navigation */
+    .dev-navbar .navbar-collapse {
+        align-items: center;
+    }
+
+    .dev-navbar .navbar-nav {
+        align-items: center;
+    }
+
+    .dev-navbar .nav-link {
+        color: #333 !important;
+        padding: 10px 15px;
+        font-weight: 600;
+    }
+
+        .dev-navbar .nav-link:hover {
+            color: #2563eb !important;
+        }
+
+
+/* =========================================================
+   MOBILE / TABLET
+   Bootstrap breakpoint for navbar-expand-lg = 991.98px
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .dev-navbar .container-fluid {
+        padding-left: 15px;
+        padding-right: 15px;
+        min-height: 75px;
+    }
+
+    /* Smaller mobile logo */
+    .dev-navbar .navbar-brand {
+        margin-right: 10px;
+    }
+
+    .dev-navbar .logo {
+        height: 65px;
+        width: auto;
+    }
+
+    /* Hamburger */
+    .dev-navbar .navbar-toggler {
+        display: block;
+        margin-left: auto;
+        padding: 7px 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background: #ffffff;
+    }
+
+        .dev-navbar .navbar-toggler:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+    /* Make sure hamburger icon is visible */
+    .dev-navbar .navbar-toggler-icon {
+        width: 1.5em;
+        height: 1.5em;
+    }
+
+    /* Collapsed menu */
+    .dev-navbar .navbar-collapse {
+        width: 100%;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .dev-navbar .navbar-nav {
+        width: 100%;
+        align-items: stretch;
+    }
+
+        .dev-navbar .navbar-nav .nav-item {
+            width: 100%;
+        }
+
+        .dev-navbar .navbar-nav .nav-link {
+            display: block;
+            width: 100%;
+            padding: 12px 8px;
+        }
+
+    /* Theme switch */
+    .dev-navbar .top-bar {
+        margin: 8px 0;
+        justify-content: flex-start;
+    }
+
+    /* =====================================================
+       Tools mega menu on mobile
+       ===================================================== */
+
+    .dev-navbar .mega-menu {
+        width: 100%;
+    }
+
+    .dev-navbar .mega-menu-content {
+        position: static !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin-top: 5px;
+        padding: 15px !important;
+        display: none;
+        transform: none !important;
+        opacity: 1 !important;
+        box-shadow: none !important;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+    }
+
+    /* Don't open mega menu just because mouse is over it */
+    .dev-navbar .mega-menu:hover .mega-menu-content {
+        display: none;
+    }
+
+    /* JS can add .show */
+    .dev-navbar .mega-menu.show .mega-menu-content {
+        display: block;
+    }
+
+    .dev-navbar .menu-grid {
+        display: grid;
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+    }
+
+    .dev-navbar .menu-column {
+        width: 100%;
+    }
+
+        .dev-navbar .menu-column a {
+            display: block;
+            padding: 6px 0;
+        }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .dev-navbar .container-fluid {
+        min-height: 65px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .dev-navbar .logo {
+        height: 55px;
+    }
+
+    .dev-navbar .navbar-toggler {
+        padding: 5px 8px;
+    }
+}
+
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+body.dark-mode .dev-navbar {
+    background: #1e1e1e;
+    border-bottom-color: #444;
+}
+
+    body.dark-mode .dev-navbar .nav-link {
+        color: #e6e6e6 !important;
+    }
+
+        body.dark-mode .dev-navbar .nav-link:hover {
+            color: #4da3ff !important;
+        }
+
+    body.dark-mode .dev-navbar .navbar-toggler {
+        background: #1e1e1e;
+        border-color: #555;
+    }
+
+    body.dark-mode .dev-navbar .navbar-toggler-icon {
+        filter: invert(1);
+    }
+/* =========================================================
+   BOX SHADOW GENERATOR - RESPONSIVE ONLY
+   Scoped to .box-shadow-generator-page
+   so other screens are NOT affected.
+   ========================================================= */
+#inputEditor {
+    height: 600px
+}
+.box-shadow-generator-page {
+   /* width: 100%;*/
+    box-sizing: border-box;
+}
+
+    .box-shadow-generator-page *,
+    .box-shadow-generator-page *::before,
+    .box-shadow-generator-page *::after {
+        box-sizing: border-box;
+    }
+
+    /* Generator heading */
+    .box-shadow-generator-page > .glass-card h1 {
+        overflow-wrap: anywhere;
+    }
+
+    .box-shadow-generator-page .subtitle {
+        max-width: 100%;
+    }
+
+    /* Keep the generator row inside the available width */
+    .box-shadow-generator-page .editor-card {
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .box-shadow-generator-page .box-shadow {
+        width: 100%;
+        max-width: 100%;
+    }
+
+        /* Controls */
+        .box-shadow-generator-page .box-shadow > [class*="col-"] {
+            min-width: 0;
+        }
+
+    .box-shadow-generator-page .form-range {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .box-shadow-generator-page .form-control-color {
+        max-width: 100%;
+    }
+
+    /* Preview */
+    .box-shadow-generator-page .preview-container {
+        height: 320px;
+        min-height: 0;
+    }
+
+    .box-shadow-generator-page .preview-box {
+        width: 200px;
+        height: 200px;
+        max-width: 100%;
+        max-height: 100%;
+        background: #ffffff;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-weight: 600;
+        flex-shrink: 0;
+        transition: all 0.2s ease-in-out;
+    }
+
+    /* Generated CSS textarea */
+    .box-shadow-generator-page .box-textarea {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 100px;
+        resize: vertical;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        font-family: Consolas, monospace;
+    }
+
+    /* Prevent output header from overflowing */
+    .box-shadow-generator-page .card-header {
+        min-width: 0;
+        gap: 10px;
+    }
+
+        .box-shadow-generator-page .card-header label {
+            min-width: 0;
+            margin-bottom: 0;
+        }
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .box-shadow-generator-page > .glass-card {
+        padding: 30px;
+    }
+
+        .box-shadow-generator-page > .glass-card h1 {
+            font-size: 30px;
+            line-height: 1.3;
+        }
+
+    .box-shadow-generator-page .editor-card {
+        padding: 12px;
+    }
+
+    .box-shadow-generator-page .preview-container {
+        height: 300px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+    .box-shadow-generator-page .box-shadow {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .box-shadow-generator-page > .glass-card {
+        padding: 15px;
+        border-radius: 14px;
+    }
+
+        .box-shadow-generator-page > .glass-card h1 {
+            font-size: 24px;
+            line-height: 1.3;
+            margin-bottom: 10px;
+        }
+
+    .box-shadow-generator-page .subtitle {
+        font-size: 14px;
+        line-height: 1.55;
+        margin-bottom: 20px;
+    }
+
+    /* Prevent Bootstrap row from causing horizontal overflow */
+    .box-shadow-generator-page .box-shadow {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+        .box-shadow-generator-page .box-shadow > [class*="col-"] {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+    /* Keep generator cards inside screen */
+    .box-shadow-generator-page .card {
+        max-width: 100%;
+    }
+
+    .box-shadow-generator-page .card-body {
+        min-width: 0;
+    }
+
+    /* Preset buttons */
+    .box-shadow-generator-page .d-grid .btn {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        min-height: 42px;
+    }
+
+    /* Preview area */
+    .box-shadow-generator-page .preview-container {
+        height: 260px;
+        padding: 15px;
+    }
+
+    .box-shadow-generator-page .preview-box {
+        width: 160px;
+        height: 160px;
+        font-size: 14px;
+    }
+
+    /* Generated CSS */
+    .box-shadow-generator-page .box-textarea {
+        min-height: 105px;
+        font-size: 13px;
+    }
+
+    /* SEO section */
+    .box-shadow-generator-page .seo-content {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 30px;
+        padding: 20px;
+    }
+
+        .box-shadow-generator-page .seo-content h2 {
+            font-size: 21px;
+            line-height: 1.35;
+        }
+
+        .box-shadow-generator-page .seo-content p,
+        .box-shadow-generator-page .seo-content li {
+            font-size: 14px;
+            line-height: 1.65;
+        }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .box-shadow-generator-page > .glass-card {
+        padding: 10px;
+    }
+
+        .box-shadow-generator-page > .glass-card h1 {
+            font-size: 21px;
+        }
+
+    .box-shadow-generator-page .subtitle {
+        font-size: 13px;
+    }
+
+    .box-shadow-generator-page .editor-card {
+        padding: 8px;
+    }
+
+    .box-shadow-generator-page .card-body {
+        padding: 12px;
+    }
+
+    .box-shadow-generator-page .preview-container {
+        height: 230px;
+    }
+
+    .box-shadow-generator-page .preview-box {
+        width: 140px;
+        height: 140px;
+        font-size: 13px;
+    }
+
+    .box-shadow-generator-page .box-textarea {
+        min-height: 100px;
+        font-size: 12px;
+    }
+
+    .box-shadow-generator-page .seo-content {
+        padding: 15px;
+    }
+
+        .box-shadow-generator-page .seo-content h2 {
+            font-size: 19px;
+        }
+}
+
+
+/* =========================================================
+   BOX SHADOW GENERATOR - DARK MODE
+   ========================================================= */
+
+body.dark-mode .box-shadow-generator-page .preview-box {
+    background: #ffffff;
+    color: #111827;
+}
+
+body.dark-mode .box-shadow-generator-page .box-textarea {
+    background: var(--textarea-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+/* =========================================================
+   BOX SHADOW GENERATOR - DESKTOP + MOBILE LAYOUT
+   ========================================================= */
+
+/* Desktop: Controls + Right Side */
+
+
+    /* Controls column */
+    .box-shadow-generator-page .box-shadow > .col-md-4 {
+        display: block;
+    }
+
+    /* Right column */
+    .box-shadow-generator-page .box-shadow > .col-md-8 {
+        display: block;
+    }
+
+/* Make sure the right column contains two vertically stacked cards */
+.box-shadow-generator-page .col-md-8 > .card {
+    display: block;
+    width: 100%;
+}
+
+/* Live Preview */
+.box-shadow-generator-page .preview-container {
+    display: flex !important;
+    visibility: visible !important;
+    height: 320px;
+}
+
+/* Generated CSS stays below Live Preview */
+.box-shadow-generator-page .col-md-8 > .card + .card {
+    margin-top: 20px;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+
+    /* Stack Controls and Right Side */
+    .box-shadow-generator-page .box-shadow {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+    }
+
+        /* Each main column takes full width */
+        .box-shadow-generator-page .box-shadow > .col-md-4,
+        .box-shadow-generator-page .box-shadow > .col-md-8 {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: 0 0 100% !important;
+            display: block !important;
+            visibility: visible !important;
+        }
+
+    /* Right side comes after Controls */
+    .box-shadow-generator-page .col-md-8 {
+        margin-top: 20px;
+    }
+
+    /* Live Preview */
+    .box-shadow-generator-page .preview-container {
+        display: flex !important;
+        height: 260px !important;
+        min-height: 230px;
+        visibility: visible !important;
+    }
+
+    /* Generated CSS below Live Preview */
+    .box-shadow-generator-page .col-md-8 > .card + .card {
+        margin-top: 20px;
+    }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .box-shadow-generator-page .preview-container {
+        height: 230px !important;
+        min-height: 210px;
+    }
+}

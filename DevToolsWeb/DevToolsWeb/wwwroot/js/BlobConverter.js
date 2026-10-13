@@ -1,6 +1,6 @@
 ﻿
 let fileUrl = null;
-    debugger
+  
 function base64ToBytes(base64) {
     const binary = atob(base64);
     const bytes = new Uint8Array(binary.length);

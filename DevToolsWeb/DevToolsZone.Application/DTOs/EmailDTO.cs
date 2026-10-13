@@ -9,4 +9,13 @@
         public string Username { get; set; }
         public string Password { get; set; }
     }
+    public class GeminiSettings
+    {
+        public string ApiKey { get; set; }
+        public string BaseUrl { get; set; }
+        public string Model { get; set; }
+        public int MaxOutputTokens { get; set; }
+        
+
+    }
 }

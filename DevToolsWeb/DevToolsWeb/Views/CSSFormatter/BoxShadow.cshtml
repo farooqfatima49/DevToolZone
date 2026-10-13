@@ -29,7 +29,7 @@
 };
 }
 
-<div>
+<div class="box-shadow-generator-page">
     <div class="glass-card">
         <!-- Header -->
         <h1>Free Online CSS Box Shadow Generator – Live Preview</h1>
@@ -85,31 +85,35 @@
                 <!-- RIGHT SIDE -->
                 <div class="col-md-8">
 
-                    <!-- PREVIEW BOX -->
+                    <!-- Live Preview -->
                     <div class="card card-panel shadow-sm mb-3">
                         <label for="previewBox">Live Preview</label>
 
-                        <div class="card-body d-flex justify-content-center align-items-center" style="height: 320px;">
+                        <div class="card-body preview-container d-flex justify-content-center align-items-center">
                             <div id="previewBox" class="preview-box">
                                 Preview Box
                             </div>
                         </div>
                     </div>
 
-                    <!-- OUTPUT BOX -->
+                    <!-- Generated CSS -->
                     <div class="card shadow-sm">
+                        <div class="card-header card-panel d-flex justify-content-between align-items-center">
+                            <label for="outputCSS">Generated CSS</label>
 
-                        <div class="card-header card-panel  d-flex justify-content-between align-items-center">
-                            <label for="outputCSS">
-                                Generated CSS
-                            </label>
-                            <button class="btn btn-sm btn-copy" onclick="copyCSS()"><i class="fa-solid fa-copy"></i></button>
+                            <button class="btn btn-sm btn-copy" onclick="copyCSS()">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
                         </div>
 
                         <div class="card-body">
-                            <textarea id="outputCSS" class="form-control box-textarea" rows="4" readonly></textarea>                           
-                        </div>                        
+                            <textarea id="outputCSS"
+                                      class="form-control box-textarea"
+                                      rows="4"
+                                      readonly></textarea>
+                        </div>
                     </div>
+
                 </div>
             </div>
         </div>  

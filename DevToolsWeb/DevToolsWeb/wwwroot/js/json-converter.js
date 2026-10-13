@@ -42,7 +42,6 @@ jsonOutput.addEventListener("input", () => {
     toggleOutputButtons();
 });
 function toggleOutputButtons() {
-    debugger
     const hasText = jsonOutput.textContent.trim().length > 0;
     toggleMainButtons(hasText, outputButtons);
 }
