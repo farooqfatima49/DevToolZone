@@ -22,367 +22,850 @@
 
     new { Question = "Why is cURL conversion useful for developers?", Answer = "It saves time by converting complex API requests into ready-to-use code instantly, reducing manual errors and improving productivity during development and debugging." }
 };
+    var header = new
+    {
+        Title = "Free API Request Builder & cURL Converter",
+        Description = "Build HTTP requests, generate code in multiple programming languages, import cURL commands, and inspect API responses with this online developer tool."
+    };
 }
-@* 
-<link rel="stylesheet" href="~/css/api-builder.css" /> *@
-<div>
-    <div class="glass-card">
-        <h1>API Request Builder & cURL Converter</h1>
-        <p class="subtitle">
-            Build API requests visually and instantly generate
-            Fetch, Axios, cURL, C#, Python, PHP, Java and Go code.
-        </p>
-        <div class="">
 
+<main class="json-tool-page api-builder-page">
+    <partial name="~/Views/Shared/PartialViews/_header.cshtml" model="header" />
+    <section class="json-workspace api-builder-workspace"
+             aria-label="API request builder workspace">
+        <div class="builder-panel api-request-panel">
 
-            <div class="builder-grid">
+            <!-- Import cURL -->
+            <div class="json-editor-card api-import-card">
+                <div class="json-editor-heading">
+                    <div>
+                        <h2>Import cURL</h2>
+                        <p>Start with an existing cURL command.</p>
+                    </div>
 
-                <!-- LEFT PANEL -->
+                    <span class="json-panel-label">IMPORT</span>
+                </div>
 
-                <div class="builder-panel">
-                    <button id="openCurlModalBtn" class="primary-btn btn btn-primary btn-sm">
-                        Import cURL
+                <div class="api-panel-body">
+                    <button type="button"
+                            id="openCurlModalBtn"
+                            class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-file-import" aria-hidden="true"></i>
+                        Import cURL Command
                     </button>
-                    <div class="card">
+                </div>
+            </div>
 
-                        <h3>Authentication</h3>
-
-                        <div class="form-group">
-
-                            <label>Auth Type</label>
-
-                            <select id="authType">
-                                <option value="none">None</option>
-                                <option value="bearer">Bearer Token</option>
-                                <option value="basic">Basic Auth</option>
-                                <option value="apikey">API Key</option>
-                            </select>
-
-                        </div>
-
-                        <div id="authContainer">
-                        </div>
-
+            <!-- Authentication -->
+            <div class="json-editor-card">
+                <div class="json-editor-heading">
+                    <div>
+                        <h2>Authentication</h2>
+                        <p>Configure the credentials required by your API.</p>
                     </div>
 
-                   
+                    <span class="json-panel-label">AUTH</span>
+                </div>
 
-                    <div class="card">
+                <div class="api-panel-body">
+                    <div class="form-group">
+                        <label for="authType">Authentication Type</label>
 
-                        <h3>Request Builder</h3>
-
-                        <div class="form-group">
-
-                            <label>Method</label>
-
-                            <select id="httpMethod">
-
-                                <option>GET</option>
-                                <option>POST</option>
-                                <option>PUT</option>
-                                <option>PATCH</option>
-                                <option>DELETE</option>
-
-                            </select>
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label>Request URL</label>
-
-                            <input id="requestUrl"
-                                   type="text"
-                                   placeholder="https://api.example.com/users" />
-
-                        </div>
-
+                        <select id="authType" class="form-select">
+                            <option value="none">None</option>
+                            <option value="bearer">Bearer Token</option>
+                            <option value="basic">Basic Auth</option>
+                            <option value="apikey">API Key</option>
+                        </select>
                     </div>
 
-                    <!-- HEADERS -->
+                    <div id="authContainer"></div>
+                </div>
+            </div>
 
-                    <div class="card">
-
-                        <div class="section-header">
-
-                            <h3>Headers</h3>
-
-                            <button id="addHeaderBtn">
-                                + Add Header
-                            </button>
-
-                        </div>
-
-                        <table class="data-table">
-
-                            <thead>
-
-                                <tr>
-
-                                    <th>Key</th>
-                                    <th>Value</th>
-                                    <th></th>
-
-                                </tr>
-
-                            </thead>
-
-                            <tbody id="headersBody">
-
-                                <tr>
-
-                                    <td>
-                                        <input class="header-key" />
-                                    </td>
-
-                                    <td>
-                                        <input class="header-value" />
-                                    </td>
-
-                                    <td>
-                                        <button class="remove-btn">
-                                            ✕
-                                        </button>
-                                    </td>
-
-                                </tr>
-
-                            </tbody>
-
-                        </table>
-
+            <!-- Request Details -->
+            <div class="json-editor-card">
+                <div class="json-editor-heading">
+                    <div>
+                        <h2>Request Builder</h2>
+                        <p>Choose an HTTP method and enter your endpoint URL.</p>
                     </div>
 
-                    <!-- QUERY PARAMS -->
+                    <span class="json-panel-label">REQUEST</span>
+                </div>
 
-                    <div class="card">
+                <div class="api-panel-body">
+                    <div class="form-group">
+                        <label for="httpMethod">HTTP Method</label>
 
-                        <div class="section-header">
-
-                            <h3>Query Parameters</h3>
-
-                            <button id="addQueryBtn">
-                                + Add Parameter
-                            </button>
-
-                        </div>
-
-                        <table class="data-table">
-
-                            <thead>
-
-                                <tr>
-
-                                    <th>Key</th>
-                                    <th>Value</th>
-                                    <th></th>
-
-                                </tr>
-
-                            </thead>
-
-                            <tbody id="queryBody">
-
-                                <tr>
-
-                                    <td>
-                                        <input class="query-key" />
-                                    </td>
-
-                                    <td>
-                                        <input class="query-value" />
-                                    </td>
-
-                                    <td>
-                                        <button class="remove-btn">
-                                            ✕
-                                        </button>
-                                    </td>
-
-                                </tr>
-
-                            </tbody>
-
-                        </table>
-
+                        <select id="httpMethod" class="form-select">
+                            <option>GET</option>
+                            <option>POST</option>
+                            <option>PUT</option>
+                            <option>PATCH</option>
+                            <option>DELETE</option>
+                        </select>
                     </div>
 
-                    <!-- BODY -->
+                    <div class="form-group">
+                        <label for="requestUrl">Request URL</label>
 
-                    <div class="card">
+                        <input id="requestUrl"
+                               type="url"
+                               class="form-control"
+                               placeholder="https://api.example.com/users"
+                               autocomplete="url" />
+                    </div>
+                </div>
+            </div>
 
-                        <h3>Request Body</h3>
+            <!-- Headers -->
+            <div class="json-editor-card">
+                <div class="json-editor-heading api-section-heading">
+                    <div>
+                        <h2>Headers</h2>
+                        <p>Add custom HTTP request headers.</p>
+                    </div>
 
-                        <textarea id="requestBody"
-                                  rows="14"
-                                  placeholder='{
+                    <button type="button"
+                            id="addHeaderBtn"
+                            class="btn btn-light btn-sm">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                        Add Header
+                    </button>
+                </div>
+
+                <div class="api-table-wrapper">
+                    <table class="data-table api-data-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Key</th>
+                                <th scope="col">Value</th>
+                                <th scope="col">
+                                    <span class="visually-hidden">Actions</span>
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="headersBody">
+                            <tr>
+                                <td>
+                                    <input class="header-key form-control"
+                                           aria-label="Header key"
+                                           placeholder="Content-Type" />
+                                </td>
+
+                                <td>
+                                    <input class="header-value form-control"
+                                           aria-label="Header value"
+                                           placeholder="application/json" />
+                                </td>
+
+                                <td>
+                                    <button type="button"
+                                            class="remove-btn"
+                                            aria-label="Remove header">
+                                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Query Parameters -->
+            <div class="json-editor-card">
+                <div class="json-editor-heading api-section-heading">
+                    <div>
+                        <h2>Query Parameters</h2>
+                        <p>Specify URL parameters as key-value pairs.</p>
+                    </div>
+
+                    <button type="button"
+                            id="addQueryBtn"
+                            class="btn btn-light btn-sm">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                        Add Parameter
+                    </button>
+                </div>
+
+                <div class="api-table-wrapper">
+                    <table class="data-table api-data-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Key</th>
+                                <th scope="col">Value</th>
+                                <th scope="col">
+                                    <span class="visually-hidden">Actions</span>
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="queryBody">
+                            <tr>
+                                <td>
+                                    <input class="query-key form-control"
+                                           aria-label="Query parameter key"
+                                           placeholder="page" />
+                                </td>
+
+                                <td>
+                                    <input class="query-value form-control"
+                                           aria-label="Query parameter value"
+                                           placeholder="1" />
+                                </td>
+
+                                <td>
+                                    <button type="button"
+                                            class="remove-btn"
+                                            aria-label="Remove query parameter">
+                                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Request Body -->
+            <div class="json-editor-card">
+                <div class="json-editor-heading">
+                    <div>
+                        <h2>Request Body</h2>
+                        <p>Enter JSON or other supported request payload data.</p>
+                    </div>
+
+                    <span class="json-panel-label">BODY</span>
+                </div>
+
+                <div class="json-editor-surface">
+                    <textarea id="requestBody"
+                              class="base64-textarea api-request-body"
+                              rows="10"
+                              spellcheck="false"
+                              aria-label="Request body"
+                              placeholder='{
   "name": "John"
 }'></textarea>
+                </div>
+            </div>
 
+        </div>
+
+        <!-- RIGHT: Generated Code and Response -->
+        <div class="preview-panel api-preview-panel">
+
+            <!-- Code Generator -->
+            <div class="json-editor-card api-code-card">
+
+                <div class="json-editor-heading">
+                    <div>
+                        <h2>Generated Request Code</h2>
+                        <p>Switch languages to generate a request for your project.</p>
                     </div>
+
+                    <span class="json-panel-label json-output-label">CODE</span>
+                </div>
+
+                <div class="api-code-tabs tab-container"
+                     role="tablist"
+                     aria-label="Generated code language">
+
+                    <button type="button"
+                            class="tab active"
+                            data-type="fetch"
+                            role="tab"
+                            aria-selected="true">
+                        Fetch
+                    </button>
+
+                    <button type="button"
+                            class="tab"
+                            data-type="axios"
+                            role="tab"
+                            aria-selected="false">
+                        Axios
+                    </button>
+
+                    <button type="button"
+                            class="tab"
+                            data-type="curl"
+                            role="tab"
+                            aria-selected="false">
+                        cURL
+                    </button>
+
+                    <button type="button"
+                            class="tab"
+                            data-type="csharp"
+                            role="tab"
+                            aria-selected="false">
+                        C#
+                    </button>
+
+                    <button type="button"
+                            class="tab"
+                            data-type="python"
+                            role="tab"
+                            aria-selected="false">
+                        Python
+                    </button>
+
+                    <button type="button"
+                            class="tab"
+                            data-type="php"
+                            role="tab"
+                            aria-selected="false">
+                        PHP
+                    </button>
+
+                    <button type="button"
+                            class="tab"
+                            data-type="go"
+                            role="tab"
+                            aria-selected="false">
+                        Go
+                    </button>
 
                 </div>
 
-                <!-- RIGHT PANEL -->
-
-                <div class="preview-panel">
-
-                    <div class="card">
-
-                        <div class="tab-container">
-
-                            <button class="tab active" data-type="fetch">Fetch</button>
-                            <button class="tab" data-type="axios">Axios</button>
-                            <button class="tab" data-type="curl">cURL</button>
-                            <button class="tab" data-type="csharp">C#</button>
-                            <button class="tab" data-type="python">Python</button>
-                            <button class="tab" data-type="php">PHP</button>
-                            <button class="tab" data-type="go">Go</button>
-
-                        </div>
-
-                        <textarea id="generatedCode"
-                                  rows="30"
-                                  readonly></textarea>
-
-                        <div class="action-bar">
-                            @*  <button id="showHistoryBtn">
-                            History
-                            </button> *@
-                            @*  <button id="saveFavoriteBtn">
-                            Favorite
-                            </button> *@
-                            
-                            <button id="postmanBtn" class="btn btn-postman btn-sm">
-                                Postman
-                            </button>
-                            <button id="swaggerBtn" class="btn btn-openapi btn-sm">
-                                OpenAPI
-                            </button>
-                           
-                            <button id="sendRequestBtn" class="btn btn-primary btn-sm"  title="Hit API">
-                                <i class="fa-solid fa-paper-plane"></i>
-                            </button>
-                            <button id="generateShareBtn" class="btn btn-warning btn-sm" title="Share">
-                                <i class="fa-solid fa-share"></i>
-                            </button>
-                            <button class="btn btn-copy copy-btn btn-sm" title="Copy">
-                                <i class="fa-solid fa-copy"></i>
-                            </button>
-                            <button class="download-btn btn btn-success btn-sm" title="Download">
-                                <i class="fa-solid fa-download"></i>
-                            </button>
-                            <button id="clearStorageBtn" class="btn btn-danger btn-sm" title="Clear">
-                                <i class="fa-solid fa-broom"></i>
-                            </button>
-                        </div>
-
-                    </div>
-                    <div id="responseCard" class="card response-card" style="display:none;">
-
-                        <div class="response-header">
-                            <h3>Response</h3>
-                            <span id="responseStatus">Ready</span>
-                        </div>
-
-                        <textarea id="responseOutput" rows="15" readonly></textarea>
-
-                    </div>
+                <div class="json-editor-surface api-generated-code-surface">
+                    <textarea id="generatedCode"
+                              class="base64-textarea"
+                              rows="24"
+                              readonly
+                              spellcheck="false"
+                              aria-label="Generated request code"></textarea>
                 </div>
 
+                <!-- Request Actions -->
+                <div class="json-action-bar api-action-bar">
 
+                    <button type="button"
+                            id="sendRequestBtn"
+                            class="btn btn-primary btn-sm"
+                            title="Send API request">
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                        Send
+                    </button>
+
+                    <button type="button"
+                            id="postmanBtn"
+                            class="btn btn-postman btn-sm">
+                        <i class="fa-solid fa-file-export" aria-hidden="true"></i>
+                        Postman
+                    </button>
+
+                    <button type="button"
+                            id="swaggerBtn"
+                            class="btn btn-openapi btn-sm">
+                        <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                        OpenAPI
+                    </button>
+
+                    <div class="tool-card__action-spacer"></div>
+
+                    <button type="button"
+                            id="generateShareBtn"
+                            class="btn btn-warning btn-sm"
+                            title="Share request">
+                        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-copy copy-btn btn-sm"
+                            title="Copy generated code">
+                        <i class="fa-solid fa-copy" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="button"
+                            class="download-btn btn btn-success btn-sm"
+                            title="Download generated code">
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="button"
+                            id="clearStorageBtn"
+                            class="btn btn-danger btn-sm"
+                            title="Clear request data">
+                        <i class="fa-solid fa-broom" aria-hidden="true"></i>
+                    </button>
+
+                </div>
 
             </div>
-            <section class="seo-content">
 
-                <h2>Features of Our API Request Builder</h2>
-                <ul>
-                    <li>Convert <strong>cURL commands into Fetch, Axios, C#, Python, PHP, and Go code</strong> instantly.</li>
-                    <li>Built-in <strong>API testing tool</strong> to send requests and view real-time responses.</li>
-                    <li>Supports <strong>GET, POST, PUT, PATCH, DELETE</strong> HTTP methods.</li>
-                    <li>Automatically parses <strong>headers, authentication, and request body</strong> from cURL.</li>
-                    <li>Supports <strong>Bearer Token, Basic Auth, and API Key authentication</strong>.</li>
-                    <li>Export requests directly to <strong>Postman Collection (v2.1)</strong>.</li>
-                    <li>Generate <strong>OpenAPI (Swagger) specifications</strong> from requests.</li>
-                    <li>Share API requests using a <strong>unique shareable URL</strong>.</li>
-                    <li>Works completely in-browser with a <strong>fast, lightweight, and secure interface</strong>.</li>
-                </ul>
+            <!-- API Response -->
+            <div id="responseCard"
+                 class="json-editor-card response-card api-response-card"
+                 style="display:none;">
 
-                <!-- Benefits Section -->
-                <h2>Why Use This API Request Builder?</h2>
-                <ol>
-                    <li>Convert cURL into ready-to-use code instantly without manual effort.</li>
-                    <li>Test APIs directly in the browser without needing Postman or external tools.</li>
-                    <li>Reduce errors while writing API requests in multiple programming languages.</li>
-                    <li>Improve developer productivity during API development and debugging.</li>
-                    <li>Quickly analyze API responses with real-time response viewer.</li>
-                    <li>One tool replaces multiple utilities like converters, testers, and exporters.</li>
-                </ol>
+                <div class="json-editor-heading">
+                    <div>
+                        <h2>API Response</h2>
+                        <p>Inspect the response returned by your endpoint.</p>
+                    </div>
 
-                <!-- Instructions Section -->
-                <h2>How to Use the API Request Builder</h2>
-                <p>
-                    1. Paste your cURL command or build a request manually.<br>
-                    2. Select HTTP method (GET, POST, PUT, DELETE, etc.).<br>
-                    3. Add headers, authentication, and request body if required.<br>
-                    4. Click <strong>Send Request</strong> to test the API instantly.<br>
-                    5. Copy generated code or export it to Postman or OpenAPI format.
-                </p>
+                    <span id="responseStatus"
+                          class="json-panel-label json-output-label">
+                        Ready
+                    </span>
+                </div>
 
-                <!-- Who Can Benefit Section -->
-                <h2>Who Should Use This API Builder?</h2>
-                <ul>
-                    <li>Frontend developers working with APIs and integrations</li>
-                    <li>Backend developers testing and debugging endpoints</li>
-                    <li>Full-stack developers switching between multiple API formats</li>
-                    <li>QA engineers testing REST APIs quickly</li>
-                    <li>Students and beginners learning API development</li>
-                </ul>
+                <div class="json-editor-surface">
+                    <textarea id="responseOutput"
+                              class="base64-textarea"
+                              rows="15"
+                              readonly
+                              spellcheck="false"
+                              aria-label="API response output"></textarea>
+                </div>
 
-                <!-- FAQ Section -->
-                <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+            </div>
 
-                <!-- Internal Links -->
-                <p>
-                    Explore more tools like our
-                    <a href="/box-shadow-generator">Box Shadow Generator</a> or
-                    <a href="/base64-encoder-decoder">Base64 Encoder</a>
-                </p>
-
-            </section>
         </div>
-    </div>
-</div>
-<div id="curlModal" class="modal">
+    </section>
+    <!-- Status / Accessibility -->
+    <p id="apiBuilderMessage"
+       class="message"
+       role="status"
+       aria-live="polite"></p>
+
+    <section class="json-seo-card">
+
+        <div class="json-section-heading">
+            <div class="json-section-icon">
+                <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+            </div>
+
+            <div>
+                <h2>About the API Request Builder</h2>
+                <p>
+                    Create HTTP requests, convert cURL commands into code,
+                    and streamline your API development and debugging workflow.
+                </p>
+            </div>
+        </div>
+
+        <h3>Features of Our API Request Builder</h3>
+
+        <ul>
+            <li>Generate JavaScript Fetch, Axios, cURL, C#, Python, PHP, and Go code.</li>
+            <li>Configure GET, POST, PUT, PATCH, and DELETE requests.</li>
+            <li>Import supported cURL commands to populate request settings.</li>
+            <li>Add custom headers, query parameters, and request bodies.</li>
+            <li>Configure Bearer Token, Basic Auth, and API Key authentication.</li>
+            <li>Attempt API requests and inspect the returned response.</li>
+            <li>Use the available Postman and OpenAPI export actions.</li>
+            <li>Generate a shareable request using the sharing feature.</li>
+        </ul>
+
+        <h3>Why Use an Online API Request Builder?</h3>
+
+        <p>
+            Developers frequently work with REST APIs across multiple languages
+            and frameworks. Manually recreating requests can introduce errors
+            and consume time. An API Request Builder brings request configuration,
+            code generation, and response inspection into one interface.
+        </p>
+
+        <ul>
+            <li>Reduce repetitive work when converting requests between formats.</li>
+            <li>Inspect generated code before integrating it into an application.</li>
+            <li>Experiment with request methods, headers, and query parameters.</li>
+            <li>Investigate API errors and review response data.</li>
+            <li>Reuse supported export formats in your existing development workflow.</li>
+        </ul>
+
+        <h3>How to Use the API Request Builder</h3>
+
+        <ol>
+            <li>Enter an endpoint URL or import a supported cURL command.</li>
+            <li>Select the required HTTP method.</li>
+            <li>Add authentication, headers, query parameters, and a request body as needed.</li>
+            <li>Choose a language tab to inspect the generated code.</li>
+            <li>Click <strong>Send</strong> to attempt the API request.</li>
+            <li>Review the response, or use the available copy, download, Postman, OpenAPI, and sharing actions.</li>
+        </ol>
+
+        <h3>Understanding cURL Conversion</h3>
+
+        <p>
+            cURL commands can describe an HTTP request using a URL, method,
+            headers, and payload. Converting a supported command into Fetch,
+            Axios, C#, Python, PHP, or Go code helps developers adapt existing
+            API examples to their preferred programming language. Always review
+            generated code before using it in a production application.
+        </p>
+
+        <h3>Troubleshooting API Requests</h3>
+
+        <ul>
+            <li><strong>401 Unauthorized:</strong> Check your credentials and authentication configuration.</li>
+            <li><strong>403 Forbidden:</strong> Confirm that your account or token has the required permissions.</li>
+            <li><strong>404 Not Found:</strong> Verify the endpoint URL and route.</li>
+            <li><strong>CORS errors:</strong> Browser security policies may prevent requests to some endpoints. Configure the API server's CORS policy when appropriate.</li>
+            <li><strong>Invalid response:</strong> Check the response status, content type, and server-side logs.</li>
+        </ul>
+
+        <h3>Security Tips for API Testing</h3>
+
+        <p>
+            Use test credentials whenever possible. Avoid placing production
+            secrets, private keys, or sensitive personal information into
+            requests that may be shared or stored by browser-side code. Review
+            the implementation's data handling before using sensitive requests.
+            Browser-based requests are also subject to the browser's security
+            restrictions.
+        </p>
+
+        <!-- FAQs -->
+        <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+
+        <!-- Related Tools -->
+        <div class="json-related-tools">
+
+            <h3>Related Developer Tools</h3>
+
+            <p>
+                Explore more free tools for your development workflow.
+            </p>
+
+            <div class="json-related-tools">
+
+                <a href="/json-formatter">
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    JSON Formatter
+                </a>
+
+                <a href="/base64-encoder-decoder">
+                    <i class="fa-solid fa-right-left" aria-hidden="true"></i>
+                    Base64 Encoder &amp; Decoder
+                </a>
+
+                <a href="/box-shadow-generator">
+                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                    CSS Box Shadow Generator
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+</main>
+
+<div id="curlModal"
+     class="modal api-curl-modal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="curlModalTitle"
+     aria-hidden="true">
 
     <div class="modal-content">
 
         <div class="modal-header">
+            <h3 id="curlModalTitle">Import cURL Command</h3>
 
-            <h3>Import cURL</h3>
-
-            <span id="closeCurlModal"
-                  class="close">
-                ✕
-            </span>
-
+            <button type="button"
+                    id="closeCurlModal"
+                    class="close"
+                    aria-label="Close cURL import dialog">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
         </div>
 
-        <textarea id="curlInput"
-                  placeholder="Paste your cURL here...">
-        </textarea>
+        <div class="modal-body">
+            <label for="curlInput" class="form-label">
+                cURL Command
+            </label>
+
+            <textarea id="curlInput"
+                      class="form-control"
+                      rows="8"
+                      spellcheck="false"
+                      placeholder="Paste your cURL command here..."></textarea>
+        </div>
 
         <div class="modal-actions">
-
-            <button id="parseCurlBtn">
-                Import
+            <button type="button"
+                    id="parseCurlBtn"
+                    class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-file-import" aria-hidden="true"></i>
+                Import Request
             </button>
-
         </div>
 
     </div>
 
 </div>
+<style>
+    /* API Builder styles are scoped to this page. */
+
+    .api-builder-page {
+        min-width: 0;
+    }
+
+    .api-builder-workspace {
+        align-items: start;
+    }
+
+    .api-request-panel,
+    .api-preview-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        min-width: 0;
+    }
+
+    .api-builder-page .json-editor-card {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .api-panel-body {
+        padding: 18px;
+    }
+
+        .api-panel-body .form-group {
+            margin-bottom: 16px;
+        }
+
+            .api-panel-body .form-group:last-child {
+                margin-bottom: 0;
+            }
+
+        .api-panel-body label,
+        .api-builder-page .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+    .api-builder-page .form-control,
+    .api-builder-page .form-select {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .api-section-heading {
+        gap: 12px;
+    }
+
+        .api-section-heading > button {
+            flex-shrink: 0;
+        }
+
+    .api-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .api-data-table {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+    }
+
+        .api-data-table th,
+        .api-data-table td {
+            padding: 10px;
+            vertical-align: middle;
+        }
+
+            .api-data-table th:first-child,
+            .api-data-table td:first-child {
+                width: 38%;
+            }
+
+            .api-data-table th:last-child,
+            .api-data-table td:last-child {
+                width: 44px;
+                text-align: center;
+            }
+
+        .api-data-table .form-control {
+            min-width: 100px;
+        }
+
+        .api-data-table .remove-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+    .api-code-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border-color, #e5e7eb);
+    }
+
+        .api-code-tabs .tab {
+            padding: 8px 12px;
+           /*  border: 1px solid transparent;
+            border-radius: 7px;
+            background: transparent; */
+            cursor: pointer;
+        }
+
+            .api-code-tabs .tab.active {
+                border-color: var(--border-color, #d1d5db);
+                /* background: var(--tab-active-background, #f3f4f6);
+                font-weight: 600; */
+            }
+.dark-mode .form-group label{
+        color: var(--json-text);
+}
+
+    .dark-mode .data-table th, .data-table td {
+        color: var(--json-text);
+    }
+    .api-generated-code-surface {
+        padding: 0;
+    }
+
+        .api-generated-code-surface textarea {
+            display: block;
+            width: 100%;
+            min-height: 360px;
+            resize: vertical;
+            border: 0;
+            border-radius: 0;
+            font-family: var(--font-monospace, Consolas, monospace);
+            line-height: 1.6;
+        }
+
+    .api-request-body {
+        min-height: 160px;
+        resize: vertical;
+    }
+
+    .api-action-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+        .api-action-bar .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+    .api-response-card {
+        min-width: 0;
+    }
+
+        .api-response-card .json-editor-surface {
+            padding: 0;
+        }
+
+        .api-response-card textarea {
+            display: block;
+            width: 100%;
+            min-height: 220px;
+            resize: vertical;
+            border: 0;
+            border-radius: 0;
+            font-family: var(--font-monospace, Consolas, monospace);
+        }
+
+    .api-curl-modal .modal-content {
+        width: min(680px, calc(100% - 32px));
+        max-width: 100%;
+        margin: 5vh auto;
+    }
+
+    .api-curl-modal .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+        .api-curl-modal .modal-header h3 {
+            margin: 0;
+        }
+
+    .api-curl-modal .close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        background: transparent;
+        font-size: 1.2rem;
+        cursor: pointer;
+    }
+
+    .api-curl-modal .modal-body {
+        padding: 16px;
+    }
+
+    .api-curl-modal .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        padding: 0 16px 16px;
+    }
+
+    @@media (min-width: 992px) {
+        .api-builder-workspace
+
+    {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    }
+
+    @@media (max-width: 575.98px) {
+        .api-panel-body
+
+    {
+        padding: 14px;
+    }
+
+    .api-section-heading {
+        align-items: flex-start;
+    }
+
+        .api-section-heading > button {
+            font-size: 0.8rem;
+        }
+
+    .api-data-table th,
+    .api-data-table td {
+        padding: 6px;
+    }
+
+    .api-code-tabs {
+        padding: 10px;
+        gap: 4px;
+    }
+
+        .api-code-tabs .tab {
+            padding: 7px 9px;
+            font-size: 0.85rem;
+        }
+
+    .api-generated-code-surface textarea {
+        min-height: 280px;
+    }
+
+    .api-action-bar .btn {
+        flex: 0 0 auto;
+    }
+
+    }
+</style>
 <script src="~/js/generators.js"></script>
 <script src="~/js/curl-parser.js"></script>
 <script src="~/js/api-builder.js"></script>

@@ -12,9 +12,28 @@
     let shadow = `${inset} ${x}px ${y}px ${blur}px ${spread}px ${rgba}`;
 
     document.getElementById("previewBox").style.boxShadow = shadow;
-    document.getElementById("outputCSS").value = `box-shadow: ${shadow};`;
+        document.getElementById("outputCSS").value = `box-shadow: ${shadow};`;
+        updateShadowValueLabels();
 }
+function updateShadowValueLabels() {
+    document.getElementById("xOffsetValue").textContent =
+        `${document.getElementById("xOffset").value}px`;
 
+    document.getElementById("yOffsetValue").textContent =
+        `${document.getElementById("yOffset").value}px`;
+
+    document.getElementById("blurValue").textContent =
+        `${document.getElementById("blur").value}px`;
+
+    document.getElementById("spreadValue").textContent =
+        `${document.getElementById("spread").value}px`;
+
+    document.getElementById("opacityValue").textContent =
+        `${Math.round(Number(document.getElementById("opacity").value) * 100)}%`;
+
+    document.getElementById("colorValue").textContent =
+        document.getElementById("color").value.toUpperCase();
+}
     // PRESETS
     function applyPreset(type) {
 

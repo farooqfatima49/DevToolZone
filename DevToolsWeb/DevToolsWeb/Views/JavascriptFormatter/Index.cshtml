@@ -14,96 +14,227 @@
 
     new { Question = "Can obfuscated JavaScript be reversed?", Answer = "Obfuscation makes code difficult to understand, but it is not 100% secure. However, it significantly increases the effort required to reverse engineer the code." }
 };
+    var header = new
+    {
+        Title = "Free Online JavaScript Obfuscator",
+        Description = "Obfuscate JavaScript instantly to make your code harder to understand. Minify, copy, and download your code with this free browser-based developer tool."
+
+    };
 }
-<div>
-    <div class="glass-card">
+<main class="json-tool-page">
+    <partial name="~/Views/Shared/PartialViews/_header.cshtml" model="header" />
+    <section class="json-workspace" aria-label="Base64 encoder and decoder workspace">
+        <div class="json-editor-card">
 
-        <!-- Header -->
-        <h1>Free Online JavaScript Obfuscator</h1>
-        <p class="subtitle">
-            Obfuscate JavaScript instantly to make your code difficult to reverse engineer. Fast, secure, and browser-based.
-        </p>
-      
-        <div class="editor-wrapper">
-            <!-- Input -->
-            <div class="editor-card">
-                <div class="editor-box">
-                    <label>Input JavaScript</label>
-                    <textarea id="jsInput" class="editor"></textarea>
-
-                    <div class="button-group">
-                        <button class="btn btn-light btn-sm" onclick="obfuscateJs()" id="btnObfuscate" disabled>Obfuscate</button>
-                        <button class="btn btn-minify btn-sm" onclick="minifyJs()" id="btnMinify" disabled>Minify</button>
-                        
-                    </div>
+            <div class="json-editor-heading">
+                <div>
+                    <h2>Input JavaScript</h2>
+                    <p>Paste or type the JavaScript code you want to obfuscate or minify.</p>
                 </div>
+
+                <span class="json-panel-label">INPUT</span>
             </div>
 
-            <!-- Output -->
-            <div class="editor-card">
-                <div class="editor-box">
-                    <label>Obfuscated Output</label>
-                    <textarea id="jsOutput" class="editor"></textarea>
+            <div class="json-editor-surface">
+                <textarea id="jsInput"
+                          class="base64-textarea"
+                          placeholder="// Paste your JavaScript code here..."
+                          aria-label="Input JavaScript code"
+                          spellcheck="false"></textarea>
+            </div>
 
-                    <div class="button-group"> 
-                        <button class="btn btn-copy btn-sm" onclick="copyJs()" id="btnCopy" title="Copy" disabled><i class="fa-solid fa-copy"></i></button>
-                        <button class="btn btn-success btn-sm" onclick="downloadJs()" id="btnDownload" title="Download" disabled> <i class="fa-solid fa-download"></i></button>
-                        <button class="btn btn-danger btn-sm" onclick="clearJs()" id="btnClear" title="Clear" disabled><i class="fa-solid fa-broom"></i></button>
-                    </div>
-                </div>
+            <div class="json-action-bar">
+
+                <div class="tool-card__action-spacer"></div>
+
+                <button type="button"
+                        onclick="obfuscateJs()"
+                        class="btn btn-primary btn-sm"
+                        id="btnObfuscate"
+                        disabled>
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    Obfuscate
+                </button>
+
+                <button type="button"
+                        onclick="minifyJs()"
+                        class="btn btn-light btn-sm"
+                        id="btnMinify"
+                        disabled>
+                    <i class="fa-solid fa-compress" aria-hidden="true"></i>
+                    Minify
+                </button>
+
             </div>
         </div>
-        <p id="obfuscatormessage" class="message" role="status" aria-live="polite"></p>
-        <section class="seo-content">
 
-            <!-- Features Section -->
-            <h2>Features of Our JavaScript Obfuscator Tool</h2>
-            <ul>
-                <li>Obfuscate <strong>JavaScript code</strong> instantly to protect it from reverse engineering.</li>
-                <li>Minify and compress JS files to improve performance and reduce file size.</li>
-                <li>Fast, secure, and completely free — works directly in your browser.</li>
-                <li>Copy or download obfuscated code with a single click.</li>
-            </ul>
+        <!-- Output Panel -->
+        <div class="json-editor-card">
 
-            <!-- Benefits Section -->
-            <h2>Why Use a JavaScript Obfuscator?</h2>
-            <ol>
-                <li>Protect your <strong>source code</strong> from theft and unauthorized access.</li>
-                <li>Make your code difficult to read and understand.</li>
-                <li>Improve website performance with minified scripts.</li>
-                <li>Secure business logic in web applications.</li>
-            </ol>
+            <div class="json-editor-heading">
+                <div>
+                    <h2>Obfuscated Output</h2>
+                    <p>Your transformed JavaScript code will appear here.</p>
+                </div>
 
-            <!-- Instructions Section -->
-            <h2>How to Use the JavaScript Obfuscator Tool</h2>
-            <p>
-                1. Paste your JavaScript code into the input editor.<br>
-                2. Click <strong>Obfuscate</strong> to transform your code into an unreadable format.<br>
-                3. (Optional) Click <strong>Minify</strong> to reduce file size.<br>
-                4. Copy or download the obfuscated JavaScript for use in your project.
-            </p>
+                <span class="json-panel-label json-output-label">OUTPUT</span>
+            </div>
 
-            <!-- Who Can Benefit Section -->
-            <h2>Who Can Benefit From This Tool?</h2>
-            <ul>
-                <li>Web developers protecting frontend code</li>
-                <li>Freelancers securing client projects</li>
-                <li>Software engineers safeguarding business logic</li>
-                <li>Students learning JavaScript security techniques</li>
-            </ul>
+            <div class="json-editor-surface">
+                <textarea id="jsOutput"
+                          class="base64-textarea"
+                          placeholder="Your JavaScript output will appear here..."
+                          aria-label="Obfuscated JavaScript output"
+                          spellcheck="false"
+                          readonly></textarea>
+            </div>
 
-            <!-- FAQ Section -->
-            <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+            <div class="json-action-bar json-output-actions">
 
-            <p>
-                Check out our
-                <a href="/base64-encoder-decoder">Base64 Encoder / Decoder</a> or
-                <a href="/json-converter">Json Converter</a> for data conversions.
-            </p>
+                <button type="button"
+                        onclick="copyJs()"
+                        class="btn btn-copy btn-sm"
+                        id="btnCopy"
+                        title="Copy output"
+                        aria-label="Copy output"
+                        disabled>
+                    <i class="fa-solid fa-copy" aria-hidden="true"></i>
+                    Copy
+                </button>
 
+                <div class="tool-card__action-spacer"></div>
+
+                <button type="button"
+                        onclick="downloadJs()"
+                        class="btn btn-success btn-sm"
+                        id="btnDownload"
+                        title="Download JavaScript"
+                        disabled>
+                    <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    Download
+                </button>
+
+                <button type="button"
+                        onclick="clearJs()"
+                        class="btn btn-danger btn-sm"
+                        id="btnClear"
+                        title="Clear fields">
+                    <i class="fa-solid fa-broom" aria-hidden="true"></i>
+                    Clear
+                </button>
+
+            </div>
+        </div>
         </section>
-    </div>
-</div>
+  
+
+        <!-- Header -->
+       
+        <p id="obfuscatormessage" class="message" role="status" aria-live="polite"></p>
+    <section class="json-seo-card">
+
+        <div class="json-section-heading">
+            <div class="json-section-icon">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            </div>
+
+            <div>
+                <h2>About the JavaScript Obfuscator</h2>
+                <p>
+                    Transform readable JavaScript into code that is more difficult
+                    to understand, while retaining its intended functionality.
+                </p>
+            </div>
+        </div>
+
+        <h3>Features of Our JavaScript Obfuscator Tool</h3>
+
+        <ul>
+            <li>Obfuscate JavaScript code to discourage casual inspection and copying.</li>
+            <li>Minify JavaScript to remove unnecessary whitespace and characters.</li>
+            <li>Process code directly in your browser, subject to the implementation of the tool.</li>
+            <li>Copy or download the transformed JavaScript code.</li>
+            <li>Use the tool for free without creating an account.</li>
+        </ul>
+
+        <h3>Why Use a JavaScript Obfuscator?</h3>
+
+        <p>
+            JavaScript code delivered to a browser can be inspected by users.
+            Obfuscation makes source code harder to read and understand, which
+            can discourage casual copying and reverse engineering.
+        </p>
+
+        <ul>
+            <li>Make frontend implementation details less readable.</li>
+            <li>Increase the effort required to understand client-side code.</li>
+            <li>Combine obfuscation with minification when appropriate.</li>
+            <li>Prepare JavaScript files for deployment after testing the output.</li>
+        </ul>
+
+        <h3>How to Use the JavaScript Obfuscator</h3>
+
+        <ol>
+            <li>Paste your JavaScript source code into the input editor.</li>
+            <li>Click <strong>Obfuscate</strong> to transform your code.</li>
+            <li>Alternatively, click <strong>Minify</strong> to reduce unnecessary characters.</li>
+            <li>Review and test the output to ensure your application still works correctly.</li>
+            <li>Click <strong>Copy</strong> or <strong>Download</strong> to save the result.</li>
+        </ol>
+
+        <h3>Who Can Benefit From This Tool?</h3>
+
+        <ul>
+            <li>Web developers preparing frontend JavaScript for deployment.</li>
+            <li>Freelancers delivering JavaScript-based client projects.</li>
+            <li>Software engineers improving the readability protection of client-side code.</li>
+            <li>Students learning about JavaScript minification and obfuscation.</li>
+        </ul>
+
+        <h3>Is JavaScript Obfuscation a Security Measure?</h3>
+
+        <p>
+            Obfuscation is not encryption and does not guarantee that your source
+            code will remain secret. Never embed passwords, API secrets, private
+            keys, or sensitive business logic in frontend JavaScript. Keep
+            sensitive operations on a secure server and validate requests there.
+        </p>
+
+        <!-- FAQs -->
+        <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+
+        <!-- Related Tools -->
+        <div class="json-related-tools">
+
+            <h3>Related Developer Tools</h3>
+
+            <p>
+                Explore more free tools to simplify your development workflow.
+            </p>
+
+            <div class="json-related-tools">
+
+                <a href="/base64-encoder-decoder">
+                    <i class="fa-solid fa-right-left" aria-hidden="true"></i>
+                    Base64 Encoder &amp; Decoder
+                </a>
+
+                <a href="/json-formatter">
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    JSON Formatter
+                </a>
+
+                <a href="/json-comparer">
+                    <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+                    JSON Comparer
+                </a>
+
+            </div>
+        </div>
+
+    </section>
+   
+</main>
 <script src="~/js/js-obfuscator.js"></script>
 @section HeadContent {
     <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" ,

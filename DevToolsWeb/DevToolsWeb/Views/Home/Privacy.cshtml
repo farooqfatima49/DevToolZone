@@ -1,82 +1,760 @@
 ﻿@{
     ViewData["Title"] = "Privacy Policy";
-
-
-
-    Layout = "_Layout"; // your layout page
+    ViewData["Description"] = "Read the DevToolsWorld Privacy Policy to understand how information is handled when you use our free online developer tools.";
+    Layout = "_Layout";
 }
-
-<section class="about-page">
-    <div class="container">
-
-        <h1>Privacy Policy of DevToolsWorld</h1>
-        <p class="subtitle">
-            Your privacy is important to us. This page explains how we handle your data while using DevToolsWorld's free online tools.
-        </p>
-
-        <div class="about-content">
-
-            <div class="about-card">
-                <h2>1. Information We Collect</h2>
-                <p>
-                    DevToolsWorld does not collect personally identifiable information (PII) unless voluntarily provided through contact forms or feedback submissions.
-                </p>
-            </div>
-
-            <div class="about-card">
-                <h2>2. Use of Information</h2>
-                <p>
-                    Any information provided is used only to respond to inquiries or improve our website experience. We do not sell or share your data with third parties.
-                </p>
-            </div>
-
-            <div class="about-card">
-                <h2>3. Cookies & Analytics</h2>
-                <p>
-                    We may use minimal cookies for website performance and analytics to understand usage patterns. No personal information is stored in cookies.
-                </p>
-            </div>
-
-            <div class="about-card">
-                <h2>4. Data Security</h2>
-                <p>
-                    We take reasonable measures to protect the integrity and security of data processed on our website. However, no online platform is 100% secure.
-                </p>
-            </div>
-
-            <div class="about-card">
-                <h2>5. Third-Party Links</h2>
-                <p>
-                    DevToolsWorld may contain links to external websites. We are not responsible for the privacy practices of these external sites.
-                </p>
-            </div>
-
-            <div class="about-card">
-                <h2>6. Changes to Privacy Policy</h2>
-                <p>
-                    We may update our privacy policy from time to time. Please check this page periodically for updates.
-                </p>
-            </div>
-
-            <div class="about-card">
-                <h2>7. Contact Us</h2>
-                <p>
-                    If you have any questions about our privacy practices, please contact us via our <a href="/contact">Contact page</a>.
-                </p>
-            </div>
-
-        </div>
-
-    </div>
-</section>
 
 @section HeadContent {
-    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" ,
+    <link rel="stylesheet" href="~/css/privacy-policy.css" asp-append-version="true" />
+
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml"
              view-data='new ViewDataDictionary(ViewData)
-         {
-             ["Title"] = "Privacy Policy",
-             ["Description"] = "DevToolsWorld Privacy Policy. Learn how we handle your data while using our free online developer tools.",
-             ["keywords"] = "Privacy Policy, DevToolsWorld, developer tools, online utilities, JSON formatter, free tools",
-             ["image"]="json-formatter-preview.png"
-     }' />
+             {
+                 ["Title"] = "Privacy Policy | DevToolsWorld",
+                 ["Description"] = "Read the DevToolsWorld Privacy Policy to understand how information is handled when you use our free online developer tools.",
+                 ["keywords"] = "Privacy Policy, DevToolsWorld, developer tools, online utilities, JSON formatter, free tools",
+                 ["image"] = "json-formatter-preview.png"
+             }' />
+
+<script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "WebPage",
+        "name": "Privacy Policy | DevToolsWorld",
+        "description": "Privacy information for users of DevToolsWorld online developer tools.",
+        "url": "https://devtoolsworld.com/privacy-policy"
+    }
+</script>
 }
+<style>
+
+    /* =========================================================
+       DevToolsWorld - Privacy Policy
+       Scoped styles for light and dark themes
+       ========================================================= */
+
+    .dw-privacy-page {
+        --privacy-primary: var(--dw-primary, #168f68);
+        --privacy-primary-soft: var(--dw-primary-soft, #e8f7f0);
+        --privacy-text: var(--dw-text, #172b25);
+        --privacy-muted: var(--dw-muted, #64756e);
+        --privacy-border: var(--dw-border, #dfe9e4);
+        --privacy-surface: var(--dw-surface, #ffffff);
+        --privacy-raised: var(--dw-surface-raised, #f8fbf9);
+        --privacy-soft: var(--dw-soft, #f1f7f4);
+        min-height: 70vh;
+        padding: 60px 20px 88px;
+        color: var(--privacy-text);
+        background: radial-gradient( ellipse at 8% 0%, rgba(22, 143, 104, 0.08), transparent 35% ), var(--dw-page-bg, transparent);
+    }
+
+    body.dark-mode .dw-privacy-page {
+        --privacy-primary: var(--dw-primary, #35b88a);
+        --privacy-primary-soft: rgba(53, 184, 138, 0.13);
+        --privacy-text: var(--dw-text, #e7f0eb);
+        --privacy-muted: var(--dw-muted, #a0b1a8);
+        --privacy-border: var(--dw-border, #2a3b33);
+        --privacy-surface: var(--dw-surface, #141d19);
+        --privacy-raised: var(--dw-surface-raised, #18231e);
+        --privacy-soft: var(--dw-soft, #1c2923);
+        background: radial-gradient( ellipse at 8% 0%, rgba(53, 184, 138, 0.08), transparent 35% ), var(--dw-page-bg, transparent);
+    }
+
+    .dw-privacy-page *,
+    .dw-privacy-page *::before,
+    .dw-privacy-page *::after {
+        box-sizing: border-box;
+    }
+
+    .dw-privacy-container {
+        width: 100%;
+        max-width: 1140px;
+        margin: 0 auto;
+    }
+
+    /* Hero */
+
+    .dw-privacy-hero {
+        max-width: 780px;
+        margin: 0 auto 44px;
+        text-align: center;
+    }
+
+    .dw-privacy-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 18px;
+        padding: 8px 14px;
+        border: 1px solid var(--dw-primary-border, #c9e9da);
+        border-radius: 999px;
+        background: var(--privacy-primary-soft);
+        color: var(--privacy-primary);
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.035em;
+    }
+
+    .dw-privacy-hero h1 {
+        margin: 0 0 17px;
+        color: var(--privacy-text);
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 1.12;
+    }
+
+        .dw-privacy-hero h1 span {
+            color: var(--privacy-primary);
+        }
+
+    .dw-privacy-hero > p {
+        max-width: 690px;
+        margin: 0 auto;
+        color: var(--privacy-muted);
+        font-size: 1.04rem;
+        line-height: 1.85;
+    }
+
+    .dw-privacy-meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 13px;
+        margin-top: 24px;
+        color: var(--privacy-muted);
+        font-size: 0.85rem;
+    }
+
+        .dw-privacy-meta > span:not(.dw-privacy-meta-divider) {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dw-privacy-meta i {
+            color: var(--privacy-primary);
+        }
+
+    .dw-privacy-meta-divider {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--privacy-muted);
+    }
+
+    /* Main layout */
+
+    .dw-privacy-layout {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        align-items: start;
+        gap: 25px;
+    }
+
+    /* Sidebar */
+
+    .dw-privacy-sidebar {
+        position: sticky;
+        top: 24px;
+        padding: 26px 21px;
+        border: 1px solid var(--privacy-border);
+        border-radius: 20px;
+        background: var(--privacy-surface);
+        box-shadow: 0 12px 35px rgba(21, 50, 37, 0.035);
+    }
+
+    body.dark-mode .dw-privacy-sidebar {
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .dw-privacy-sidebar-icon {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 19px;
+        border: 1px solid var(--dw-primary-border, #c9e9da);
+        border-radius: 14px;
+        background: var(--privacy-primary-soft);
+        color: var(--privacy-primary);
+        font-size: 1.2rem;
+    }
+
+    .dw-privacy-sidebar h2 {
+        margin: 0 0 10px;
+        color: var(--privacy-text);
+        font-size: 1.25rem;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+    }
+
+    .dw-privacy-sidebar > p {
+        margin: 0;
+        color: var(--privacy-muted);
+        font-size: 0.88rem;
+        line-height: 1.75;
+    }
+
+    .dw-privacy-nav {
+        display: grid;
+        gap: 5px;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid var(--privacy-border);
+    }
+
+        .dw-privacy-nav a {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 9px;
+            border-radius: 9px;
+            color: var(--privacy-muted);
+            font-size: 0.83rem;
+            font-weight: 550;
+            line-height: 1.5;
+            text-decoration: none;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+            .dw-privacy-nav a span {
+                flex: 0 0 auto;
+                color: var(--privacy-primary);
+                font-size: 0.74rem;
+                font-weight: 750;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .dw-privacy-nav a:hover {
+                background: var(--privacy-primary-soft);
+                color: var(--privacy-text);
+            }
+
+            .dw-privacy-nav a:focus-visible,
+            .dw-privacy-sidebar-note a:focus-visible,
+            .dw-privacy-contact-button:focus-visible {
+                outline: 3px solid var(--privacy-primary);
+                outline-offset: 3px;
+            }
+
+    .dw-privacy-sidebar-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        margin-top: 23px;
+        padding: 15px 13px;
+        border: 1px solid var(--privacy-border);
+        border-radius: 12px;
+        background: var(--privacy-raised);
+    }
+
+        .dw-privacy-sidebar-note > i {
+            margin-top: 3px;
+            color: var(--privacy-primary);
+        }
+
+        .dw-privacy-sidebar-note p {
+            margin: 0;
+            color: var(--privacy-muted);
+            font-size: 0.8rem;
+            line-height: 1.65;
+        }
+
+        .dw-privacy-sidebar-note a {
+            display: inline-block;
+            margin-top: 3px;
+            color: var(--privacy-primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+            .dw-privacy-sidebar-note a:hover {
+                text-decoration: underline;
+            }
+
+    /* Policy sections */
+
+    .dw-privacy-content {
+        display: grid;
+        gap: 17px;
+        min-width: 0;
+    }
+
+    .dw-privacy-card {
+        scroll-margin-top: 28px;
+        padding: 27px 29px;
+        border: 1px solid var(--privacy-border);
+        border-radius: 18px;
+        background: var(--privacy-surface);
+        box-shadow: 0 8px 28px rgba(21, 50, 37, 0.025);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .dw-privacy-card:hover {
+            border-color: var(--dw-primary-border, #c9e9da);
+            box-shadow: 0 12px 32px rgba(21, 50, 37, 0.045);
+        }
+
+    body.dark-mode .dw-privacy-card {
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+    }
+
+        body.dark-mode .dw-privacy-card:hover {
+            border-color: var(--dw-primary-border, #286c50);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+        }
+
+    .dw-privacy-section-heading {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 18px;
+    }
+
+    .dw-privacy-section-icon {
+        display: grid;
+        flex: 0 0 46px;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border: 1px solid var(--privacy-border);
+        border-radius: 13px;
+        background: var(--privacy-raised);
+        color: var(--privacy-primary);
+        font-size: 1.08rem;
+    }
+
+    .dw-privacy-section-number {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--privacy-primary);
+        font-size: 0.69rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+    }
+
+    .dw-privacy-section-heading h2 {
+        margin: 0;
+        color: var(--privacy-text);
+        font-size: 1.23rem;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+        line-height: 1.4;
+    }
+
+    .dw-privacy-card > p {
+        margin: 0 0 13px;
+        color: var(--privacy-muted);
+        font-size: 0.93rem;
+        line-height: 1.9;
+    }
+
+        .dw-privacy-card > p:last-child {
+            margin-bottom: 0;
+        }
+
+    /* Contact card */
+
+    .dw-privacy-contact-card {
+        border-color: var(--dw-primary-border, #c9e9da);
+        background: linear-gradient( 140deg, var(--privacy-primary-soft), var(--privacy-surface) 75% );
+    }
+
+    body.dark-mode .dw-privacy-contact-card {
+        background: linear-gradient( 140deg, rgba(53, 184, 138, 0.11), var(--privacy-surface) 78% );
+    }
+
+    .dw-privacy-contact-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 44px;
+        margin-top: 20px;
+        padding: 11px 18px;
+        border: 1px solid var(--privacy-primary);
+        border-radius: 10px;
+        background: var(--privacy-primary);
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .dw-privacy-contact-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(22, 143, 104, 0.2);
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+    .dw-privacy-footer-note {
+        margin: 8px 0 0;
+        color: var(--privacy-muted);
+        font-size: 0.84rem;
+        text-align: center;
+    }
+
+    /* Responsive */
+
+    @@media (max-width: 900px) {
+        .dw-privacy-page
+
+    {
+        padding: 46px 18px 64px;
+    }
+
+    .dw-privacy-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .dw-privacy-sidebar {
+        position: static;
+    }
+
+    .dw-privacy-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dw-privacy-sidebar-note {
+        margin-top: 17px;
+    }
+
+    }
+
+    @@media (max-width: 576px) {
+        .dw-privacy-page
+
+    {
+        padding: 35px 14px 48px;
+    }
+
+    .dw-privacy-hero {
+        margin-bottom: 29px;
+    }
+
+        .dw-privacy-hero h1 {
+            font-size: 2.2rem;
+        }
+
+        .dw-privacy-hero > p {
+            font-size: 0.95rem;
+            line-height: 1.75;
+        }
+
+    .dw-privacy-meta {
+        gap: 10px;
+        font-size: 0.79rem;
+    }
+
+    .dw-privacy-sidebar {
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+
+    .dw-privacy-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .dw-privacy-card {
+        padding: 22px 18px;
+        border-radius: 15px;
+    }
+
+    .dw-privacy-section-heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .dw-privacy-section-icon {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        font-size: 0.98rem;
+    }
+
+    .dw-privacy-section-heading h2 {
+        font-size: 1.08rem;
+    }
+
+    .dw-privacy-card > p {
+        font-size: 0.9rem;
+        line-height: 1.8;
+    }
+
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .dw-privacy-page *, .dw-privacy-page *::before, .dw-privacy-page *::after
+
+    {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    }
+</style>
+<main class="dw-privacy-page">
+    <div class="dw-privacy-container">
+
+        <header class="dw-privacy-hero">
+            <span class="dw-privacy-eyebrow">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                Privacy &amp; transparency
+            </span>
+
+            <h1>Your privacy <span>matters.</span></h1>
+
+            <p>
+                We believe using developer tools should be simple and transparent.
+                This policy explains how information may be handled when you visit
+                and use DevToolsWorld.
+            </p>
+
+            <div class="dw-privacy-meta">
+                <span>
+                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                    Privacy Policy
+                </span>
+                <span class="dw-privacy-meta-divider" aria-hidden="true"></span>
+                <span>
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                    DevToolsWorld
+                </span>
+            </div>
+        </header>
+
+        <div class="dw-privacy-layout">
+
+            <aside class="dw-privacy-sidebar">
+                <div class="dw-privacy-sidebar-icon">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                </div>
+
+                <h2>Privacy, made clear.</h2>
+
+                <p>
+                    Understand what information may be processed, how it may be
+                    used, and how to contact us with questions.
+                </p>
+
+                <nav class="dw-privacy-nav" aria-label="Privacy policy sections">
+                    <a href="#information-we-collect">
+                        <span>01</span> Information we collect
+                    </a>
+                    <a href="#use-of-information">
+                        <span>02</span> Use of information
+                    </a>
+                    <a href="#cookies-analytics">
+                        <span>03</span> Cookies &amp; analytics
+                    </a>
+                    <a href="#data-security">
+                        <span>04</span> Data security
+                    </a>
+                    <a href="#third-party-links">
+                        <span>05</span> Third-party links
+                    </a>
+                    <a href="#policy-changes">
+                        <span>06</span> Policy changes
+                    </a>
+                    <a href="#privacy-contact">
+                        <span>07</span> Contact us
+                    </a>
+                </nav>
+
+                <div class="dw-privacy-sidebar-note">
+                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                    <p>
+                        Have a privacy question?
+                        <a href="/contact">Get in touch with us.</a>
+                    </p>
+                </div>
+            </aside>
+
+            <div class="dw-privacy-content">
+
+                <section class="dw-privacy-card" id="information-we-collect">
+                    <div class="dw-privacy-section-heading">
+                        <span class="dw-privacy-section-icon">
+                            <i class="fa-solid fa-database" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-privacy-section-number">SECTION 01</span>
+                            <h2>Information We Collect</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        The information handled by DevToolsWorld depends on how
+                        you use the website. You may voluntarily provide personal
+                        information, such as your name, email address, or message,
+                        when contacting us or submitting feedback.
+                    </p>
+
+                    <p>
+                        Technical information may also be processed by the website,
+                        its hosting provider, or integrated services as part of
+                        normal operation. The information collected depends on
+                        the features and services in use.
+                    </p>
+                </section>
+
+                <section class="dw-privacy-card" id="use-of-information">
+                    <div class="dw-privacy-section-heading">
+                        <span class="dw-privacy-section-icon">
+                            <i class="fa-solid fa-gears" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-privacy-section-number">SECTION 02</span>
+                            <h2>Use of Information</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        Information you provide through contact forms or feedback
+                        may be used to respond to your questions, investigate
+                        reported problems, and improve the website.
+                    </p>
+
+                    <p>
+                        Information may also be processed when necessary to operate,
+                        maintain, secure, or troubleshoot our services. Any sharing
+                        with service providers or other parties depends on the
+                        services used and applicable requirements.
+                    </p>
+                </section>
+
+                <section class="dw-privacy-card" id="cookies-analytics">
+                    <div class="dw-privacy-section-heading">
+                        <span class="dw-privacy-section-icon">
+                            <i class="fa-solid fa-cookie-bite" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-privacy-section-number">SECTION 03</span>
+                            <h2>Cookies &amp; Analytics</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        Cookies or similar technologies may be used to support
+                        website functionality, remember preferences, understand
+                        traffic, or measure performance, depending on the features
+                        enabled on the site.
+                    </p>
+
+                    <p>
+                        You can manage cookies through your browser settings.
+                        Blocking certain cookies may affect some website features.
+                        The actual use of analytics and tracking technologies
+                        depends on the services configured on DevToolsWorld.
+                    </p>
+                </section>
+
+                <section class="dw-privacy-card" id="data-security">
+                    <div class="dw-privacy-section-heading">
+                        <span class="dw-privacy-section-icon">
+                            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-privacy-section-number">SECTION 04</span>
+                            <h2>Data Security</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        Reasonable measures should be used to protect information
+                        handled by the website against unauthorized access,
+                        alteration, disclosure, or loss.
+                    </p>
+
+                    <p>
+                        No website or method of online transmission can be
+                        guaranteed to be completely secure. Please avoid sending
+                        passwords, secret keys, access tokens, or other sensitive
+                        information through contact forms.
+                    </p>
+                </section>
+
+                <section class="dw-privacy-card" id="third-party-links">
+                    <div class="dw-privacy-section-heading">
+                        <span class="dw-privacy-section-icon">
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-privacy-section-number">SECTION 05</span>
+                            <h2>Third-Party Links</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        DevToolsWorld may link to external websites, documentation,
+                        or services. Those websites may have their own privacy
+                        policies and data-handling practices.
+                    </p>
+
+                    <p>
+                        We encourage you to review the privacy policies of external
+                        services before sharing information with them. Their
+                        practices are outside our direct control.
+                    </p>
+                </section>
+
+                <section class="dw-privacy-card" id="policy-changes">
+                    <div class="dw-privacy-section-heading">
+                        <span class="dw-privacy-section-icon">
+                            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-privacy-section-number">SECTION 06</span>
+                            <h2>Changes to This Policy</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        This Privacy Policy may be updated as the website,
+                        its features, or applicable requirements change.
+                        Updates will be published on this page.
+                    </p>
+
+                    <p>
+                        We encourage you to review this page periodically so
+                        you can stay informed about our privacy practices.
+                    </p>
+                </section>
+
+                <section class="dw-privacy-card dw-privacy-contact-card" id="privacy-contact">
+                    <div class="dw-privacy-section-heading">
+                        <span class="dw-privacy-section-icon">
+                            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-privacy-section-number">SECTION 07</span>
+                            <h2>Questions About Privacy?</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        If you have questions about this policy or how information
+                        is handled on DevToolsWorld, please contact us.
+                    </p>
+
+                    <a href="/contact" class="dw-privacy-contact-button">
+                        Contact Us
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </section>
+
+                <p class="dw-privacy-footer-note">
+                    Thank you for using DevToolsWorld.
+                </p>
+
+            </div>
+        </div>
+    </div>
+</main>

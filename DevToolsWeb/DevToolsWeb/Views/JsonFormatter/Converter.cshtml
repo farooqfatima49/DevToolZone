@@ -27,101 +27,199 @@
 
         new { Question = "Is my JSON stored?", Answer = "No, all processing is done client-side." }
     };
+    var header = new
+    {
+        Title = pageTitle,
+        Description = "Convert JSON to C# classes, typescript or SQL scripts online instantly. Free, fast, and easy JSON to C# / typescript / SQL converter."
+
+    };
 }
 
-<div >
-  <div class="glass-card">
+<main class="json-tool-page">
+    <partial name="~/Views/Shared/PartialViews/_header.cshtml" model="header" />
+    <section class="json-workspace" aria-label="JSON converter workspace">
+        <div class="json-editor-card">
+            <div class="json-editor-heading">
+                <div>
+                    <h2>Input JSON</h2>
+                    <p>Paste your JSON or upload a JSON file.</p>
+                </div>
 
-        <!-- Header -->
-        <h1>@pageTitle</h1>
-        <p class="subtitle">Convert JSON to C# classes, typescript or SQL scripts online instantly. Free, fast, and easy JSON to C# / typescript / SQL converter.</p>
-       
-        <!-- Toolbar -->
-        <div class="converter-toolbar">
-            <select id="converterType">
-                <option value="csharp">C# Model</option>
-                <option value="typescript">TypeScript Interface</option>
-                <option value="sql">SQL Table</option>
-                <option value="xml">XML</option>
-            </select>
+                <span class="json-panel-label">INPUT</span>
+            </div>
 
-            
-           
+            <div class="json-editor-surface">
+                <div id="jsonInput" class="editor"></div>
+            </div>
 
+            <div class="json-action-bar">
+                <label class="json-comparer-upload" title="Upload JSON File">
+                    <i class="fa-solid fa-upload" aria-hidden="true"></i>
+                    <span>Upload JSON</span>
+                    <input type="file"
+                           id="jFConverterInput"
+                           accept=".json,application/json"
+                           hidden />
+                </label>
+
+                <div class="tool-card__action-spacer"></div>
+
+                <button type="button"
+                        id="convertBtn"
+                        class="btn btn-primary btn-sm"
+                        disabled
+                        title="Convert JSON">
+                    <i class="fa-solid fa-right-left" aria-hidden="true"></i>
+                    Convert
+                </button>
+            </div>
         </div>
 
-        <!-- Editors Section -->
-        <div class="editor-wrapper">
+        <!-- Output Panel -->
+        <div class="json-editor-card">
+            <div class="json-editor-heading">
+                <div>
+                    <h2>Generated Output</h2>
+                    <p>Your converted code will appear here.</p>
+                </div>
 
-            <!-- Input JSON -->
-            <div class="editor-card">
-                <div class="editor-box">
-                <label>Input JSON</label>
-                <div id="jsonInput" class="editor"></div>
-                    <div class="button-group" aria-label="Encoder tool actions">
-                        <span>
-                            <label class="btn btn-primary btn-sm" title="Upload JSON File">
-                                <i class="fa-solid fa-upload"></i>
-                                <input type="file" id="jFConverterInput" hidden accept=".json">
-                            </label>
-                        </span>
-                        <button id="convertBtn" class="btn btn-light btn-sm" disabled><i class="fa-solid fa-right-left"></i></button>
+                <span class="json-panel-label json-output-label">OUTPUT</span>
+            </div>
+
+            <div class="json-editor-surface">
+                <pre id="outputEditor" class="output-editor"></pre>
+            </div>
+
+            <div class="json-action-bar json-output-actions">
+                <button type="button"
+                        id="copyBtn"
+                        class="btn btn-copy btn-sm"
+                        title="Copy generated output"
+                        disabled>
+                    <i class="fa-solid fa-copy" aria-hidden="true"></i>
+                    Copy
+                </button>
+
+                <div class="tool-card__action-spacer"></div>
+
+                <div class="download-dropdown">
+                    <button type="button"
+                            class="download-btn btn btn-success btn-sm"
+                            id="btnDownload"
+                            title="Download generated output"
+                            disabled>
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                        Download
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="download-menu">
+                        <button type="button" onclick="download('txt')">TXT</button>
+                        <button type="button" onclick="download('xml')">XML</button>
                     </div>
-                   
+                </div>
+
+                <button type="button"
+                        id="clearBtn"
+                        class="btn btn-danger btn-sm"
+                        title="Clear converter"
+                        disabled>
+                    <i class="fa-solid fa-broom" aria-hidden="true"></i>
+                    Clear
+                </button>
+            </div>
+        </div>
+        </section>
+  
+      
+       
+        <section class="json-editor-card json-converter-options">
+            <div class="json-editor-heading">
+                <div>
+                    <h2>Conversion Format</h2>
+                    <p>Select the output format you need.</p>
+                </div>
+
+                <span class="json-panel-label">FORMAT</span>
+            </div>
+
+            <div class="converter-toolbar">              
+
+                <select id="converterType" class="form-select">
+                    <option value="csharp">C# Model</option>
+                    <option value="typescript">TypeScript Interface</option>
+                    <option value="sql">SQL Table</option>
+                    <option value="xml">XML</option>
+                </select>
+            </div>
+        </section>
+        <p id="converterMessage" class="message" role="status" aria-live="polite"></p>
+        <section class="json-seo-card">
+            <div class="json-section-heading">
+                <div class="json-section-icon">
+                    <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                </div>
+
+                <div>
+                    <h2>About the JSON Converter</h2>
+                    <p>
+                        Generate useful code and data structures from JSON without
+                        manually rewriting your objects.
+                    </p>
                 </div>
             </div>
-            <!-- Output -->
-            <div class="editor-card">
-            <div class="editor-box">
-                <label>Generated Model</label>
-                <pre id="outputEditor" class="output-editor"></pre>
-                    <div class="button-group" aria-label="Encoder tool actions">
-                        <button id="copyBtn" class="btn btn-copy btn-sm" title="Copy" disabled><i class="fa-solid fa-copy"></i></button>
 
-                        <div class="download-dropdown">
-                        <button class="download-btn btn btn-success btn-sm" id="btnDownload" title="Download" disabled><i class="fa-solid fa-download"></i></button>
+            <h3>What can you convert JSON into?</h3>
+            <ul>
+                <li><strong>JSON to C#:</strong> Generate C# model classes for .NET applications.</li>
+                <li><strong>JSON to TypeScript:</strong> Generate interfaces for TypeScript projects.</li>
+                <li><strong>JSON to SQL:</strong> Create SQL table definitions from JSON data.</li>
+                <li><strong>JSON to XML:</strong> Convert JSON data into XML format.</li>
+            </ul>
 
-                        <div class="download-menu">
-                            <button onclick="download('txt')">TXT</button>                           
-                            <button onclick="download('xml')">XML</button>
-                        </div>
-                            <button id="clearBtn" class="btn btn-danger btn-sm" title="Clear" disabled><i class="fa-solid fa-broom"></i></button>
-                    </div>
-                    </div>
-            </div>
-        </div>
-        </div>
-        <p id="converterMessage" class="message" role="status" aria-live="polite"></p>
-        <section class="seo-content">
-            <h2>About JSON Converter</h2>
-            <p>
-                Our JSON converter allows developers to generate classes instantly from JSON data.
-                This tool is useful for creating strongly typed models .
-            </p>
-
-            <h2>How to Convert JSON</h2>
+            <h3>How to convert JSON</h3>
             <ol>
-                <li>Paste your JSON in the editor.</li>
-                <li>Select type in which you want to convert json.</li>
-                <li>Click Convert.</li>
-                <li>Copy the generated Model.</li>
+                <li>Paste your JSON into the input editor or upload a JSON file.</li>
+                <li>Select your preferred output format.</li>
+                <li>Click <strong>Convert</strong> to generate the output.</li>
+                <li>Copy the generated result or use the download menu.</li>
             </ol>
 
-            <h2>Example</h2>
-                <pre>
-                {
-                    "name": "John",
-                    "age": 25
-                }
-                </pre>
+            <h3>Example JSON</h3>
+            <pre class="json-code-example"><code>{
+  "name": "John",
+  "age": 25
+}</code></pre>
+
+            <h3>Why use an online JSON converter?</h3>
+            <p>
+                Converting JSON into language-specific models can reduce repetitive
+                coding and help you work with API responses. This tool provides a
+                convenient way to generate output directly in your browser.
+            </p>
+
             <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
 
-           
-            <p>Check out our <a href="/json-formatter">JSON Formatter</a> or <a href="/json-comparer">JSON Comparer</a> for easy formatting.</p>
+        <div class="json-related-tools">
+                <h3>Related Developer Tools</h3>
+                <p>Explore other tools to work with your JSON data:</p>
 
-        </section>
-           </div>
-</div>
+                
+                    <a href="/json-formatter">
+                        <i class="fa-solid fa-code" aria-hidden="true"></i>
+                        JSON Formatter
+                    </a>
+
+                    <a href="/json-comparer">
+                        <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+                        JSON Comparer
+                    </a>
+               
+            </div>
+            </section>
+        
+          
+</main>
 
     <script>
         const selectedType = "@type";
@@ -129,14 +227,17 @@
     </script>
 
 <script src="~/js/json-converter.js"></script>
+<link rel="stylesheet"
+      href="~/css/json-formatter.css"
+      asp-append-version="true" />
 @section HeadContent {
 
     <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" ,
              view-data='new ViewDataDictionary(ViewData)
          {
-             ["Title"] = "JSON to C#, SQL & TypeScript Converter Online",
+                 ["Title"] = pageTitle,
              ["Description"] = "Convert JSON to C#, SQL table schema, and TypeScript interfaces instantly. Free online JSON code converter tool for developers. Fast, accurate, and secure.",
              ["keywords"] = "JSON to C#, JSON to SQL, JSON to TypeScript, JSON to TS Interface, JSON to C# Class, JSON Code Converter, JSON to Model Generator",
-             ["image"]="json-formatter-preview.png"
+                 ["image"] = "json-converter-preview.png"
      }' />
 }

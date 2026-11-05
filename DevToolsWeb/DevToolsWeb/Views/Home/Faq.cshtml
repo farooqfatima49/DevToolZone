@@ -1,222 +1,818 @@
 ﻿@{
     ViewData["Title"] = "Frequently Asked Questions";
-    var faqs = new List<dynamic>
+    ViewData["Description"] = "Find answers about DevToolsWorld's free online developer tools, including JSON formatting, code conversion, Base64 encoding, privacy, and usage.";
+    Layout = "_Layout";
+
+    var faqs = new dynamic[]
     {
-     new { Question = "What is DevToolsWorld?", Answer = "DevToolsWorld is a free online platform that provides a collection of developer and utility tools such as JSON Formatter, Base64 Encoder/Decoder, Zakat Calculator, and more." },
+        new {
+            Question = "What is a JSON formatter and why should I use it?",
+            Answer = "A JSON formatter converts raw JSON data into a clean, readable format. Use our JSON Formatter to improve readability, debug APIs, and identify formatting errors.",
+            LinkText = "JSON Formatter Tool",
+            LinkUrl = "/json-formatter",
+            LinkTitle = "JSON Formatter Tool"
+        },
+        new {
+            Question = "How can I obfuscate JavaScript code online?",
+            Answer = "Our JavaScript Obfuscator transforms readable JavaScript into a less readable form, which can make casual inspection more difficult. Obfuscation is not encryption and does not guarantee that code can be kept secret.",
+            LinkText = "JavaScript Obfuscator Tool",
+            LinkUrl = "/javascript-obfuscator",
+            LinkTitle = "JavaScript Obfuscator Tool"
+        },
+        new {
+            Question = "What is the difference between a JSON formatter and a JSON minifier?",
+            Answer = "A JSON formatter adds indentation and line breaks to make data easier to read. A JSON minifier removes unnecessary whitespace to reduce the size of the JSON text."
+        },
+        new {
+            Question = "How does Base64 encoding and decoding work?",
+            Answer = "Base64 represents binary data using a text-based encoding. It is useful for transmitting or embedding data in systems that expect text, but it does not encrypt or protect sensitive information.",
+            LinkText = "Base64 Encoder Decoder Tool",
+            LinkUrl = "/base64-encoder-decoder",
+            LinkTitle = "Base64 Encoder Decoder Tool"
+        },
+        new {
+            Question = "How can I convert JSON to C# classes?",
+            Answer = "You can generate C# classes from a JSON sample with our converter. This can help you create strongly typed models for .NET applications, though you should review the generated code before using it.",
+            LinkText = "JSON to C# Converter",
+            LinkUrl = "/json-to-csharp",
+            LinkTitle = "JSON to C# Converter"
+        },
+        new {
+            Question = "How do I convert JSON to SQL queries?",
+            Answer = "Our JSON to SQL Converter can transform supported JSON data into SQL statements for tasks such as data preparation, testing, and database imports. Review the generated statements before running them against a database.",
+            LinkText = "JSON to SQL Converter",
+            LinkUrl = "/json-to-sql",
+            LinkTitle = "JSON to SQL Converter"
+        },
+        new {
+            Question = "Can I convert JSON to TypeScript interfaces?",
+            Answer = "Yes. The JSON to TypeScript Converter can generate TypeScript interfaces from JSON samples, helping you define types for structured data and API responses.",
+            LinkText = "JSON to TypeScript Converter",
+            LinkUrl = "/json-to-typescript",
+            LinkTitle = "JSON to TypeScript Converter"
+        },
+        new {
+            Question = "Why convert JSON into programming language models?",
+            Answer = "Converting JSON into models such as C# classes or TypeScript interfaces can improve type checking, readability, and maintainability when working with structured data and APIs."
+        },
+        new {
+            Question = "Is my data secure when using these tools?",
+            Answer = "Data handling depends on the individual tool and how it is implemented. Some tools may process input in your browser, while other features or integrations may communicate with a server. Avoid entering passwords, private keys, access tokens, or confidential data unless you have verified how the specific tool handles it."
+        },
+        new {
+            Question = "Do I need to install software to use these tools?",
+            Answer = "The online tools are designed to be used through a web browser, so no separate installation is generally needed. Availability may depend on the particular tool and your browser."
+        },
+        new {
+            Question = "Can I use these tools on mobile devices?",
+            Answer = "The site is designed to be responsive and usable on mobile phones, tablets, and desktop computers. The experience may vary depending on your screen size, browser, and the tool you use."
+        },
+        new {
+            Question = "What tools are available on DevToolsWorld?",
+            Answer = "DevToolsWorld offers developer and utility tools, including JSON Formatter, JavaScript Obfuscator, Base64 Encoder/Decoder, JSON converters, and other online utilities. Visit the tools directory to explore the available options.",
+            LinkText = "Explore all tools",
+            LinkUrl = "/tools",
+            LinkTitle = "All Developer Tools"
+        },
+        new {
+            Question = "Can I format large JSON files?",
+            Answer = "The amount of JSON data a tool can handle depends on your browser, device resources, and the tool's implementation. For very large files, performance may vary."
+        },
+        new {
+            Question = "Are these tools free to use?",
+            Answer = "DevToolsWorld provides free online tools. Specific features, availability, or usage conditions may change, so check the individual tool page for current details."
+        },
+        new {
+            Question = "Can I suggest a new tool or feature?",
+            Answer = "Absolutely. We welcome suggestions and feedback that help us improve DevToolsWorld and decide which tools or features to build next.",
+            LinkText = "Contact us",
+            LinkUrl = "/contact",
+            LinkTitle = "Contact DevToolsWorld"
+        }
+    };
+@functions {
+    private static string? GetOptionalString(object item, string propertyName)
+    {
+        var property = item.GetType().GetProperty(propertyName);
+        return property?.GetValue(item) as string;
+    }
+}
+}
+<style>
 
-    new { Question = "Do I need to create an account to use the tools?", Answer = "No, all tools on DevToolsWorld are completely free to use without any signup or login required." },
+    /* =========================================================
+       DevToolsWorld - FAQ Page
+       Scoped styles for light and dark themes
+       ========================================================= */
 
-    new { Question = "Are these tools mobile-friendly?", Answer = "Yes, all tools are fully responsive and work smoothly on mobile devices, tablets, and desktops." },
+    .dw-faq-page {
+        --faq-primary: var(--dw-primary, #168f68);
+        --faq-primary-soft: var(--dw-primary-soft, #e8f7f0);
+        --faq-text: var(--dw-text, #172b25);
+        --faq-muted: var(--dw-muted, #64756e);
+        --faq-border: var(--dw-border, #dfe9e4);
+        --faq-surface: var(--dw-surface, #ffffff);
+        --faq-raised: var(--dw-surface-raised, #f8fbf9);
+        --faq-soft: var(--dw-soft, #f1f7f4);
+        min-height: 70vh;
+        padding: 60px 20px 84px;
+        color: var(--faq-text);
+        background: radial-gradient( ellipse at 8% 0%, rgba(22, 143, 104, 0.08), transparent 35% ), var(--dw-page-bg, transparent);
+    }
 
-    new { Question = "Which tools are available on DevToolsWorld?", Answer = "We offer tools like JSON Formatter & Validator, Base64 Encoder/Decoder, EMI Calculator, Zakat Calculator, and many more utilities for developers and general users." },
+    body.dark-mode .dw-faq-page {
+        --faq-primary: var(--dw-primary, #35b88a);
+        --faq-primary-soft: rgba(53, 184, 138, 0.13);
+        --faq-text: var(--dw-text, #e7f0eb);
+        --faq-muted: var(--dw-muted, #a0b1a8);
+        --faq-border: var(--dw-border, #2a3b33);
+        --faq-surface: var(--dw-surface, #141d19);
+        --faq-raised: var(--dw-surface-raised, #18231e);
+        --faq-soft: var(--dw-soft, #1c2923);
+        background: radial-gradient( ellipse at 8% 0%, rgba(53, 184, 138, 0.08), transparent 35% ), var(--dw-page-bg, transparent);
+    }
 
-    new { Question = "How accurate are the calculators on this website?", Answer = "Our calculators are built using standard formulas and provide highly accurate results. However, they should be used for estimation purposes only." },
+    .dw-faq-page *,
+    .dw-faq-page *::before,
+    .dw-faq-page *::after {
+        box-sizing: border-box;
+    }
 
-    new { Question = "Will more tools be added in the future?", Answer = "Yes, we are continuously working on adding new tools and improving existing ones based on user feedback." },
+    .dw-faq-container {
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
 
-    new { Question = "Can I suggest a new tool or feature?", Answer = "Absolutely! We welcome user feedback and suggestions to improve DevToolsWorld and add more useful tools." },
+    /* Hero */
 
-    new { Question = "Is DevToolsWorld fast and secure?", Answer = "Yes, the platform is optimized for speed and security, ensuring a smooth and safe user experience." },
+    .dw-faq-hero {
+        max-width: 780px;
+        margin: 0 auto 40px;
+        text-align: center;
+    }
 
-    new { Question = "Does DevToolsWorld store any user data?", Answer = "No, we do not store or track your input data. Most tools process data directly in your browser for maximum privacy." },
-     new { Question = "Is the JSON Formatter free to use?", Answer = "Yes, our JSON Formatter is completely free and allows you to validate, beautify, and minify JSON instantly." },
+    .dw-faq-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 18px;
+        padding: 8px 14px;
+        border: 1px solid var(--dw-primary-border, #c9e9da);
+        border-radius: 999px;
+        background: var(--faq-primary-soft);
+        color: var(--faq-primary);
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.035em;
+    }
 
-    new { Question = "How does the JSON Comparer work?", Answer = "The JSON Comparer allows you to compare two JSON files side by side and highlights the exact differences between them." },
+    .dw-faq-hero h1 {
+        margin: 0 0 17px;
+        color: var(--faq-text);
+        font-size: clamp(2.2rem, 5vw, 3.45rem);
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 1.14;
+    }
 
-    new { Question = "Can I convert JSON to C# or TypeScript?", Answer = "Yes, our JSON Converter tool lets you generate C# classes, SQL table schema, and TypeScript interfaces from JSON instantly." },
+        .dw-faq-hero h1 span {
+            color: var(--faq-primary);
+        }
 
-    new { Question = "Is my data secure?", Answer = "Yes, all tools run in your browser and we do not store your JSON data on our servers." }
+    .dw-faq-hero > p {
+        max-width: 680px;
+        margin: 0 auto;
+        color: var(--faq-muted);
+        font-size: 1.04rem;
+        line-height: 1.85;
+    }
 
-};
+    .dw-faq-hero-meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 24px;
+        color: var(--faq-muted);
+        font-size: 0.84rem;
+    }
+
+        .dw-faq-hero-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dw-faq-hero-meta i {
+            color: var(--faq-primary);
+        }
+
+        .dw-faq-hero-meta strong {
+            color: var(--faq-text);
+        }
+
+    /* Main FAQ panel */
+
+    .dw-faq-panel {
+        padding: 32px;
+        border: 1px solid var(--faq-border);
+        border-radius: 22px;
+        background: var(--faq-surface);
+        box-shadow: 0 12px 38px rgba(21, 50, 37, 0.04);
+    }
+
+    body.dark-mode .dw-faq-panel {
+        box-shadow: 0 12px 38px rgba(0, 0, 0, 0.13);
+    }
+
+    .dw-faq-panel-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 25px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--faq-border);
+    }
+
+    .dw-faq-section-label {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--faq-primary);
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+    }
+
+    .dw-faq-panel-heading h2 {
+        margin: 0 0 7px;
+        color: var(--faq-text);
+        font-size: 1.5rem;
+        font-weight: 750;
+        letter-spacing: -0.025em;
+    }
+
+    .dw-faq-panel-heading p {
+        margin: 0;
+        color: var(--faq-muted);
+        font-size: 0.9rem;
+        line-height: 1.65;
+    }
+
+    .dw-faq-panel-icon {
+        display: grid;
+        flex: 0 0 48px;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--faq-border);
+        border-radius: 14px;
+        background: var(--faq-primary-soft);
+        color: var(--faq-primary);
+        font-size: 1.2rem;
+    }
+
+    /* Accordion */
+
+    .dw-faq-list {
+        display: grid;
+        gap: 11px;
+    }
+
+    .dw-faq-item {
+        overflow: hidden;
+        border: 1px solid var(--faq-border);
+        border-radius: 13px;
+        background: var(--faq-surface);
+        transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .dw-faq-item:has(.dw-faq-question[aria-expanded="true"]) {
+            border-color: var(--dw-primary-border, #c9e9da);
+            background: var(--faq-raised);
+        }
+
+    .dw-faq-item-heading {
+        margin: 0;
+        font-size: inherit;
+    }
+
+    .dw-faq-question {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        width: 100%;
+        min-height: 68px;
+        padding: 17px 19px;
+        border: 0;
+        background: transparent;
+        color: var(--faq-text);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+        .dw-faq-question:hover {
+            background: var(--faq-primary-soft);
+        }
+
+        .dw-faq-question:focus-visible {
+            position: relative;
+            z-index: 1;
+            outline: 3px solid var(--faq-primary);
+            outline-offset: -3px;
+            border-radius: 12px;
+        }
+
+    .dw-faq-question-number {
+        display: grid;
+        flex: 0 0 35px;
+        place-items: center;
+        width: 35px;
+        height: 35px;
+        border: 1px solid var(--faq-border);
+        border-radius: 10px;
+        background: var(--faq-raised);
+        color: var(--faq-primary);
+        font-size: 0.72rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .dw-faq-question-text {
+        flex: 1;
+        min-width: 0;
+        color: var(--faq-text);
+        font-size: 0.94rem;
+        font-weight: 650;
+        line-height: 1.6;
+    }
+
+    .dw-faq-chevron {
+        display: grid;
+        flex: 0 0 32px;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--faq-border);
+        border-radius: 9px;
+        background: var(--faq-surface);
+        color: var(--faq-muted);
+        font-size: 0.8rem;
+        transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dw-faq-question[aria-expanded="true"] .dw-faq-chevron {
+        border-color: var(--dw-primary-border, #c9e9da);
+        color: var(--faq-primary);
+        transform: rotate(45deg);
+    }
+
+    /* Answer panel */
+
+    .dw-faq-answer[hidden] {
+        display: none !important;
+    }
+
+    .dw-faq-answer {
+        border-top: 1px solid var(--faq-border);
+    }
+
+    .dw-faq-answer-inner {
+        padding: 19px 24px 22px 69px;
+    }
+
+    .dw-faq-answer p {
+        margin: 0;
+        color: var(--faq-muted);
+        font-size: 0.92rem;
+        line-height: 1.9;
+        overflow-wrap: anywhere;
+    }
+
+    .dw-faq-answer a {
+        color: var(--faq-primary);
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+        .dw-faq-answer a:hover {
+            color: var(--faq-text);
+        }
+
+        .dw-faq-answer a:focus-visible {
+            outline: 2px solid var(--faq-primary);
+            outline-offset: 3px;
+        }
+
+    /* Contact CTA */
+
+    .dw-faq-contact {
+        display: flex;
+        align-items: center;
+        gap: 19px;
+        margin-top: 24px;
+        padding: 25px 27px;
+        border: 1px solid var(--dw-primary-border, #c9e9da);
+        border-radius: 18px;
+        background: linear-gradient( 120deg, var(--faq-primary-soft), var(--faq-surface) 85% );
+    }
+
+    body.dark-mode .dw-faq-contact {
+        background: linear-gradient( 120deg, rgba(53, 184, 138, 0.12), var(--faq-surface) 85% );
+    }
+
+    .dw-faq-contact-icon {
+        display: grid;
+        flex: 0 0 48px;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--faq-border);
+        border-radius: 14px;
+        background: var(--faq-surface);
+        color: var(--faq-primary);
+        font-size: 1.2rem;
+    }
+
+    .dw-faq-contact-copy {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .dw-faq-contact-copy h2 {
+            margin: 0 0 6px;
+            color: var(--faq-text);
+            font-size: 1.12rem;
+            font-weight: 750;
+        }
+
+        .dw-faq-contact-copy p {
+            margin: 0;
+            color: var(--faq-muted);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+    .dw-faq-contact-button {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 11px 17px;
+        border: 1px solid var(--faq-primary);
+        border-radius: 10px;
+        background: var(--faq-primary);
+        color: #ffffff;
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .dw-faq-contact-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(22, 143, 104, 0.2);
+            color: #ffffff;
+        }
+
+        .dw-faq-contact-button:focus-visible {
+            outline: 3px solid var(--faq-primary);
+            outline-offset: 3px;
+        }
+
+    /* Responsive */
+
+    @@media (max-width: 768px) {
+        .dw-faq-page
+
+    {
+        padding: 44px 18px 62px;
+    }
+
+    .dw-faq-panel {
+        padding: 24px;
+    }
+
+    .dw-faq-contact {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 22px;
+    }
+
+    .dw-faq-contact-copy {
+        flex-basis: calc(100% - 70px);
+    }
+
+    .dw-faq-contact-button {
+        margin-left: 67px;
+    }
+
+    }
+
+    @@media (max-width: 576px) {
+        .dw-faq-page
+
+    {
+        padding: 34px 13px 46px;
+    }
+
+    .dw-faq-hero {
+        margin-bottom: 28px;
+    }
+
+        .dw-faq-hero h1 {
+            font-size: 2.15rem;
+        }
+
+        .dw-faq-hero > p {
+            font-size: 0.95rem;
+            line-height: 1.75;
+        }
+
+    .dw-faq-hero-meta {
+        gap: 11px;
+        font-size: 0.79rem;
+    }
+
+    .dw-faq-panel {
+        padding: 18px 13px;
+        border-radius: 17px;
+    }
+
+    .dw-faq-panel-heading {
+        gap: 12px;
+        margin-bottom: 18px;
+        padding-bottom: 19px;
+    }
+
+        .dw-faq-panel-heading h2 {
+            font-size: 1.25rem;
+        }
+
+    .dw-faq-panel-icon {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .dw-faq-list {
+        gap: 9px;
+    }
+
+    .dw-faq-question {
+        gap: 10px;
+        min-height: 64px;
+        padding: 13px 11px;
+    }
+
+    .dw-faq-question-number {
+        flex-basis: 29px;
+        width: 29px;
+        height: 29px;
+        border-radius: 8px;
+        font-size: 0.66rem;
+    }
+
+    .dw-faq-question-text {
+        font-size: 0.88rem;
+    }
+
+    .dw-faq-chevron {
+        flex-basis: 28px;
+        width: 28px;
+        height: 28px;
+        font-size: 0.72rem;
+    }
+
+    .dw-faq-answer-inner {
+        padding: 15px 13px 18px;
+    }
+
+    .dw-faq-answer p {
+        font-size: 0.88rem;
+        line-height: 1.8;
+    }
+
+    .dw-faq-contact {
+        gap: 13px;
+        padding: 19px 16px;
+        border-radius: 15px;
+    }
+
+    .dw-faq-contact-icon {
+        flex-basis: 41px;
+        width: 41px;
+        height: 41px;
+    }
+
+    .dw-faq-contact-copy {
+        flex-basis: calc(100% - 56px);
+    }
+
+        .dw-faq-contact-copy h2 {
+            font-size: 1.04rem;
+        }
+
+    .dw-faq-contact-button {
+        margin-left: 54px;
+    }
+
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .dw-faq-page *, .dw-faq-page *::before, .dw-faq-page *::after
+
+    {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    }
+</style>
+@section HeadContent {
+    <link rel="stylesheet" href="~/css/faq.css" asp-append-version="true" />
+
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml"
+             view-data='new ViewDataDictionary(ViewData)
+             {
+                 ["Title"] = "Frequently Asked Questions | DevToolsWorld",
+                 ["Description"] = "Find answers about DevToolsWorld free online developer tools, including JSON formatting, code conversion, Base64 encoding, privacy, and usage.",
+         ["keywords"]="DevToolsWorld FAQ, JSON Formatter Help, JSON Comparer Questions, JSON Converter Support, Base64 encoder decoder, online developer tools FAQ" ,
+         ["image"]="json-formatter-preview.png"
+         }' />
+
+        <script type="application/ld+json">
+            {
+                "@@context": "https://schema.org",
+                "@@type": "FAQPage",
+                "mainEntity": [
+            @for (var i = 0; i < faqs.Length; i++)
+                {
+                        @Html.Raw(i > 0 ? "," : "")
+                        <text>
+                        {
+                            "@@type": "Question",
+                            "name": @Html.Raw(System.Text.Json.JsonSerializer.Serialize(faqs[i].Question)),
+                            "acceptedAnswer": {
+                                "@@type": "Answer",
+                                "text": @Html.Raw(System.Text.Json.JsonSerializer.Serialize(faqs[i].Answer))
+                            }
+                        }
+                        </text>
+                }
+            ]
+        }
+    </script>
 }
 
-<section>
-    <div class="glass-card faq-card">
-        <h1>Frequently Asked Questions</h1>
-        <p class="subtitle">Find answers to the most common questions about our tools and services.</p>
+<main class="dw-faq-page">
+    <div class="dw-faq-container">
 
-        <div class="container">
+        <header class="dw-faq-hero">
+            <span class="dw-faq-eyebrow">
+                <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+                Help center
+            </span>
 
-            <div class="faq-item">
-                <button class="faq-question">What is a JSON formatter and why should I use it?</button>
-                <div class="faq-answer">
-                    <p>
-                        A JSON formatter is a tool that converts raw JSON data into a clean and readable format.
-                        You can use our <a href="/json-formatter" title="JSON Formatter Tool">JSON Formatter Tool</a>
-                        to improve readability, debug APIs, and reduce errors in your data.
-                    </p>
+            <h1>Questions? <span>We've got answers.</span></h1>
+
+            <p>
+                Find answers about our developer tools, how they work,
+                and how to get the most out of DevToolsWorld.
+            </p>
+
+            <div class="dw-faq-hero-meta">
+                <span>
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                    <strong>@faqs.Length</strong> common questions
+                </span>
+                <span>
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    Developer tools &amp; utilities
+                </span>
+            </div>
+        </header>
+
+        <section class="dw-faq-panel" aria-label="Frequently asked questions">
+            <div class="dw-faq-panel-heading">
+                <div>
+                    <span class="dw-faq-section-label">NEED HELP?</span>
+                    <h2>Frequently asked questions</h2>
+                    <p>Choose a question to see its answer.</p>
+                </div>
+
+                <div class="dw-faq-panel-icon" aria-hidden="true">
+                    <i class="fa-solid fa-comments"></i>
                 </div>
             </div>
 
-            <div class="faq-item">
-                <button class="faq-question">How can I obfuscate JavaScript code online?</button>
-                <div class="faq-answer">
-                    <p>
-                        You can protect your code using our
-                        <a href="/javascript-obfuscator" title="JavaScript Obfuscator Tool">JavaScript Obfuscator Tool</a>.
-                        It converts your readable code into an unreadable format, helping prevent unauthorized access and code theft.
-                    </p>
-                </div>
+            <div class="dw-faq-list">
+                @for (var i = 0; i < faqs.Length; i++)
+                {
+                    var faq = faqs[i];
+                    var questionId = $"faq-question-{i + 1}";
+                    var answerId = $"faq-answer-{i + 1}";
+
+                    <article class="dw-faq-item">
+                        <h3 class="dw-faq-item-heading">
+                            <button type="button"
+                                    class="dw-faq-question"
+                                    id="@questionId"
+                                    aria-expanded="false"
+                                    aria-controls="@answerId">
+                                <span class="dw-faq-question-number">
+                                    @((i + 1).ToString("D2"))
+                                </span>
+
+                                <span class="dw-faq-question-text">@faq.Question</span>
+
+                                <span class="dw-faq-chevron" aria-hidden="true">
+                                    <i class="fa-solid fa-plus"></i>
+                                </span>
+                            </button>
+                        </h3>
+
+                        <div class="dw-faq-answer"
+                             id="@answerId"
+                             role="region"
+                             aria-labelledby="@questionId"
+                             hidden>
+                            <div class="dw-faq-answer-inner">
+                                <p>
+                                    @faq.Answer
+                                    @if (!string.IsNullOrEmpty(GetOptionalString(faq, "LinkText")))
+                                    {
+                                        <text> </text>
+                                        <a href="@faq.LinkUrl" title="@faq.LinkTitle">@faq.LinkText</a>
+
+                                        <text>.</text>
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        </section>
+
+        <section class="dw-faq-contact">
+            <div class="dw-faq-contact-icon" aria-hidden="true">
+                <i class="fa-regular fa-envelope"></i>
             </div>
 
-            <div class="faq-item">
-                <button class="faq-question">What is the difference between JSON formatter and JSON minifier?</button>
-                <div class="faq-answer">
-                    <p>
-                        A JSON formatter makes your data readable with indentation, while a JSON minifier removes unnecessary spaces
-                        to reduce file size for faster performance in production.
-                    </p>
-                </div>
+            <div class="dw-faq-contact-copy">
+                <h2>Still have a question?</h2>
+                <p>
+                    Can't find what you're looking for? Send us your question
+                    or suggest a tool you'd like to see.
+                </p>
             </div>
 
-            <div class="faq-item">
-                <button class="faq-question">How does Base64 encoding and decoding work?</button>
-                <div class="faq-answer">
-                    <p>
-                        Base64 encoding converts data into a text format that can be safely transmitted over the internet.
-                        You can use our
-                        <a href="/base64-encoder-decoder" title="Base64 Encoder Decoder Tool">Base64 Encoder Decoder Tool</a>
-                        to easily encode or decode strings, files, or binary data.
-                    </p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">How can I convert JSON to C# classes?</button>
-                <div class="faq-answer">
-                    <p>
-                        You can quickly generate C# classes from JSON using our
-                        <a href="/json-to-csharp" title="JSON to C# Converter">JSON to C# Converter</a>.
-                        It helps developers create strongly typed models for .NET applications, saving time and reducing manual coding errors.
-                    </p>
-                </div>
-            </div>
+            <a href="/contact" class="dw-faq-contact-button">
+                Contact Us
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </section>
 
-            <div class="faq-item">
-                <button class="faq-question">How do I convert JSON to SQL queries?</button>
-                <div class="faq-answer">
-                    <p>
-                        Use our
-                        <a href="/json-to-sql" title="JSON to SQL Converter">JSON to SQL Converter</a>
-                        to transform JSON data into SQL insert statements or queries.
-                        This is useful for database migration, testing, and importing structured data efficiently.
-                    </p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">Can I convert JSON to TypeScript interfaces?</button>
-                <div class="faq-answer">
-                    <p>
-                        Yes, you can generate TypeScript interfaces using our
-                        <a href="/json-to-typescript" title="JSON to TypeScript Converter">JSON to TypeScript Converter</a>.
-                        It helps frontend developers define accurate types for APIs, improving code quality and maintainability.
-                    </p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">Why should I convert JSON into programming language models?</button>
-                <div class="faq-answer">
-                    <p>
-                        Converting JSON into models like C# or TypeScript helps enforce type safety, improve code readability,
-                        and reduce runtime errors when working with APIs or structured data.
-                    </p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-question">Is my data secure when using these tools?</button>
-                <div class="faq-answer">
-                    <p>
-                        Yes, all tools on DevToolsWorld run in your browser. Your data is never uploaded or stored on any server,
-                        ensuring complete privacy and security.
-                    </p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">Do I need to install any software to use these tools?</button>
-                <div class="faq-answer">
-                    <p>
-                        No installation is required. All tools are browser-based and work instantly without downloads or sign-ups,
-                        making them fast and convenient for developers.
-                    </p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">Can I use these tools on mobile devices?</button>
-                <div class="faq-answer">
-                    <p>
-                        Yes, all DevToolsWorld tools are fully responsive and work seamlessly on mobile, tablet, and desktop devices.
-                    </p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">What tools are available on DevToolsWorld?</button>
-                <div class="faq-answer">
-                    <p>
-                        DevToolsWorld offers multiple developer tools including JSON Formatter, JavaScript Obfuscator,
-                        Base64 Encoder/Decoder, and more.
-                        Explore all tools to simplify your development workflow.
-                    </p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">Can I format large JSON files?</button>
-                <div class="faq-answer">
-                    <p>
-                        Yes, our tools are optimized to handle large JSON files efficiently, allowing smooth formatting without
-                        performance issues.
-                    </p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">Are these tools free to use?</button>
-                <div class="faq-answer">
-                    <p>
-                        Yes, all tools on DevToolsWorld are completely free with no hidden charges or usage limits.
-                    </p>
-                </div>
-            </div>
-           
-
-            <!-- Add more FAQs here -->
-        </div>
     </div>
-</section>
+</main>
 
 <script>
-    document.querySelectorAll('.faq-question').forEach(button => {
-        button.addEventListener('click', () => {
-            const answer = button.nextElementSibling;
-            const isOpen = button.classList.contains('active');
+    (() => {
+        const root = document.querySelector(".dw-faq-page");
+        if (!root) return;
 
-            // Close all
-            document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
-            document.querySelectorAll('.faq-question').forEach(b => b.classList.remove('active'));
+        const questions = Array.from(root.querySelectorAll(".dw-faq-question"));
 
-            // Toggle current
-            if (!isOpen) {
-                answer.style.display = 'block';
-                button.classList.add('active');
-            }
+        questions.forEach((button) => {
+            button.addEventListener("click", () => {
+                const isExpanded = button.getAttribute("aria-expanded") === "true";
+                const answerId = button.getAttribute("aria-controls");
+                const answer = document.getElementById(answerId);
+
+                // Keep the accordion to one open answer at a time.
+                questions.forEach((otherButton) => {
+                    const otherAnswer = document.getElementById(
+                        otherButton.getAttribute("aria-controls")
+                    );
+
+                    otherButton.setAttribute("aria-expanded", "false");
+                    otherAnswer.hidden = true;
+                });
+
+                if (!isExpanded && answer) {
+                    button.setAttribute("aria-expanded", "true");
+                    answer.hidden = false;
+                }
+            });
         });
-    });
+    })();
 </script>
-
-@section HeadContent {
-    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" ,
-             view-data='new ViewDataDictionary(ViewData)
-         {
-             ["Title"] = "Frequently Asked Questions - JSON Tools, Converter & Comparer Help",
-             ["Description"] = "Find answers to frequently asked questions about our JSON Formatter, JSON Comparer, JSON Converter and other free online developer tools.",
-             ["keywords"] = "DevToolsWorld FAQ, JSON Formatter Help, JSON Comparer Questions, JSON Converter Support, Online Developer Tools FAQ",
-             ["image"]="json-formatter-preview.png"
-     }' />
-    
-
-    
-}

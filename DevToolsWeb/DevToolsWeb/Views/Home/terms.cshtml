@@ -1,88 +1,856 @@
 ﻿@{
     ViewData["Title"] = "Terms and Conditions";
-    Layout = "_Layout"; // your layout page
+    ViewData["Description"] = "Read the DevToolsWorld Terms and Conditions for guidelines on using our free online developer tools.";
+    Layout = "_Layout";
 }
 
-<section class="about-page">
-    <div class="container">
-
-        <h1>Terms and Conditions of DevToolsWorld</h1>
-        <p class="subtitle">
-            Please read these terms and conditions carefully before using our website and online tools.
-        </p>
-
-        <div class="about-content">
-
-            <div class="about-card">
-                <h2>1. Acceptance of Terms</h2>
-                <p>
-                    By accessing and using DevToolsWorld, you agree to comply with and be bound by these Terms and Conditions. If you disagree with any part, please do not use our website.
-                </p>
-            </div>
-
-            <div class="about-card">
-                <h2>2. Use of Tools</h2>
-                <p>
-                    DevToolsWorld provides free online developer tools for personal and professional use. You agree not to misuse any tool or service provided on the platform.
-                </p>
-            </div>
-
-            <div class="about-card">
-                <h2>3. Intellectual Property</h2>
-                <p>
-                    All content, design, and tools on DevToolsWorld are the intellectual property of DevToolsWorld unless stated otherwise. Unauthorized reproduction or distribution is prohibited.
-                </p>
-            </div>
-
-            <div class="about-card">
-                <h2>4. User Responsibility</h2>
-                <p>
-                    Users are responsible for any data input or output from the tools. DevToolsWorld does not guarantee the accuracy of results and is not liable for any consequences of using the tools.
-                </p>
-            </div>
-
-            <div class="about-card">
-                <h2>5. Privacy</h2>
-                <p>
-                    Please review our <a href="/privacy-policy">Privacy Policy</a> to understand how we handle your information.
-                </p>
-            </div>
-
-            <div class="about-card">
-                <h2>6. Limitation of Liability</h2>
-                <p>
-                    DevToolsWorld shall not be held liable for any damages, direct or indirect, arising from the use or inability to use the website or tools.
-                </p>
-            </div>
-
-            <div class="about-card">
-                <h2>7. Modifications</h2>
-                <p>
-                    DevToolsWorld reserves the right to update or modify these Terms and Conditions at any time. Please check this page periodically for updates.
-                </p>
-            </div>
-
-            <div class="about-card">
-                <h2>8. Contact Us</h2>
-                <p>
-                    For questions regarding these Terms and Conditions, contact us via our <a href="/contact">Contact page</a>.
-                </p>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- SEO Meta & Open Graph -->
 @section HeadContent {
-    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" ,
+    <link rel="stylesheet" href="~/css/terms-and-conditions.css" asp-append-version="true" />
+
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml"
              view-data='new ViewDataDictionary(ViewData)
-         {
-             ["Title"] = "Terms and Conditions",
-             ["Description"] = "DevToolsWorld Terms and Conditions. Learn the rules and guidelines for using our free online developer tools.",
-             ["keywords"] = "Terms and Conditions, DevToolsWorld, developer tools, JSON formatter, online utilities, free tools, web tools",
-             ["image"]="json-formatter-preview.png"
-     }' />
+             {
+                 ["Title"] = "Terms and Conditions | DevToolsWorld",
+                 ["Description"] = "Read the DevToolsWorld Terms and Conditions for guidelines on using our free online developer tools.",
+                 ["keywords"] = "Terms and Conditions, DevToolsWorld, developer tools, JSON formatter, online utilities, free tools, web tools",
+                 ["image"] = "json-formatter-preview.png"
+             }' />
+
+<script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "WebPage",
+        "name": "Terms and Conditions | DevToolsWorld",
+        "description": "Terms and conditions for using DevToolsWorld online developer tools.",
+        "url": "https://devtoolsworld.com/terms-and-conditions"
+    }
+</script>
 }
+<style>
+
+    /* =========================================================
+       DevToolsWorld - Terms and Conditions
+       Scoped styles for light and dark themes
+       ========================================================= */
+
+    .dw-terms-page {
+        --terms-primary: var(--dw-primary, #168f68);
+        --terms-primary-soft: var(--dw-primary-soft, #e8f7f0);
+        --terms-text: var(--dw-text, #172b25);
+        --terms-muted: var(--dw-muted, #64756e);
+        --terms-border: var(--dw-border, #dfe9e4);
+        --terms-surface: var(--dw-surface, #ffffff);
+        --terms-raised: var(--dw-surface-raised, #f8fbf9);
+        --terms-soft: var(--dw-soft, #f1f7f4);
+        min-height: 70vh;
+        padding: 60px 20px 88px;
+        color: var(--terms-text);
+        background: radial-gradient( ellipse at 8% 0%, rgba(22, 143, 104, 0.08), transparent 35% ), var(--dw-page-bg, transparent);
+    }
+
+    body.dark-mode .dw-terms-page {
+        --terms-primary: var(--dw-primary, #35b88a);
+        --terms-primary-soft: rgba(53, 184, 138, 0.13);
+        --terms-text: var(--dw-text, #e7f0eb);
+        --terms-muted: var(--dw-muted, #a0b1a8);
+        --terms-border: var(--dw-border, #2a3b33);
+        --terms-surface: var(--dw-surface, #141d19);
+        --terms-raised: var(--dw-surface-raised, #18231e);
+        --terms-soft: var(--dw-soft, #1c2923);
+        background: radial-gradient( ellipse at 8% 0%, rgba(53, 184, 138, 0.08), transparent 35% ), var(--dw-page-bg, transparent);
+    }
+
+    .dw-terms-page *,
+    .dw-terms-page *::before,
+    .dw-terms-page *::after {
+        box-sizing: border-box;
+    }
+
+    .dw-terms-container {
+        width: 100%;
+        max-width: 1140px;
+        margin: 0 auto;
+    }
+
+    /* Hero */
+
+    .dw-terms-hero {
+        max-width: 780px;
+        margin: 0 auto 44px;
+        text-align: center;
+    }
+
+    .dw-terms-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 18px;
+        padding: 8px 14px;
+        border: 1px solid var(--dw-primary-border, #c9e9da);
+        border-radius: 999px;
+        background: var(--terms-primary-soft);
+        color: var(--terms-primary);
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.035em;
+    }
+
+    .dw-terms-hero h1 {
+        margin: 0 0 17px;
+        color: var(--terms-text);
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 1.12;
+    }
+
+        .dw-terms-hero h1 span {
+            color: var(--terms-primary);
+        }
+
+    .dw-terms-hero > p {
+        max-width: 690px;
+        margin: 0 auto;
+        color: var(--terms-muted);
+        font-size: 1.04rem;
+        line-height: 1.85;
+    }
+
+    .dw-terms-meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 13px;
+        margin-top: 24px;
+        color: var(--terms-muted);
+        font-size: 0.85rem;
+    }
+
+        .dw-terms-meta > span:not(.dw-terms-meta-divider) {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dw-terms-meta i {
+            color: var(--terms-primary);
+        }
+
+    .dw-terms-meta-divider {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--terms-muted);
+    }
+
+    /* Layout */
+
+    .dw-terms-layout {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        align-items: start;
+        gap: 25px;
+    }
+
+    /* Sidebar */
+
+    .dw-terms-sidebar {
+        position: sticky;
+        top: 24px;
+        padding: 26px 21px;
+        border: 1px solid var(--terms-border);
+        border-radius: 20px;
+        background: var(--terms-surface);
+        box-shadow: 0 12px 35px rgba(21, 50, 37, 0.035);
+    }
+
+    body.dark-mode .dw-terms-sidebar {
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .dw-terms-sidebar-icon {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 19px;
+        border: 1px solid var(--dw-primary-border, #c9e9da);
+        border-radius: 14px;
+        background: var(--terms-primary-soft);
+        color: var(--terms-primary);
+        font-size: 1.2rem;
+    }
+
+    .dw-terms-sidebar h2 {
+        margin: 0 0 10px;
+        color: var(--terms-text);
+        font-size: 1.25rem;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+    }
+
+    .dw-terms-sidebar > p {
+        margin: 0;
+        color: var(--terms-muted);
+        font-size: 0.88rem;
+        line-height: 1.75;
+    }
+
+    .dw-terms-nav {
+        display: grid;
+        gap: 5px;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid var(--terms-border);
+    }
+
+        .dw-terms-nav a {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 9px;
+            border-radius: 9px;
+            color: var(--terms-muted);
+            font-size: 0.83rem;
+            font-weight: 550;
+            line-height: 1.5;
+            text-decoration: none;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+            .dw-terms-nav a span {
+                flex: 0 0 auto;
+                color: var(--terms-primary);
+                font-size: 0.74rem;
+                font-weight: 750;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .dw-terms-nav a:hover {
+                background: var(--terms-primary-soft);
+                color: var(--terms-text);
+            }
+
+            .dw-terms-nav a:focus-visible,
+            .dw-terms-sidebar-note a:focus-visible,
+            .dw-terms-inline-link:focus-visible,
+            .dw-terms-secondary-link:focus-visible,
+            .dw-terms-contact-button:focus-visible {
+                outline: 3px solid var(--terms-primary);
+                outline-offset: 3px;
+            }
+
+    .dw-terms-sidebar-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        margin-top: 23px;
+        padding: 15px 13px;
+        border: 1px solid var(--terms-border);
+        border-radius: 12px;
+        background: var(--terms-raised);
+    }
+
+        .dw-terms-sidebar-note > i {
+            margin-top: 3px;
+            color: var(--terms-primary);
+        }
+
+        .dw-terms-sidebar-note p {
+            margin: 0;
+            color: var(--terms-muted);
+            font-size: 0.8rem;
+            line-height: 1.65;
+        }
+
+        .dw-terms-sidebar-note a {
+            display: inline-block;
+            margin-top: 3px;
+            color: var(--terms-primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+            .dw-terms-sidebar-note a:hover {
+                text-decoration: underline;
+            }
+
+    /* Content cards */
+
+    .dw-terms-content {
+        display: grid;
+        gap: 17px;
+        min-width: 0;
+    }
+
+    .dw-terms-card {
+        scroll-margin-top: 28px;
+        padding: 27px 29px;
+        border: 1px solid var(--terms-border);
+        border-radius: 18px;
+        background: var(--terms-surface);
+        box-shadow: 0 8px 28px rgba(21, 50, 37, 0.025);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .dw-terms-card:hover {
+            border-color: var(--dw-primary-border, #c9e9da);
+            box-shadow: 0 12px 32px rgba(21, 50, 37, 0.045);
+        }
+
+    body.dark-mode .dw-terms-card {
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+    }
+
+        body.dark-mode .dw-terms-card:hover {
+            border-color: var(--dw-primary-border, #286c50);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+        }
+
+    .dw-terms-section-heading {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 18px;
+    }
+
+    .dw-terms-section-icon {
+        display: grid;
+        flex: 0 0 46px;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border: 1px solid var(--terms-border);
+        border-radius: 13px;
+        background: var(--terms-raised);
+        color: var(--terms-primary);
+        font-size: 1.08rem;
+    }
+
+    .dw-terms-section-number {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--terms-primary);
+        font-size: 0.69rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+    }
+
+    .dw-terms-section-heading h2 {
+        margin: 0;
+        color: var(--terms-text);
+        font-size: 1.23rem;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+        line-height: 1.4;
+    }
+
+    .dw-terms-card > p {
+        margin: 0 0 13px;
+        color: var(--terms-muted);
+        font-size: 0.93rem;
+        line-height: 1.9;
+    }
+
+        .dw-terms-card > p:last-child {
+            margin-bottom: 0;
+        }
+
+    /* Important notice */
+
+    .dw-terms-notice {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 20px;
+        padding: 16px;
+        border: 1px solid var(--dw-primary-border, #c9e9da);
+        border-radius: 12px;
+        background: var(--terms-primary-soft);
+    }
+
+        .dw-terms-notice > i {
+            margin-top: 4px;
+            color: var(--terms-primary);
+        }
+
+        .dw-terms-notice p {
+            margin: 0;
+            color: var(--terms-muted);
+            font-size: 0.87rem;
+            line-height: 1.8;
+        }
+
+        .dw-terms-notice strong {
+            color: var(--terms-text);
+        }
+
+    /* Links */
+
+    .dw-terms-inline-link,
+    .dw-terms-secondary-link {
+        color: var(--terms-primary);
+        font-weight: 650;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+        .dw-terms-inline-link:hover,
+        .dw-terms-secondary-link:hover {
+            color: var(--terms-text);
+        }
+
+    .dw-terms-secondary-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 16px;
+        font-size: 0.9rem;
+        text-decoration: none;
+    }
+
+        .dw-terms-secondary-link:hover {
+            text-decoration: underline;
+        }
+
+    /* Contact card */
+
+    .dw-terms-contact-card {
+        border-color: var(--dw-primary-border, #c9e9da);
+        background: linear-gradient( 140deg, var(--terms-primary-soft), var(--terms-surface) 75% );
+    }
+
+    body.dark-mode .dw-terms-contact-card {
+        background: linear-gradient( 140deg, rgba(53, 184, 138, 0.11), var(--terms-surface) 78% );
+    }
+
+    .dw-terms-contact-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 44px;
+        margin-top: 20px;
+        padding: 11px 18px;
+        border: 1px solid var(--terms-primary);
+        border-radius: 10px;
+        background: var(--terms-primary);
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .dw-terms-contact-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(22, 143, 104, 0.2);
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+    .dw-terms-footer-note {
+        margin: 8px 0 0;
+        color: var(--terms-muted);
+        font-size: 0.84rem;
+        text-align: center;
+    }
+
+    /* Responsive */
+
+    @@media (max-width: 900px) {
+        .dw-terms-page
+
+    {
+        padding: 46px 18px 64px;
+    }
+
+    .dw-terms-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .dw-terms-sidebar {
+        position: static;
+    }
+
+    .dw-terms-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    }
+
+    @@media (max-width: 576px) {
+        .dw-terms-page
+
+    {
+        padding: 35px 14px 48px;
+    }
+
+    .dw-terms-hero {
+        margin-bottom: 29px;
+    }
+
+        .dw-terms-hero h1 {
+            font-size: 2.2rem;
+        }
+
+        .dw-terms-hero > p {
+            font-size: 0.95rem;
+            line-height: 1.75;
+        }
+
+    .dw-terms-meta {
+        gap: 10px;
+        font-size: 0.79rem;
+    }
+
+    .dw-terms-sidebar {
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+
+    .dw-terms-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .dw-terms-card {
+        padding: 22px 18px;
+        border-radius: 15px;
+    }
+
+    .dw-terms-section-heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .dw-terms-section-icon {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        font-size: 0.98rem;
+    }
+
+    .dw-terms-section-heading h2 {
+        font-size: 1.08rem;
+    }
+
+    .dw-terms-card > p {
+        font-size: 0.9rem;
+        line-height: 1.8;
+    }
+
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .dw-terms-page *, .dw-terms-page *::before, .dw-terms-page *::after
+
+    {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    }
+</style>
+<main class="dw-terms-page">
+    <div class="dw-terms-container">
+
+        <header class="dw-terms-hero">
+            <span class="dw-terms-eyebrow">
+                <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+                Terms &amp; guidelines
+            </span>
+
+            <h1>Clear terms. <span>Better tools.</span></h1>
+
+            <p>
+                Please review these terms before using DevToolsWorld.
+                They explain the guidelines, responsibilities, and limitations
+                that apply when you use our online developer tools.
+            </p>
+
+            <div class="dw-terms-meta">
+                <span>
+                    <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+                    Terms and Conditions
+                </span>
+                <span class="dw-terms-meta-divider" aria-hidden="true"></span>
+                <span>
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                    DevToolsWorld
+                </span>
+            </div>
+        </header>
+
+        <div class="dw-terms-layout">
+
+            <aside class="dw-terms-sidebar">
+                <div class="dw-terms-sidebar-icon">
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                </div>
+
+                <h2>On this page</h2>
+
+                <p>
+                    Explore the terms that guide the use of our website
+                    and developer tools.
+                </p>
+
+                <nav class="dw-terms-nav" aria-label="Terms and conditions sections">
+                    <a href="#acceptance">
+                        <span>01</span> Acceptance of terms
+                    </a>
+                    <a href="#use-of-tools">
+                        <span>02</span> Use of tools
+                    </a>
+                    <a href="#intellectual-property">
+                        <span>03</span> Intellectual property
+                    </a>
+                    <a href="#user-responsibility">
+                        <span>04</span> User responsibility
+                    </a>
+                    <a href="#privacy">
+                        <span>05</span> Privacy
+                    </a>
+                    <a href="#liability">
+                        <span>06</span> Limitation of liability
+                    </a>
+                    <a href="#modifications">
+                        <span>07</span> Changes to these terms
+                    </a>
+                    <a href="#contact">
+                        <span>08</span> Contact us
+                    </a>
+                </nav>
+
+                <div class="dw-terms-sidebar-note">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <p>
+                        Have a question about these terms?
+                        <a href="/contact">Contact our team.</a>
+                    </p>
+                </div>
+            </aside>
+
+            <div class="dw-terms-content">
+
+                <section class="dw-terms-card" id="acceptance">
+                    <div class="dw-terms-section-heading">
+                        <span class="dw-terms-section-icon">
+                            <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-terms-section-number">SECTION 01</span>
+                            <h2>Acceptance of Terms</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        By accessing or using DevToolsWorld, you agree to these
+                        Terms and Conditions and any applicable laws. If you do
+                        not agree with these terms, please discontinue using
+                        the website and its tools.
+                    </p>
+                </section>
+
+                <section class="dw-terms-card" id="use-of-tools">
+                    <div class="dw-terms-section-heading">
+                        <span class="dw-terms-section-icon">
+                            <i class="fa-solid fa-code" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-terms-section-number">SECTION 02</span>
+                            <h2>Use of Tools</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        DevToolsWorld provides online developer tools and utilities
+                        intended to support development, testing, formatting,
+                        conversion, and related tasks.
+                    </p>
+
+                    <p>
+                        You agree not to use the website in ways that are unlawful,
+                        interfere with its operation, compromise its security,
+                        or disrupt access for other users. Features may change,
+                        become unavailable, or be discontinued.
+                    </p>
+                </section>
+
+                <section class="dw-terms-card" id="intellectual-property">
+                    <div class="dw-terms-section-heading">
+                        <span class="dw-terms-section-icon">
+                            <i class="fa-solid fa-copyright" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-terms-section-number">SECTION 03</span>
+                            <h2>Intellectual Property</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        Unless otherwise stated, the DevToolsWorld name, branding,
+                        website design, and original website content are owned
+                        by or licensed to their respective rights holders and
+                        are protected by applicable intellectual property laws.
+                    </p>
+
+                    <p>
+                        You may not reproduce or redistribute protected website
+                        content or branding without appropriate permission.
+                        Third-party names, libraries, and other materials remain
+                        subject to their respective owners' terms and licenses.
+                    </p>
+                </section>
+
+                <section class="dw-terms-card" id="user-responsibility">
+                    <div class="dw-terms-section-heading">
+                        <span class="dw-terms-section-icon">
+                            <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-terms-section-number">SECTION 04</span>
+                            <h2>User Responsibility</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        You are responsible for the data, code, and other content
+                        you submit to a tool, as well as for reviewing and validating
+                        its output before relying on it.
+                    </p>
+
+                    <p>
+                        Results may contain errors or may not meet your specific
+                        requirements. Before using output in production systems
+                        or other important workflows, test it and verify that
+                        it is suitable for your intended purpose.
+                    </p>
+
+                    <div class="dw-terms-notice">
+                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <p>
+                            <strong>Important:</strong> Do not submit passwords,
+                            private keys, access tokens, confidential code, or
+                            other sensitive information unless you have verified
+                            that the relevant tool is appropriate for that data.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="dw-terms-card" id="privacy">
+                    <div class="dw-terms-section-heading">
+                        <span class="dw-terms-section-icon">
+                            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-terms-section-number">SECTION 05</span>
+                            <h2>Privacy</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        Your use of DevToolsWorld is also subject to our
+                        <a class="dw-terms-inline-link" href="/privacy-policy">
+                            Privacy Policy
+                        </a>,
+                        which explains how information may be handled when you
+                        use the website.
+                    </p>
+
+                    <a href="/privacy-policy" class="dw-terms-secondary-link">
+                        Read our Privacy Policy
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </section>
+
+                <section class="dw-terms-card" id="liability">
+                    <div class="dw-terms-section-heading">
+                        <span class="dw-terms-section-icon">
+                            <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-terms-section-number">SECTION 06</span>
+                            <h2>Limitation of Liability</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        To the extent permitted by applicable law, DevToolsWorld
+                        and its operators are not liable for indirect, incidental,
+                        special, consequential, or other losses arising from the
+                        use of, or inability to use, the website or its tools.
+                    </p>
+
+                    <p>
+                        The website and its tools are provided on an
+                        "as available" basis. We do not guarantee uninterrupted
+                        availability, error-free operation, or that results will
+                        be accurate or suitable for every purpose.
+                    </p>
+
+                    <p>
+                        Nothing in these terms excludes or limits liability
+                        where doing so would be prohibited by applicable law.
+                    </p>
+                </section>
+
+                <section class="dw-terms-card" id="modifications">
+                    <div class="dw-terms-section-heading">
+                        <span class="dw-terms-section-icon">
+                            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-terms-section-number">SECTION 07</span>
+                            <h2>Changes to These Terms</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        We may revise these Terms and Conditions as our website,
+                        features, or legal requirements evolve. Updated terms
+                        will be published on this page.
+                    </p>
+
+                    <p>
+                        Your continued use of the website after updated terms
+                        are published may be subject to those changes, as
+                        permitted by applicable law.
+                    </p>
+                </section>
+
+                <section class="dw-terms-card dw-terms-contact-card" id="contact">
+                    <div class="dw-terms-section-heading">
+                        <span class="dw-terms-section-icon">
+                            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <span class="dw-terms-section-number">SECTION 08</span>
+                            <h2>Contact Us</h2>
+                        </div>
+                    </div>
+
+                    <p>
+                        If you have questions about these Terms and Conditions
+                        or how to use DevToolsWorld, please reach out through
+                        our contact page.
+                    </p>
+
+                    <a href="/contact" class="dw-terms-contact-button">
+                        Contact Us
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </section>
+
+                <p class="dw-terms-footer-note">
+                    Thank you for being part of DevToolsWorld.
+                </p>
+
+            </div>
+        </div>
+    </div>
+</main>

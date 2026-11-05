@@ -28,249 +28,517 @@
 
     new { Question = "Is my data safe in this calculator?", Answer = "Yes, all calculations are performed in your browser. No financial data is stored or sent to any server." }
 };
+var header = new
+    {
+        Title = "Online Zakat Calculator",
+        Description = "Estimate your Zakat on savings, gold, silver, investments, and business assets using the selected Nisab standard and available market prices."
+    };
 }
-<div>
-    <div class="glass-card">
-        <h1>Online Zakat Calculator</h1>
-        <p class="subtitle">
-            Calculate your Zakat accurately based on cash, gold, silver, investments, business assets, and liabilities.
+<main class="json-tool-page zakat-calculator-page">
+    <partial name="~/Views/Shared/PartialViews/_header.cshtml" model="header" />
+    
+ <section class="json-workspace zakat-workspace">
 
-        </p>
-<div class="card">   
-        <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
-                <div class="form-check form-switch">
-                    <input class="form-check-input" type="checkbox" id="modeToggle">
-                    <label class="form-check-label" for="modeToggle">
-                        Detailed Mode
+        <div class="zakat-calculator-card">
+
+            <div class="zakat-calculator-toolbar">
+                <div class="zakat-mode-toggle">
+                    <label class="form-check form-switch mb-0" for="modeToggle">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               id="modeToggle">
+                        <span class="form-check-label">Detailed Mode</span>
                     </label>
                 </div>
 
-                <small class="text-muted">
-                    Prices updated: <span id="priceTime">--</span>
-                </small>
-            </div>
-            <!-- Nisab Toggle -->
-            <div class="mb-3">
-                <div class="btn-group w-100">
-                    <input type="radio" class="btn-check" name="nisabType" id="silverNisab" checked>
-                    <label class="btn btn-outline-primary" for="silverNisab">
-                        Silver (Recommended)
-                    </label>
-
-                    <input type="radio" class="btn-check" name="nisabType" id="goldNisab">
-                    <label class="btn btn-outline-warning" for="goldNisab">
-                        Gold
-                    </label>
+                <div class="zakat-price-update">
+                    <icon-placeholder></icon-placeholder>
+                    <span>Prices updated:</span>
+                    <strong id="priceTime">--</strong>
                 </div>
             </div>
-            <!-- SIMPLE MODE -->
-            <div id="simpleMode">
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">
-                        Total Savings (PKR)
-                        <small class="text-muted d-block">Cash + bank + gold + investments (approx)</small>
-                    </label>
-                    <input type="number" id="totalSavings" class="form-control form-control-lg"
-                           placeholder="e.g. 500000">
-                </div>
-            </div>
-            <!-- DETAILED MODE -->
-            <div id="detailedMode" class="d-none">
 
-                <!-- Money -->
-                <h6 class="mt-3">💰 Money</h6>
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label">Cash</label>
-                        <input type="number" id="cash" class="form-control">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Bank Balance</label>
-                        <input type="number" id="bank" class="form-control">
+            <section class="zakat-section zakat-nisab-section">
+                <div class="zakat-section-heading">
+                    <span class="zakat-section-icon">
+                        <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+                    </span>
+                    <div>
+                        <h2>Nisab Standard</h2>
+                        <p>Select the threshold you want to use for your estimate.</p>
                     </div>
                 </div>
 
-                <!-- Gold & Silver -->
-                <h6 class="mt-4">💎 Gold & Silver</h6>
-                <div class="row g-3">
+                <div class="zakat-nisab-options">
 
-                    <div class="col-md-6">
+                    <div class="zakat-nisab-option">
+                        <input type="radio"
+                               class="btn-check"
+                               name="nisabType"
+                               id="silverNisab"
+                               checked>
 
-                        <label class="form-label fw-semibold">
-                            Gold
+                        <label class="zakat-nisab-label" for="silverNisab">
+                            <i class="fa-solid fa-coins" aria-hidden="true"></i>
+                            <span>
+                                <strong>Silver Nisab</strong>
+                                <small>Commonly used threshold</small>
+                            </span>
+                            <i class="fa-solid fa-circle-check zakat-selected-icon"
+                               aria-hidden="true"></i>
+                        </label>
+                    </div>
+
+                    <div class="zakat-nisab-option">
+                        <input type="radio"
+                               class="btn-check"
+                               name="nisabType"
+                               id="goldNisab">
+
+                        <label class="zakat-nisab-label" for="goldNisab">
+                            <i class="fa-solid fa-gem" aria-hidden="true"></i>
+                            <span>
+                                <strong>Gold Nisab</strong>
+                                <small>Alternative threshold</small>
+                            </span>
+                            <i class="fa-solid fa-circle-check zakat-selected-icon"
+                               aria-hidden="true"></i>
+                        </label>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="zakat-section zakat-wealth-section">
+
+                <div class="zakat-section-heading">
+                    <span class="zakat-section-icon">
+                        <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+                    </span>
+                    <div>
+                        <h2>Your Wealth</h2>
+                        <p>Enter your eligible wealth in Pakistani rupees (PKR).</p>
+                    </div>
+                </div>
+
+                <!-- SIMPLE MODE -->
+                <div id="simpleMode" class="zakat-simple-mode">
+
+                    <div class="zakat-input-group">
+                        <label for="totalSavings" class="form-label">
+                            Total Savings (PKR)
                         </label>
 
-                        <!-- Input + Unit -->
-                        <div class="input-group">
-                            <input type="number" id="gold" class="form-control" placeholder="e.g. 3">
+                        <input type="number"
+                               id="totalSavings"
+                               class="form-control form-control-lg"
+                               placeholder="e.g. 500000"
+                               min="0"
+                               step="any"
+                               inputmode="decimal"
+                               aria-describedby="totalSavingsHelp">
 
-                            <select id="goldUnit" class="form-select" style="max-width: 110px;">
-                                <option value="gram">Gram</option>
-                                <option value="tola">Tola</option>
-                            </select>
+                        <small id="totalSavingsHelp" class="form-text">
+                            Include the assets you consider eligible for Zakat.
+                            Avoid counting the same asset twice.
+                        </small>
+                    </div>
+
+                </div>
+
+                <!-- DETAILED MODE -->
+                <div id="detailedMode" class="d-none zakat-detailed-mode">
+
+                    <div class="zakat-asset-group">
+                        <div class="zakat-subsection-heading">
+                            <span class="zakat-subsection-icon money-icon">
+                                <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>
+                            </span>
+                            <div>
+                                <h3>Cash & Bank Accounts</h3>
+                                <p>Enter your available balances.</p>
+                            </div>
                         </div>
 
-                        <!-- Karat Selector -->
-                        <select id="goldKarat" class="form-select mt-2">
-                            <option value="0.916" selected>22K (Most Common)</option>
-                            <option value="1">24K (Pure Gold)</option>
-                            <option value="0.875">21K</option>
-                            <option value="0.75">18K</option>
-                        </select>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="cash" class="form-label">Cash (PKR)</label>
+                                <input type="number"
+                                       id="cash"
+                                       class="form-control"
+                                       placeholder="0"
+                                       min="0"
+                                       step="any"
+                                       inputmode="decimal">
+                            </div>
 
-                        <!-- Help Text -->
-                        <small class="text-muted d-block mt-1">
-                            1 Tola = 11.66 grams • Value adjusts based on gold purity
-                        </small>
-
-                        <!-- Real-time Preview (PKR value) -->
-                        <small id="goldValuePKR" class="text-success fw-semibold d-block mt-2">
-                            PKR 0
-                        </small>
-
+                            <div class="col-md-6">
+                                <label for="bank" class="form-label">Bank Balance (PKR)</label>
+                                <input type="number"
+                                       id="bank"
+                                       class="form-control"
+                                       placeholder="0"
+                                       min="0"
+                                       step="any"
+                                       inputmode="decimal">
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-md-6">
-                        <label class="form-label">
-                            Silver
-                        </label>
 
-                        <div class="input-group">
-                            <input type="number" id="silver" class="form-control" placeholder="e.g. 10">
-                            <select id="silverUnit" class="form-select" style="max-width: 100px;">
-                                <option value="gram">Gram</option>
-                                <option value="tola">Tola</option>
-                            </select>
+                    <div class="zakat-asset-group">
+                        <div class="zakat-subsection-heading">
+                            <span class="zakat-subsection-icon gold-icon">
+                                <i class="fa-solid fa-gem" aria-hidden="true"></i>
+                            </span>
+                            <div>
+                                <h3>Gold & Silver</h3>
+                                <p>Enter the quantity, unit, and gold purity where applicable.</p>
+                            </div>
                         </div>
 
-                        <small class="text-muted">1 Tola = 11.66 grams</small>
-                        <small class="text-success d-block mt-1" id="silverValuePKR">
-                            PKR 0
-                        </small>
-                    </div>
-                </div>
+                        <div class="row g-3">
 
-                <!-- Investments -->
-                <h6 class="mt-4">📈 Investments</h6>
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label">Stocks / Crypto</label>
-                        <input type="number" id="investments" class="form-control">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Business / Inventory</label>
-                        <input type="number" id="business" class="form-control">
-                    </div>
-                </div>
+                            <div class="col-md-6">
+                                <label for="gold" class="form-label">
+                                    Gold Quantity
+                                </label>
 
-                <!-- Liabilities -->
-                <h6 class="mt-4">📉 Liabilities</h6>
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label">Loans</label>
-                        <input type="number" id="loans" class="form-control">
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Bills Due</label>
-                        <input type="number" id="bills" class="form-control">
-                    </div>
-                </div>
+                                <div class="input-group">
+                                    <input type="number"
+                                           id="gold"
+                                           class="form-control"
+                                           placeholder="e.g. 3"
+                                           min="0"
+                                           step="any"
+                                           inputmode="decimal">
 
-            </div>
+                                    <select id="goldUnit"
+                                            class="form-select zakat-unit-select"
+                                            aria-label="Gold unit">
+                                        <option value="gram">Gram</option>
+                                        <option value="tola">Tola</option>
+                                    </select>
+                                </div>
+
+                                <label for="goldKarat" class="form-label mt-3">
+                                    Gold Purity
+                                </label>
+
+                                <select id="goldKarat" class="form-select">
+                                    <option value="0.916" selected>22K</option>
+                                    <option value="1">24K</option>
+                                    <option value="0.875">21K</option>
+                                    <option value="0.75">18K</option>
+                                </select>
+
+                                <small class="form-text d-block">
+                                    1 tola is approximately 11.66 grams.
+                                </small>
+
+                                <div id="goldValuePKR" class="zakat-metal-value">
+                                    PKR 0
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="silver" class="form-label">
+                                    Silver Quantity
+                                </label>
+
+                                <div class="input-group">
+                                    <input type="number"
+                                           id="silver"
+                                           class="form-control"
+                                           placeholder="e.g. 10"
+                                           min="0"
+                                           step="any"
+                                           inputmode="decimal">
+
+                                    <select id="silverUnit"
+                                            class="form-select zakat-unit-select"
+                                            aria-label="Silver unit">
+                                        <option value="gram">Gram</option>
+                                        <option value="tola">Tola</option>
+                                    </select>
+                                </div>
+
+                                <small class="form-text d-block">
+                                    1 tola is approximately 11.66 grams.
+                                </small>
+
+                                <div id="silverValuePKR" class="zakat-metal-value">
+                                    PKR 0
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="zakat-asset-group">
+                        <div class="zakat-subsection-heading">
+                            <span class="zakat-subsection-icon investment-icon">
+                                <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                            </span>
+                            <div>
+                                <h3>Investments & Business</h3>
+                                <p>Include applicable investment and business assets.</p>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="investments" class="form-label">
+                                    Stocks / Crypto (PKR)
+                                </label>
+                                <input type="number"
+                                       id="investments"
+                                       class="form-control"
+                                       placeholder="0"
+                                       min="0"
+                                       step="any"
+                                       inputmode="decimal">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="business" class="form-label">
+                                    Business / Inventory (PKR)
+                                </label>
+                                <input type="number"
+                                       id="business"
+                                       class="form-control"
+                                       placeholder="0"
+                                       min="0"
+                                       step="any"
+                                       inputmode="decimal">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="zakat-asset-group zakat-liabilities-group">
+                        <div class="zakat-subsection-heading">
+                            <span class="zakat-subsection-icon liability-icon">
+                                <i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>
+                            </span>
+                            <div>
+                                <h3>Liabilities</h3>
+                                <p>Enter debts or payments that may be deductible under your chosen guidance.</p>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="loans" class="form-label">
+                                    Deductible Loan Amount (PKR)
+                                </label>
+                                <input type="number"
+                                       id="loans"
+                                       class="form-control"
+                                       placeholder="0"
+                                       min="0"
+                                       step="any"
+                                       inputmode="decimal">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="bills" class="form-label">
+                                    Eligible Bills Due (PKR)
+                                </label>
+                                <input type="number"
+                                       id="bills"
+                                       class="form-control"
+                                       placeholder="0"
+                                       min="0"
+                                       step="any"
+                                       inputmode="decimal">
+                            </div>
+                        </div>
+
+                        <p class="zakat-liability-note">
+                            Liability deductions can vary according to the rules you follow.
+                            Enter only amounts appropriate for your calculation.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
             <!-- RESULT -->
-                    <div class="mt-4 p-3 rounded-3 resultbox" id="resultBox">
-                <h5 class="mb-2">Result</h5>
+            <section class="zakat-result-section" id="resultBox" aria-live="polite">
 
-                        <p class="mb-1 resultpnl">
-                    Nisab:
-                    <strong id="nisabValue">PKR 0</strong>
-                    <span class="badge bg-success ms-2">Live</span>
-                </p>
-                <div class="small text-muted mt-2" id="metalPrices">
-                    Gold: -- | Silver: --
+                <div class="zakat-result-heading">
+                    <span class="zakat-result-icon">
+                        <i class="fa-solid fa-calculator" aria-hidden="true"></i>
+                    </span>
+                    <div>
+                        <h2>Your Zakat Estimate</h2>
+                        <p>Review the threshold, eligible wealth, and estimated amount below.</p>
+                    </div>
                 </div>
-                        <p class="mb-1 resultpnl">
-                    Your Wealth:
-                    <strong id="netWealth">PKR 0</strong>
-                </p>
 
-                <hr>
+                <div class="zakat-result-grid">
 
-                        <p class="mb-1 resultpnl">
-                    Status:
-                    <strong id="zakatStatus" class="text-danger">Not Eligible</strong>
-                </p>
+                    <div class="zakat-result-item">
+                        <span class="zakat-result-label">Selected Nisab</span>
+                        <strong id="nisabValue">PKR 0</strong>
+                        <span class="zakat-result-caption">Minimum threshold</span>
+                    </div>
 
-                        <p class="mb-0 resultpnl">
-                    Zakat:
-                    <strong id="zakatAmount">PKR 0</strong>
-                </p>
+                    <div class="zakat-result-item">
+                        <span class="zakat-result-label">Net Wealth</span>
+                        <strong id="netWealth">PKR 0</strong>
+                        <span class="zakat-result-caption">Based on entered amounts</span>
+                    </div>
 
-                <!-- Tip -->
-                <div class="alert alert-info mt-3 py-2 small">
-                    Zakat is 2.5% of eligible wealth held for one lunar year.
+                    <div class="zakat-result-item">
+                        <span class="zakat-result-label">Eligibility</span>
+                        <strong id="zakatStatus" class="text-danger">Not Eligible</strong>
+                        <span class="zakat-result-caption">Based on the calculator's rules</span>
+                    </div>
+
                 </div>
-            </div>
-          
 
-          
+                <div class="zakat-estimate-total">
+                    <div class="zakat-estimate-icon">
+                        <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <span>Estimated Zakat</span>
+                        <strong id="zakatAmount">PKR 0</strong>
+                    </div>
+                    <span class="zakat-rate-badge">2.5% standard rate</span>
+                </div>
+
+                <div class="zakat-market-info">
+                    <div class="zakat-market-heading">
+                        <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
+                        <span>Market Price Information</span>
+                    </div>
+                    <p id="metalPrices">Gold: -- | Silver: --</p>
+                    <small>
+                        Confirm that the displayed prices and their update time are current
+                        before using the estimate.
+                    </small>
+                </div>
+
+                <div class="zakat-disclaimer">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <p>
+                        This result is an estimate, not a religious ruling or financial advice.
+                        Asset eligibility, liability deductions, Nisab standards, and personal
+                        circumstances may affect the amount due.
+                    </p>
+                </div>
+
+            </section>
+
         </div>
-        <section class="seo-content">
 
-            <!-- Features Section -->
-            <h2>Features of Our Zakat Calculator</h2>
-            <ul>
-                <li>Calculate <strong>Zakat accurately</strong> based on your total assets and liabilities.</li>
-                <li>Supports <strong>gold, silver, cash, bank balance, investments, and business assets</strong>.</li>
-                <li>Uses live gold and silver market prices for accurate valuation.</li>
-                <li>Allows selection of <strong>Gold or Silver Nisab standard</strong>.</li>
-                <li>Supports unit conversion (grams and tola) for better usability.</li>
-                <li>Completely free, fast, and works directly in your browser.</li>
-            </ul>
+    </section>
 
-            <!-- Benefits Section -->
-            <h2>Why Use This Zakat Calculator?</h2>
-            <ol>
-                <li>Ensure <strong>accurate Zakat calculation</strong> based on Islamic principles.</li>
-                <li>Avoid mistakes in manually calculating total wealth and liabilities.</li>
-                <li>Get instant results using real-time gold and silver prices.</li>
-                <li>Understand whether your wealth exceeds the Nisab threshold.</li>
-                <li>Save time with an automated, easy-to-use calculation system.</li>
-            </ol>
+    <!-- SEO CONTENT -->
+    <section class="json-seo-card">
 
-            <!-- Instructions Section -->
-            <h2>How to Use the Zakat Calculator</h2>
+        <div class="json-section-heading">
+            <div class="json-section-icon">
+                <i class="bi bi-calculator" aria-hidden="true"></i>
+            </div>
+           @* < span class="zakat-seo-eyebrow">About this tool</span> *@
+           <div>
+               <h2>About this tool</h2>
             <p>
-                1. Enter your total assets including cash, gold, silver, and investments.<br>
-                2. Add any liabilities such as loans or bills.<br>
-                3. Select Nisab standard (Gold or Silver).<br>
-                4. Choose gold unit (gram or tola) and karat if applicable.<br>
-                5. Click <strong>Calculate Zakat</strong> to see your result instantly.
+                Use this Zakat calculator to estimate your annual Zakat using the amounts
+                you enter for savings, cash, bank balances, gold, silver, investments,
+                business assets, and eligible liabilities.
             </p>
+           </div>
+            
+        </div>
 
-            <!-- Who Can Benefit Section -->
-            <h2>Who Should Use This Zakat Calculator?</h2>
+        
+            <h3>Features of Our Zakat Calculator</h3>
             <ul>
-                <li>Muslims calculating annual Zakat on their savings</li>
-                <li>Individuals with gold, silver, or business assets</li>
-                <li>People managing investments and financial portfolios</li>
-                <li>Anyone unsure whether their wealth exceeds Nisab</li>
+                <li>Simple mode for entering an approximate total of eligible wealth.</li>
+                <li>Detailed mode for entering individual asset categories and liabilities.</li>
+                <li>Gold and silver quantity inputs with gram and tola units.</li>
+                <li>Gold purity selection for supported karat values.</li>
+                <li>Gold or silver Nisab selection.</li>
+                <li>Displays the Nisab threshold, wealth estimate, eligibility status, and Zakat result.</li>
+                <li>Designed for use with Pakistani rupee (PKR) values.</li>
             </ul>
+        
 
-            <!-- FAQ Section -->
-            <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+       
+            <h3>How Is Zakat Commonly Calculated?</h3>
+            <p>
+                A commonly applied calculation uses a rate of 2.5% on eligible wealth
+                when the relevant conditions are satisfied. The calculation may involve
+                valuing eligible assets, accounting for permissible deductions, and
+                comparing the resulting amount with the applicable Nisab.
+            </p>
+            <p>
+                Different asset categories and scholarly opinions can affect the final
+                calculation. Confirm the rules relevant to your circumstances.
+            </p>
+        
 
-            <!-- Internal Links -->
-            @* <p>
-                Explore more tools like our
-                <a href="/gold-price-calculator">Gold Price Calculator</a> or
-                <a href="/currency-converter">Currency Converter</a> for financial calculations.
-            </p> *@
+       
+            <h3>How to Use This Zakat Calculator</h3>
+            <ol>
+                <li>Choose either silver Nisab or gold Nisab.</li>
+                <li>Use simple mode to enter your estimated total savings, or enable detailed mode.</li>
+                <li>In detailed mode, enter applicable cash, bank balances, metals, investments, and business assets.</li>
+                <li>Enter only liabilities that are deductible under the guidance you follow.</li>
+                <li>Review the displayed Nisab value, market price information, eligibility status, and Zakat estimate.</li>
+                <li>Verify the result and consult a qualified scholar if you are unsure about any asset or deduction.</li>
+            </ol>
+        
 
-        </section>   
-</div>
-    </div>
-</div>
+        
+            <h3>Gold, Silver, and Nisab</h3>
+            <p>
+                Gold and silver prices fluctuate, so the monetary value of a metal-based
+                Nisab threshold can change over time. Gold valuation can also depend on
+                weight and purity. This calculator provides inputs for common units and
+                supported purity levels; confirm the applicable valuation method before
+                making a payment.
+            </p>
+       
+
+        
+            <h3>Who Can Use This Calculator?</h3>
+            <ul>
+                <li>People estimating Zakat on eligible savings and cash.</li>
+                <li>People reviewing the value of gold or silver they own.</li>
+                <li>Individuals with investments or business assets to assess.</li>
+                <li>Anyone who wants an initial estimate before reviewing the relevant Zakat rules.</li>
+            </ul>
+       
+
+           <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+       
+
+        <div class="json-related-tools">
+            <div>
+                <span class="zakat-seo-eyebrow">Explore more</span>
+                <h2>Related Developer Tools</h2>
+                <p>Explore other free tools available on DevToolsWorld.</p>
+            </div>
+
+            <div class="json-related-tools">
+                <a href="/base64-encoder-decoder">
+                    <i class="fa-solid fa-right-left" aria-hidden="true"></i>
+                    Base64 Encoder &amp; Decoder
+                </a>
+
+               <a href="/json-formatter">
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    JSON Formatter
+                </a>
+            </div>
+        </div>
+
+    </section>
+</main>
 <script src="~/js/zakatcalculator.js"></script>
 @section HeadContent {
     <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" 
@@ -282,3 +550,623 @@
         ["image"] = "zakat-calculator-preview.png" }' 
     />
 }
+<style>
+    /* All styles are scoped to this page to avoid affecting the shared footer
+       or other DevToolsWorld tool pages. */
+
+    .zakat-calculator-page {
+        --zakat-primary: #168f68;
+        --zakat-primary-dark: #107653;
+        --zakat-primary-soft: rgba(22, 143, 104, 0.10);
+        --zakat-border: var(--bs-border-color, #e1e8e5);
+        --zakat-muted: var(--bs-secondary-color, #68766f);
+        --zakat-surface: var(--bs-body-bg, #ffffff);
+        --zakat-card: var(--bs-tertiary-bg, #f8faf9);
+        --zakat-text: var(--bs-body-color, #24332c);
+        color: var(--zakat-text);
+    }
+
+    .zakat-calculator-page *,
+    .zakat-calculator-page *::before,
+    .zakat-calculator-page *::after {
+        box-sizing: border-box;
+    }
+
+    .zakat-calculator-page .zakat-workspace {
+        margin-top: 1.5rem;
+        display: block;
+    }
+
+    .zakat-calculator-page .zakat-calculator-card {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: clamp(1rem, 3vw, 2rem);
+        border: 1px solid var(--zakat-border);
+        border-radius: 24px;
+        background: var(--zakat-surface);
+        box-shadow: 0 12px 40px rgba(25, 55, 42, 0.06);
+    }
+
+    .zakat-calculator-page .zakat-calculator-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--zakat-border);
+    }
+
+    .zakat-calculator-page .zakat-mode-toggle .form-check-input {
+        cursor: pointer;
+    }
+
+    .zakat-calculator-page .zakat-mode-toggle .form-check-input:checked {
+        background-color: var(--zakat-primary);
+        border-color: var(--zakat-primary);
+    }
+
+    .zakat-calculator-page .zakat-mode-toggle .form-check-label {
+        margin-left: 0.25rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .zakat-calculator-page .zakat-price-update {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        color: var(--zakat-muted);
+        font-size: 0.85rem;
+    }
+
+    .zakat-calculator-page .zakat-price-update strong {
+        color: var(--zakat-text);
+        overflow-wrap: anywhere;
+    }
+
+    .zakat-calculator-page .zakat-section {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--zakat-border);
+    }
+
+    .zakat-calculator-page .zakat-section-heading,
+    .zakat-calculator-page .zakat-subsection-heading,
+    .zakat-calculator-page .zakat-result-heading {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .zakat-calculator-page .zakat-section-icon,
+    .zakat-calculator-page .zakat-subsection-icon,
+    .zakat-calculator-page .zakat-result-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        color: var(--zakat-primary);
+        background: var(--zakat-primary-soft);
+        font-size: 1.1rem;
+    }
+
+    .zakat-calculator-page .zakat-section-heading h2,
+    .zakat-calculator-page .zakat-subsection-heading h3,
+    .zakat-calculator-page .zakat-result-heading h2 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+    }
+
+    .zakat-calculator-page .zakat-section-heading p,
+    .zakat-calculator-page .zakat-subsection-heading p,
+    .zakat-calculator-page .zakat-result-heading p {
+        margin: 0.3rem 0 0;
+        color: var(--zakat-muted);
+        font-size: 0.88rem;
+        line-height: 1.5;
+    }
+
+    .zakat-calculator-page .zakat-nisab-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .zakat-calculator-page .zakat-nisab-option {
+        min-width: 0;
+    }
+
+    .zakat-calculator-page .zakat-nisab-label {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 88px;
+        padding: 1rem;
+        border: 1px solid var(--zakat-border);
+        border-radius: 16px;
+        background: var(--zakat-card);
+        cursor: pointer;
+        transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .zakat-calculator-page .zakat-nisab-label > i:first-child {
+        color: var(--zakat-primary);
+        font-size: 1.25rem;
+    }
+
+    .zakat-calculator-page .zakat-nisab-label span {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 0;
+    }
+
+    .zakat-calculator-page .zakat-nisab-label strong {
+        font-size: 0.95rem;
+    }
+
+    .zakat-calculator-page .zakat-nisab-label small {
+        color: var(--zakat-muted);
+        font-size: 0.78rem;
+    }
+
+    .zakat-calculator-page .zakat-selected-icon {
+        opacity: 0;
+        color: var(--zakat-primary);
+    }
+
+    .zakat-calculator-page .zakat-nisab-option .btn-check:checked + .zakat-nisab-label {
+        border-color: var(--zakat-primary);
+        background: var(--zakat-primary-soft);
+    }
+
+    .zakat-calculator-page .zakat-nisab-option .btn-check:checked + .zakat-nisab-label .zakat-selected-icon {
+        opacity: 1;
+    }
+
+    .zakat-calculator-page .zakat-nisab-option .btn-check:focus-visible + .zakat-nisab-label {
+        outline: 3px solid rgba(22, 143, 104, 0.25);
+        outline-offset: 2px;
+    }
+
+    .zakat-calculator-page .zakat-asset-group {
+        padding: 1.25rem 0;
+        border-bottom: 1px solid var(--zakat-border);
+    }
+
+    .zakat-calculator-page .zakat-asset-group:last-child {
+        border-bottom: 0;
+    }
+
+    .zakat-calculator-page .zakat-subsection-heading {
+        margin-bottom: 1rem;
+    }
+
+    .zakat-calculator-page .zakat-subsection-heading h3 {
+        font-size: 0.98rem;
+    }
+
+    .zakat-calculator-page .zakat-subsection-heading p {
+        font-size: 0.82rem;
+    }
+
+    .zakat-calculator-page .zakat-subsection-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        font-size: 0.95rem;
+    }
+
+    .zakat-calculator-page .money-icon {
+        color: #168f68;
+        background: rgba(22, 143, 104, 0.1);
+    }
+
+    .zakat-calculator-page .gold-icon {
+        color: #b78216;
+        background: rgba(221, 171, 58, 0.14);
+    }
+
+    .zakat-calculator-page .investment-icon {
+        color: #477ac6;
+        background: rgba(71, 122, 198, 0.12);
+    }
+
+    .zakat-calculator-page .liability-icon {
+        color: #c35e55;
+        background: rgba(195, 94, 85, 0.12);
+    }
+
+    .zakat-calculator-page .form-label {
+        margin-bottom: 0.45rem;
+        color: var(--zakat-text);
+        font-size: 0.88rem;
+        font-weight: 650;
+    }
+
+    .zakat-calculator-page .form-control,
+    .zakat-calculator-page .form-select {
+        min-height: 45px;
+        border-color: var(--zakat-border);
+        border-radius: 10px;
+        background-color: var(--zakat-surface);
+        color: var(--zakat-text);
+        box-shadow: none;
+    }
+
+    .zakat-calculator-page .form-control:focus,
+    .zakat-calculator-page .form-select:focus {
+        border-color: var(--zakat-primary);
+        box-shadow: 0 0 0 3px rgba(22, 143, 104, 0.12);
+    }
+
+    .zakat-calculator-page .form-control::placeholder {
+        color: var(--zakat-muted);
+        opacity: 0.7;
+    }
+
+    .zakat-calculator-page .form-text {
+        color: var(--zakat-muted);
+        font-size: 0.78rem;
+        line-height: 1.5;
+    }
+
+    .zakat-calculator-page .zakat-unit-select {
+        max-width: 112px;
+    }
+
+    .zakat-calculator-page .zakat-metal-value {
+        margin-top: 0.85rem;
+        color: var(--zakat-primary);
+        font-size: 0.92rem;
+        font-weight: 750;
+        overflow-wrap: anywhere;
+    }
+
+    .zakat-calculator-page .zakat-liability-note {
+        margin: 1rem 0 0;
+        color: var(--zakat-muted);
+        font-size: 0.8rem;
+        line-height: 1.6;
+    }
+
+    .zakat-calculator-page .zakat-result-section {
+        margin-top: 1.5rem;
+        padding: clamp(1rem, 2.5vw, 1.5rem);
+        border: 1px solid rgba(22, 143, 104, 0.22);
+        border-radius: 20px;
+        background: linear-gradient(
+            135deg,
+            var(--zakat-primary-soft),
+            var(--zakat-card)
+        );
+    }
+
+    .zakat-calculator-page .zakat-result-heading {
+        align-items: flex-start;
+    }
+
+    .zakat-calculator-page .zakat-result-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.85rem;
+    }
+
+    .zakat-calculator-page .zakat-result-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        min-width: 0;
+        padding: 1rem;
+        border: 1px solid var(--zakat-border);
+        border-radius: 14px;
+        background: var(--zakat-surface);
+    }
+
+    .zakat-calculator-page .zakat-result-label {
+        color: var(--zakat-muted);
+        font-size: 0.78rem;
+        font-weight: 650;
+    }
+
+    .zakat-calculator-page .zakat-result-item strong {
+        font-size: clamp(0.95rem, 2vw, 1.2rem);
+        overflow-wrap: anywhere;
+    }
+
+    .zakat-calculator-page .zakat-result-caption {
+        color: var(--zakat-muted);
+        font-size: 0.73rem;
+        line-height: 1.45;
+    }
+
+    .zakat-calculator-page .zakat-estimate-total {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+        padding: 1.2rem;
+        border-radius: 16px;
+        background: var(--zakat-primary);
+        color: #ffffff;
+    }
+
+    .zakat-calculator-page .zakat-estimate-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        flex: 0 0 auto;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.16);
+        font-size: 1.25rem;
+    }
+
+    .zakat-calculator-page .zakat-estimate-total > div:nth-child(2) {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 0;
+    }
+
+    .zakat-calculator-page .zakat-estimate-total > div:nth-child(2) span {
+        font-size: 0.83rem;
+        opacity: 0.9;
+    }
+
+    .zakat-calculator-page .zakat-estimate-total > div:nth-child(2) strong {
+        font-size: clamp(1.25rem, 3vw, 1.8rem);
+        overflow-wrap: anywhere;
+    }
+
+    .zakat-calculator-page .zakat-rate-badge {
+        padding: 0.45rem 0.7rem;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 999px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+
+    .zakat-calculator-page .zakat-market-info {
+        margin-top: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--zakat-border);
+        border-radius: 14px;
+        background: var(--zakat-surface);
+    }
+
+    .zakat-calculator-page .zakat-market-heading {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+        font-size: 0.86rem;
+        font-weight: 700;
+    }
+
+    .zakat-calculator-page .zakat-market-heading i {
+        color: var(--zakat-primary);
+    }
+
+    .zakat-calculator-page .zakat-market-info p {
+        margin: 0 0 0.35rem;
+        color: var(--zakat-text);
+        font-size: 0.85rem;
+        overflow-wrap: anywhere;
+    }
+
+    .zakat-calculator-page .zakat-market-info small {
+        display: block;
+        color: var(--zakat-muted);
+        font-size: 0.77rem;
+        line-height: 1.55;
+    }
+
+    .zakat-calculator-page .zakat-disclaimer {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.65rem;
+        margin-top: 1rem;
+        padding: 0.9rem 1rem;
+        border-radius: 12px;
+        background: rgba(71, 122, 198, 0.08);
+        color: var(--zakat-text);
+    }
+
+    .zakat-calculator-page .zakat-disclaimer > i {
+        margin-top: 0.15rem;
+        color: #477ac6;
+    }
+
+    .zakat-calculator-page .zakat-disclaimer p {
+        margin: 0;
+        font-size: 0.8rem;
+        line-height: 1.65;
+    }
+
+    .zakat-calculator-page .zakat-seo-content {
+        max-width: 1100px;
+        margin: 2rem auto 0;
+    }
+
+    .zakat-calculator-page .zakat-seo-intro {
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--zakat-border);
+    }
+
+    .zakat-calculator-page .zakat-seo-eyebrow {
+        display: inline-block;
+        margin-bottom: 0.5rem;
+        color: var(--zakat-primary);
+        font-size: 0.76rem;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .zakat-calculator-page .zakat-seo-content h2 {
+        color: var(--zakat-text);
+        font-size: 1.2rem;
+        font-weight: 750;
+        line-height: 1.4;
+    }
+
+    .zakat-calculator-page .zakat-seo-intro h2 {
+        font-size: clamp(1.35rem, 3vw, 1.8rem);
+    }
+
+    .zakat-calculator-page .zakat-seo-content p,
+    .zakat-calculator-page .zakat-seo-content li {
+        color: var(--zakat-muted);
+        font-size: 0.92rem;
+        line-height: 1.8;
+    }
+
+    .zakat-calculator-page .zakat-seo-content ul,
+    .zakat-calculator-page .zakat-seo-content ol {
+        padding-left: 1.3rem;
+    }
+
+    .zakat-calculator-page .zakat-seo-content li {
+        margin-bottom: 0.4rem;
+    }
+
+    .zakat-calculator-page .zakat-seo-section {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--zakat-border);
+    }
+
+    .zakat-calculator-page .zakat-faq-section {
+        padding-top: 1.5rem;
+    }
+
+    .zakat-calculator-page .zakat-related-tools {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        align-items: center;
+        gap: 1.5rem;
+        padding-top: 1.75rem;
+    }
+
+    .zakat-calculator-page .zakat-related-tools h2 {
+        margin-bottom: 0.5rem;
+    }
+
+    .zakat-calculator-page .zakat-related-tools p {
+        margin-bottom: 0;
+    }
+
+    .zakat-calculator-page .zakat-related-links {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    .zakat-calculator-page .zakat-related-link {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        min-width: 0;
+        padding: 1rem;
+        border: 1px solid var(--zakat-border);
+        border-radius: 14px;
+        background: var(--zakat-surface);
+        color: var(--zakat-text);
+        text-decoration: none;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .zakat-calculator-page .zakat-related-link:hover {
+        border-color: var(--zakat-primary);
+        transform: translateY(-2px);
+    }
+
+    .zakat-calculator-page .zakat-related-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: var(--zakat-primary-soft);
+        color: var(--zakat-primary);
+    }
+
+    .zakat-calculator-page .zakat-related-link > span:nth-child(2) {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 0.2rem;
+        min-width: 0;
+    }
+
+    .zakat-calculator-page .zakat-related-link strong {
+        font-size: 0.87rem;
+    }
+
+    .zakat-calculator-page .zakat-related-link small {
+        color: var(--zakat-muted);
+        font-size: 0.76rem;
+    }
+
+    .zakat-calculator-page .zakat-related-link > i:last-child {
+        color: var(--zakat-muted);
+        font-size: 0.8rem;
+    }
+
+    @@media (max-width: 767.98px) {
+        .zakat-calculator-page .zakat-calculator-card {
+            padding: 1rem;
+            border-radius: 18px;
+        }
+
+        .zakat-calculator-page .zakat-nisab-options {
+            grid-template-columns: 1fr;
+        }
+
+        .zakat-calculator-page .zakat-result-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .zakat-calculator-page .zakat-result-item {
+            padding: 0.9rem 1rem;
+        }
+
+        .zakat-calculator-page .zakat-estimate-total {
+            align-items: flex-start;
+        }
+
+        .zakat-calculator-page .zakat-rate-badge {
+            margin-left: 3.5rem;
+        }
+
+        .zakat-calculator-page .zakat-related-tools {
+            grid-template-columns: 1fr;
+        }
+
+        .zakat-calculator-page .zakat-price-update {
+            width: 100%;
+        }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .zakat-calculator-page *,
+        .zakat-calculator-page *::before,
+        .zakat-calculator-page *::after {
+            transition: none !important;
+            scroll-behavior: auto !important;
+        }
+    }
+</style>

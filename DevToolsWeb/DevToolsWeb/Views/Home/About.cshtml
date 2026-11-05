@@ -1,110 +1,865 @@
 ﻿@{
     ViewData["Title"] = "About Us";
-    Layout = "_Layout"; // or your layout page
+    Layout = "_Layout";
 }
+<style>
 
-<section class="about-page">
+    /* ==========================================
+       DEVTOOLSWORLD ABOUT PAGE
+       Supports light and dark themes
+       ========================================== */
+
+    .dw-about-page {
+        --about-text: var(--dw-text, #202938);
+        --about-muted: var(--dw-muted, #64748b);
+        --about-surface: var(--dw-surface, #ffffff);
+        --about-raised: var(--dw-surface-raised, #ffffff);
+        --about-soft: var(--dw-soft, #f8fafc);
+        --about-border: var(--dw-border, #e5e7eb);
+        --about-accent: var(--dw-primary, #168f68);
+        --about-accent-soft: var(--dw-primary-soft, #eaf8f1);
+        --about-accent-border: var(--dw-primary-border, #b9e8d4);
+        padding: 30px 0 70px;
+        color: var(--about-text);
+    }
+
+        .dw-about-page,
+        .dw-about-page * {
+            box-sizing: border-box;
+        }
+
+            .dw-about-page h1,
+            .dw-about-page h2,
+            .dw-about-page h3,
+            .dw-about-page p {
+                overflow-wrap: anywhere;
+            }
+
+    /* Hero */
+
+    .dw-about-hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.8fr);
+        align-items: center;
+        gap: 44px;
+        overflow: hidden;
+        padding: clamp(28px, 5vw, 58px);
+        border: 1px solid var(--about-border);
+        border-radius: 24px;
+        background: radial-gradient( circle at 95% 5%, var(--about-accent-soft), transparent 38% ), var(--about-surface);
+    }
+
+    .dw-about-hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .dw-about-eyebrow,
+    .dw-about-section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--about-accent);
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+    }
+
+    .dw-about-hero h1 {
+        max-width: 700px;
+        margin: 18px 0;
+        color: var(--about-text);
+        font-size: clamp(2.2rem, 4.3vw, 3.5rem);
+        font-weight: 850;
+        letter-spacing: -0.05em;
+        line-height: 1.12;
+    }
+
+        .dw-about-hero h1 span {
+            color: var(--about-accent);
+        }
+
+    .dw-about-subtitle {
+        max-width: 670px;
+        margin: 0;
+        color: var(--about-muted);
+        font-size: 1.04rem;
+        line-height: 1.9;
+    }
+
+    .dw-about-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .dw-about-primary-btn,
+    .dw-about-secondary-btn {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 18px;
+        border: 1px solid transparent;
+        border-radius: 11px;
+        font-size: 0.92rem;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+        transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .dw-about-primary-btn {
+        background: var(--about-accent);
+        border-color: var(--about-accent);
+        color: #ffffff;
+    }
+
+        .dw-about-primary-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.94);
+            color: #ffffff;
+        }
+
+    .dw-about-secondary-btn {
+        background: var(--about-surface);
+        border-color: var(--about-border);
+        color: var(--about-text);
+    }
+
+        .dw-about-secondary-btn:hover {
+            border-color: var(--about-accent-border);
+            background: var(--about-accent-soft);
+            color: var(--about-accent);
+        }
+
+    /* Code illustration */
+
+    .dw-about-hero-visual {
+        position: relative;
+        display: grid;
+        min-width: 0;
+        min-height: 270px;
+        place-items: center;
+    }
+
+    .dw-about-code-card {
+        width: min(100%, 340px);
+        overflow: hidden;
+        border: 1px solid var(--about-border);
+        border-radius: 17px;
+        background: var(--about-raised);
+        box-shadow: 0 22px 50px rgb(15 23 42 / 9%);
+        transform: rotate(1.5deg);
+    }
+
+    .dw-about-code-top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--about-border);
+        background: var(--about-soft);
+    }
+
+        .dw-about-code-top > span {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #e87979;
+        }
+
+            .dw-about-code-top > span:nth-child(2) {
+                background: #e9b85c;
+            }
+
+            .dw-about-code-top > span:nth-child(3) {
+                background: #52bb89;
+            }
+
+        .dw-about-code-top small {
+            margin-left: auto;
+            color: var(--about-muted);
+            font-size: 0.7rem;
+        }
+
+    .dw-about-code {
+        padding: 20px 16px;
+        color: var(--about-text);
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 0.88rem;
+        line-height: 2;
+        white-space: nowrap;
+    }
+
+    .dw-code-number {
+        display: inline-block;
+        width: 25px;
+        color: var(--about-muted);
+        opacity: 0.7;
+    }
+
+    .dw-code-purple {
+        color: #9b76df;
+    }
+
+    .dw-code-blue {
+        color: #3187d5;
+    }
+
+    .dw-code-green {
+        color: #15966a;
+    }
+
+    .dw-about-code-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 16px;
+        border-top: 1px solid var(--about-border);
+        color: var(--about-muted);
+        font-size: 0.82rem;
+    }
+
+        .dw-about-code-status i {
+            color: var(--about-accent);
+        }
+
+    .dw-about-floating-icon {
+        position: absolute;
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border: 1px solid var(--about-accent-border);
+        border-radius: 15px;
+        background: var(--about-surface);
+        color: var(--about-accent);
+        box-shadow: 0 10px 24px rgb(15 23 42 / 8%);
+        font-size: 1.3rem;
+    }
+
+    .dw-about-floating-one {
+        top: 10px;
+        right: 2px;
+    }
+
+    .dw-about-floating-two {
+        bottom: 8px;
+        left: 0;
+    }
+
+    /* Shared section headings */
+
+    .dw-about-section-heading {
+        max-width: 740px;
+        margin-bottom: 26px;
+    }
+
+        .dw-about-section-heading h2 {
+            margin: 10px 0;
+            color: var(--about-text);
+            font-size: clamp(1.65rem, 3vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.25;
+        }
+
+        .dw-about-section-heading > p {
+            margin: 0;
+            color: var(--about-muted);
+            line-height: 1.8;
+        }
+
+    /* Introduction */
+
+    .dw-about-intro {
+        max-width: 850px;
+        margin: 64px auto;
+    }
+
+        .dw-about-intro .dw-about-section-heading {
+            margin-bottom: 18px;
+        }
+
+        .dw-about-intro > p {
+            margin: 0 0 15px;
+            color: var(--about-muted);
+            font-size: 1rem;
+            line-height: 1.95;
+        }
+
+    /* Mission and vision */
+
+    .dw-about-values {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .dw-about-card {
+        padding: 30px;
+        border: 1px solid var(--about-border);
+        border-radius: 19px;
+        background: var(--about-surface);
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .dw-about-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--about-accent-border);
+            box-shadow: 0 14px 32px rgb(15 23 42 / 5%);
+        }
+
+    .dw-about-card-icon {
+        display: grid;
+        width: 52px;
+        height: 52px;
+        margin-bottom: 20px;
+        place-items: center;
+        border: 1px solid var(--about-accent-border);
+        border-radius: 15px;
+        background: var(--about-accent-soft);
+        color: var(--about-accent);
+        font-size: 1.45rem;
+    }
+
+    .dw-about-card-label {
+        color: var(--about-accent);
+        font-size: 0.73rem;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+    }
+
+    .dw-about-card h2 {
+        margin: 9px 0 12px;
+        color: var(--about-text);
+        font-size: 1.45rem;
+        font-weight: 800;
+    }
+
+    .dw-about-card p {
+        margin: 0;
+        color: var(--about-muted);
+        line-height: 1.9;
+    }
+
+    /* Benefits */
+
+    .dw-about-why {
+        margin-top: 72px;
+    }
+
+    .dw-about-benefits {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .dw-about-benefit {
+        min-width: 0;
+        padding: 22px;
+        border: 1px solid var(--about-border);
+        border-radius: 16px;
+        background: var(--about-surface);
+    }
+
+    .dw-about-benefit-icon {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        margin-bottom: 18px;
+        place-items: center;
+        border-radius: 13px;
+        background: var(--about-accent-soft);
+        color: var(--about-accent);
+        font-size: 1.2rem;
+    }
+
+    .dw-about-benefit h3 {
+        margin: 0 0 9px;
+        color: var(--about-text);
+        font-size: 1rem;
+        font-weight: 750;
+    }
+
+    .dw-about-benefit p {
+        margin: 0;
+        color: var(--about-muted);
+        font-size: 0.9rem;
+        line-height: 1.8;
+    }
+
+    /* Future plans */
+
+    .dw-about-future {
+        display: flex;
+        align-items: flex-start;
+        gap: 22px;
+        margin-top: 64px;
+        padding: 30px;
+        border: 1px solid var(--about-border);
+        border-radius: 20px;
+        background: var(--about-soft);
+    }
+
+    .dw-about-future-icon {
+        display: grid;
+        flex: 0 0 54px;
+        width: 54px;
+        height: 54px;
+        place-items: center;
+        border: 1px solid var(--about-accent-border);
+        border-radius: 16px;
+        background: var(--about-accent-soft);
+        color: var(--about-accent);
+        font-size: 1.5rem;
+    }
+
+    .dw-about-future-content h2 {
+        margin: 9px 0 10px;
+        color: var(--about-text);
+        font-size: 1.45rem;
+        font-weight: 800;
+    }
+
+    .dw-about-future-content p {
+        max-width: 850px;
+        margin: 0;
+        color: var(--about-muted);
+        line-height: 1.9;
+    }
+
+    /* Contact CTA */
+
+    .dw-about-cta {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        margin-top: 56px;
+        padding: clamp(28px, 5vw, 48px);
+        border: 1px solid var(--about-accent-border);
+        border-radius: 22px;
+        background: radial-gradient( circle at 50% 0%, var(--about-accent-soft), transparent 75% ), var(--about-surface);
+        text-align: center;
+    }
+
+    .dw-about-cta-icon {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        margin-bottom: 16px;
+        place-items: center;
+        border: 1px solid var(--about-accent-border);
+        border-radius: 16px;
+        background: var(--about-accent-soft);
+        color: var(--about-accent);
+        font-size: 1.5rem;
+    }
+
+    .dw-about-cta h2 {
+        margin: 0 0 12px;
+        color: var(--about-text);
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 800;
+    }
+
+    .dw-about-cta > p {
+        max-width: 650px;
+        margin: 0 0 22px;
+        color: var(--about-muted);
+        line-height: 1.85;
+    }
+
+    /* Focus accessibility */
+
+    .dw-about-page a:focus-visible {
+        outline: 3px solid var(--about-accent);
+        outline-offset: 4px;
+    }
+
+    /* Dark mode */
+
+    body.dark-mode .dw-about-page {
+        --about-text: var(--dw-text, #e6eeea);
+        --about-muted: var(--dw-muted, #a7b5ae);
+        --about-surface: var(--dw-surface, #151d1a);
+        --about-raised: var(--dw-surface-raised, #1b2621);
+        --about-soft: var(--dw-soft, #111815);
+        --about-border: var(--dw-border, #2b3832);
+        --about-accent: var(--dw-primary, #35b88a);
+        --about-accent-soft: var(--dw-primary-soft, #18382c);
+        --about-accent-border: var(--dw-primary-border, #285b45);
+    }
+
+    body.dark-mode .dw-about-code-card,
+    body.dark-mode .dw-about-floating-icon,
+    body.dark-mode .dw-about-card,
+    body.dark-mode .dw-about-benefit {
+        box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+    }
+
+    body.dark-mode .dw-about-primary-btn {
+        color: #071b12;
+    }
+
+        body.dark-mode .dw-about-primary-btn:hover {
+            color: #071b12;
+        }
+
+    body.dark-mode .dw-code-blue {
+        color: #7db9ff;
+    }
+
+    body.dark-mode .dw-code-green {
+        color: #55d6a0;
+    }
+
+    /* Responsive */
+
+    @@media (max-width: 991.98px) {
+        .dw-about-hero
+
+    {
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 0.8fr);
+        gap: 25px;
+    }
+
+    .dw-about-benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    }
+
+    @@media (max-width: 767.98px) {
+        .dw-about-page
+
+    {
+        padding-top: 20px;
+        padding-bottom: 45px;
+    }
+
+    .dw-about-hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 30px 24px;
+        border-radius: 19px;
+    }
+
+    .dw-about-hero-visual {
+        min-height: 240px;
+        margin: 8px 10px;
+    }
+
+    .dw-about-intro {
+        margin: 45px auto;
+    }
+
+    .dw-about-values {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .dw-about-why {
+        margin-top: 48px;
+    }
+
+    .dw-about-future {
+        margin-top: 46px;
+        padding: 23px;
+    }
+
+    .dw-about-cta {
+        margin-top: 40px;
+    }
+
+    }
+
+    @@media (max-width: 480px) {
+        .dw-about-hero h1
+
+    {
+        font-size: 2.15rem;
+    }
+
+    .dw-about-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .dw-about-primary-btn,
+    .dw-about-secondary-btn {
+        width: 100%;
+    }
+
+    .dw-about-benefits {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dw-about-card {
+        padding: 24px;
+    }
+
+    .dw-about-future {
+        flex-direction: column;
+    }
+
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .dw-about-page *, .dw-about-page *::before, .dw-about-page *::after
+
+    {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    }
+</style>
+<section class="dw-about-page">
     <div class="container">
 
-        <h1>About DevToolsWorld</h1>
-        <p class="subtitle">
-            Your free online toolkit for developers and tech enthusiasts. From JSON formatting to calculators, we make your workflow faster and easier.
-        </p>
+        <!-- Hero -->
+        <header class="dw-about-hero">
+            <div class="dw-about-hero-content">
+                <span class="dw-about-eyebrow">
+                    <i class="bi bi-code-slash" aria-hidden="true"></i>
+                    ABOUT DEVTOOLSWORLD
+                </span>
 
-        <div class="about-content">
-            <div class="about-card">
-                <h2>Our Mission</h2>
-                <p>
-                    At DevToolsWorld, our mission is to provide **free, reliable, and easy-to-use web tools** for developers, students, and professionals.
-                    We strive to simplify complex tasks like formatting JSON, validating code, or performing calculations.
+                <h1>Tools that make development <span>simpler.</span></h1>
+
+                <p class="dw-about-subtitle">
+                    DevToolsWorld brings practical, free online developer tools
+                    together in one place. From formatting JSON and converting
+                    code to building API requests, our goal is to make everyday
+                    development tasks easier.
                 </p>
+
+                <div class="dw-about-actions">
+                    <a href="/tools" class="dw-about-primary-btn">
+                        Explore Our Tools
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="/contact" class="dw-about-secondary-btn">
+                        Contact Us
+                    </a>
+                </div>
             </div>
 
-            <div class="about-card">
-                <h2>Our Vision</h2>
-                <p>
-                    Our vision is to become the **go-to platform** for online developer tools and utilities. We want to empower individuals and teams
-                    to work smarter, faster, and more efficiently.
-                </p>
+            <div class="dw-about-hero-visual" aria-hidden="true">
+                <div class="dw-about-code-card">
+                    <div class="dw-about-code-top">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <small>developer-tools.json</small>
+                    </div>
+
+                    <div class="dw-about-code">
+                        <div><span class="dw-code-number">01</span> <span class="dw-code-purple">{</span></div>
+                        <div><span class="dw-code-number">02</span> &nbsp; <span class="dw-code-blue">"simple"</span><span>:</span> <span class="dw-code-green">true</span><span>,</span></div>
+                        <div><span class="dw-code-number">03</span> &nbsp; <span class="dw-code-blue">"useful"</span><span>:</span> <span class="dw-code-green">true</span><span>,</span></div>
+                        <div><span class="dw-code-number">04</span> &nbsp; <span class="dw-code-blue">"free"</span><span>:</span> <span class="dw-code-green">true</span></div>
+                        <div><span class="dw-code-number">05</span> <span class="dw-code-purple">}</span></div>
+                    </div>
+
+                    <div class="dw-about-code-status">
+                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                        Built for your workflow
+                    </div>
+                </div>
+
+                <div class="dw-about-floating-icon dw-about-floating-one">
+                    <i class="bi bi-braces"></i>
+                </div>
+
+                <div class="dw-about-floating-icon dw-about-floating-two">
+                    <i class="bi bi-lightning-charge"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Introduction -->
+        <section class="dw-about-intro" aria-labelledby="dw-about-intro-title">
+            <div class="dw-about-section-heading">
+                <span class="dw-about-section-label">WHO WE ARE</span>
+                <h2 id="dw-about-intro-title">A practical toolkit for everyday development</h2>
             </div>
 
-            <div class="about-card">
-                <h2>Why Choose Us?</h2>
-                <ul>
-                    <li>100% Free & Secure Online Tools</li>
-                    <li>Simple & User-Friendly Interface</li>
-                    <li>Fast and Reliable Performance</li>
-                    <li>SEO-Optimized & Accessible From Anywhere</li>
-                </ul>
-            </div>
-
-            <div class="about-card">
-                <h2>Our Future Plans</h2>
-                <p>
-                    We are constantly working to expand our toolkit. Upcoming features include calculators, converters, validators, and other utilities
-                    designed to save you time and enhance productivity.
-                </p>
-            </div>
-        </div>
-
-        <div class="cta-section">
-            <h3>Get In Touch</h3>
             <p>
-                Have questions, suggestions, or want to collaborate? Visit our <a href="/contact">Contact Us</a> page and drop us a message!
+                Developers often spend valuable time on repetitive tasks,
+                data transformations, formatting, and small utilities.
+                DevToolsWorld aims to bring these everyday essentials into
+                a convenient, easy-to-use online workspace.
             </p>
-        </div>
+
+            <p>
+                Whether you're an experienced developer, a student learning
+                to code, or someone working on a personal project, our tools
+                are designed to help you spend less time on routine work and
+                more time building useful things.
+            </p>
+        </section>
+
+        <!-- Mission and vision -->
+        <section class="dw-about-values" aria-label="Our mission and vision">
+            <article class="dw-about-card">
+                <div class="dw-about-card-icon">
+                    <i class="bi bi-bullseye" aria-hidden="true"></i>
+                </div>
+
+                <span class="dw-about-card-label">OUR PURPOSE</span>
+                <h2>Our Mission</h2>
+
+                <p>
+                    To provide free, accessible, and easy-to-use online tools
+                    that help developers, students, and professionals complete
+                    everyday tasks with greater efficiency.
+                </p>
+            </article>
+
+            <article class="dw-about-card">
+                <div class="dw-about-card-icon">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                </div>
+
+                <span class="dw-about-card-label">OUR DIRECTION</span>
+                <h2>Our Vision</h2>
+
+                <p>
+                    To grow into a trusted destination for developer tools and
+                    digital utilities, helping people work smarter through
+                    practical features and a straightforward experience.
+                </p>
+            </article>
+        </section>
+
+        <!-- Why choose us -->
+        <section class="dw-about-why" aria-labelledby="dw-about-why-title">
+            <div class="dw-about-section-heading">
+                <span class="dw-about-section-label">WHY DEVTOOLSWORLD</span>
+                <h2 id="dw-about-why-title">Made to keep things simple</h2>
+                <p>
+                    Useful features, a clean interface, and tools for common
+                    development challenges.
+                </p>
+            </div>
+
+            <div class="dw-about-benefits">
+                <article class="dw-about-benefit">
+                    <span class="dw-about-benefit-icon">
+                        <i class="bi bi-gift" aria-hidden="true"></i>
+                    </span>
+                    <h3>Free to Use</h3>
+                    <p>
+                        Access our available online tools without a paid
+                        subscription.
+                    </p>
+                </article>
+
+                <article class="dw-about-benefit">
+                    <span class="dw-about-benefit-icon">
+                        <i class="bi bi-mouse" aria-hidden="true"></i>
+                    </span>
+                    <h3>Easy to Use</h3>
+                    <p>
+                        Straightforward interfaces help you get started
+                        without unnecessary steps.
+                    </p>
+                </article>
+
+                <article class="dw-about-benefit">
+                    <span class="dw-about-benefit-icon">
+                        <i class="bi bi-lightning-charge" aria-hidden="true"></i>
+                    </span>
+                    <h3>Built for Productivity</h3>
+                    <p>
+                        Handle common formatting, conversion, and coding
+                        tasks in one convenient place.
+                    </p>
+                </article>
+
+                <article class="dw-about-benefit">
+                    <span class="dw-about-benefit-icon">
+                        <i class="bi bi-shield-check" aria-hidden="true"></i>
+                    </span>
+                    <h3>Privacy Matters</h3>
+                    <p>
+                        We aim to minimize unnecessary data handling. Review
+                        each tool's behavior and our privacy policy for details.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Future plans -->
+        <section class="dw-about-future">
+            <div class="dw-about-future-icon" aria-hidden="true">
+                <i class="bi bi-rocket-takeoff"></i>
+            </div>
+
+            <div class="dw-about-future-content">
+                <span class="dw-about-section-label">WHAT'S NEXT</span>
+                <h2>Always looking for ways to improve</h2>
+
+                <p>
+                    DevToolsWorld will continue to evolve with more useful
+                    converters, validators, developer utilities, and learning
+                    resources. Our focus is on making practical tools easier
+                    to discover and use.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact CTA -->
+        <section class="dw-about-cta">
+            <span class="dw-about-cta-icon">
+                <i class="bi bi-chat-dots" aria-hidden="true"></i>
+            </span>
+
+            <h2>Have an idea for a tool?</h2>
+
+            <p>
+                Have feedback, found something we can improve, or want to
+                suggest a new feature? We'd love to hear from you.
+            </p>
+
+            <a href="/contact" class="dw-about-primary-btn">
+                Get in Touch
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+        </section>
 
     </div>
 </section>
+
+@section HeadContent {
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml"
+             view-data='new ViewDataDictionary(ViewData)
+             {
+                 ["Title"] = "About DevToolsWorld | Free Online Developer Tools",
+                 ["Description"] = "Learn about DevToolsWorld, a practical online toolkit offering free developer tools for JSON formatting, code conversion, API requests and more.",
+                 ["keywords"] = "About DevToolsWorld, developer tools, JSON formatter, online utilities, free developer tools, code converters",
+                 ["image"] = "json-formatter-preview.png"
+             }' />
+
 <script type="application/ld+json">
     {
-      "@@context": "https://schema.org",
-      "@@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@@type": "Question",
-          "name": "What is DevToolsWorld?",
-          "acceptedAnswer": {
-            "@@type": "Answer",
-            "text": "DevToolsWorld is a free online platform offering developer tools and utilities like JSON formatters, validators, calculators, and more."
-          }
-        },
-        {
-          "@@type": "Question",
-          "name": "Are the tools on DevToolsWorld free to use?",
-          "acceptedAnswer": {
-            "@@type": "Answer",
-            "text": "Yes, all tools are completely free and secure, accessible online without registration."
-          }
-        },
-        {
-          "@@type": "Question",
-          "name": "Can I request new tools on DevToolsWorld?",
-          "acceptedAnswer": {
-            "@@type": "Answer",
-            "text": "Absolutely! You can contact us through the Contact page to suggest new tools or features."
-          }
-        },
-        {
-          "@@type": "Question",
-          "name": "Is my data safe on DevToolsWorld?",
-          "acceptedAnswer": {
-            "@@type": "Answer",
-            "text": "Yes, we do not store your data permanently. All tools process data in the browser or securely online."
-          }
+        "@@context": "https://schema.org",
+        "@@type": "AboutPage",
+        "name": "About DevToolsWorld",
+        "description": "Learn about DevToolsWorld, a practical online toolkit offering free developer tools and utilities.",
+        "mainEntity": {
+            "@@type": "Organization",
+            "name": "DevToolsWorld",
+            "url": "https://devtoolsworld.com"
         }
-      ]
     }
 </script>
-@section HeadContent {
-    
-    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" ,
-             view-data='new ViewDataDictionary(ViewData)
-         {
-             ["Title"] = "About DevToolsWorld | Free Online Developer Tools",
-             ["Description"] = "Learn about DevToolsWorld, your free online toolkit for developers. Format JSON, validate data, calculate quickly, and more.",
-             ["keywords"] = "About DevToolsWorld, DevToolsWorld, developer tools, JSON formatter, online utilities, free tools, web tools",
-             ["image"]="json-formatter-preview.png"
-     }' />
 }
-    

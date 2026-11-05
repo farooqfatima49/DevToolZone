@@ -31,6 +31,13 @@
             Answer = "Yes, you can download the processed CSS file instantly after formatting, minifying, or applying auto prefix directly from the tool."
         }
     };
+
+    var header = new
+    {
+        Title = "Free Online CSS Formatter & Beautifier",
+        Description = "Format, beautify, minify, validate, and optimize your CSS code online. Improve readability and prepare stylesheets for your projects."
+
+    };
 }
 
 @section Scripts {
@@ -76,102 +83,242 @@
         }, function (err) {
             console.error("Monaco failed to load:", err);
         });
-        // require(['vs/editor/editor.main'], function () {
-        //     monaco.editor.create(document.getElementById('inputEditor'), {
-        //         value: 'console.log("Hello");',
-        //         language: 'javascript',
-        //         theme: 'vs-dark',
-        //         automaticLayout: true
-        //     });
-        // });
+        
     </script>
 }
-<div>
-    <div class="glass-card">
-        <!-- Header -->
-        <h1>Free Online CSS Formatter & Beautifier</h1>
-        <p class="subtitle"> Format, beautify, and organize your CSS code online for better readability and maintenance.</p>
 
-        <div class="editor-wrapper">
-                        <!-- Editors -->
-            <div class="editor-card">
-                <div class="editor-box shadow-sm">
-                    <label for="cssInput">Input CSS</label>
-                        <div class="card-body p-0">
-                            <div id="inputEditor" style="height: 500px;"></div>
-                        </div>
-                    <div class="button-group" aria-label="Tool actions">
-                        <button class="btn btn-format btn-sm" id="btnFormat" onclick="formatCSS()" disabled>Format</button>
-                        <button class="btn btn-minify btn-sm" id="btnMinify" onclick="minifyCSS()" disabled>Minify</button>
-                        <button class="btn btn-success btn-sm" id="btnBeautify" onclick="beautifyCSS()" disabled>Beautify</button>
-                        <button class="btn btn-beautify btn-sm" id="btnValidate" onclick="validateCSS()" disabled>Validate</button>
-                        <button class="btn btn-fix btn-sm" id="btnPrefix" onclick="autoPrefix()" disabled>Auto Prefix</button>
-                    </div>
+<div class="dw-content-with-left-ad">
+
+    <!-- LEFT SIDEBAR AD -->
+    <aside class="dw-left-ad-sidebar" aria-label="Advertisement">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4544931779806917"
+                crossorigin="anonymous"></script>
+        <!-- devAd1 -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4544931779806917"
+             data-ad-slot="2879699720"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </aside>
+<main class="json-tool-page">
+    <partial name="~/Views/Shared/PartialViews/_header.cshtml" model="header" />
+    <section class="json-workspace" aria-label="CSS formatter workspace">
+        <div class="json-editor-card">
+            <div class="json-editor-heading">
+                <div>
+                    <h2>Input CSS</h2>
+                    <p>Paste or write the CSS you want to process.</p>
                 </div>
-            </div>
-            <div class="editor-card">
-                <div class="editor-box shadow-sm">                    
-                        <div class="card-header d-flex justify-content-between">
-                        <label for="cssOutput">Output</label>
-                         
-                        </div>
-                        <div class="card-body p-0">
-                            <div id="outputEditor" style="height: 500px;"></div>  
-                        </div>
-                    <div class="button-group" aria-label="Tool actions">
-                        <button class="btn  btn-copy btn-sm" id="btnCopy" onclick="copyOutput()" title="Copy" disabled><i class="fa-solid fa-copy"></i></button>
-                        <button class="btn btn-success btn-sm" id="btnDownload" onclick="downloadCSS()" title="Download" disabled><i class="fa-solid fa-download"></i></button>
-                        <button class="btn btn-danger btn-sm" id="btnClear" onclick="clearAll()" title="Clear" disabled><i class="fa-solid fa-broom"></i></button>
-                    </div>
-                   
-                </div>
+
+                <span class="json-panel-label">INPUT</span>
             </div>
 
+            <div class="json-editor-surface">
+                <div id="inputEditor" class="editor" style="height: 500px;"></div>
+            </div>
+
+            <div class="json-action-bar">
+                <button type="button"
+                        class="btn btn-format btn-sm"
+                        id="btnFormat"
+                        onclick="formatCSS()"
+                        disabled>
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    Format
+                </button>
+
+                <button type="button"
+                        class="btn btn-minify btn-sm"
+                        id="btnMinify"
+                        onclick="minifyCSS()"
+                        disabled>
+                    <i class="fa-solid fa-compress" aria-hidden="true"></i>
+                    Minify
+                </button>
+
+                <button type="button"
+                        class="btn btn-success btn-sm"
+                        id="btnBeautify"
+                        onclick="beautifyCSS()"
+                        disabled>
+                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                    Beautify
+                </button>
+
+                <button type="button"
+                        class="btn btn-beautify btn-sm"
+                        id="btnValidate"
+                        onclick="validateCSS()"
+                        disabled>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    Validate
+                </button>
+
+                <button type="button"
+                        class="btn btn-fix btn-sm"
+                        id="btnPrefix"
+                        onclick="autoPrefix()"
+                        disabled>
+                    <i class="fa-solid fa-gears" aria-hidden="true"></i>
+                    Auto Prefix
+                </button>
+            </div>
         </div>
+
+        <!-- Output Editor -->
+        <div class="json-editor-card">
+            <div class="json-editor-heading">
+                <div>
+                    <h2>Processed CSS</h2>
+                    <p>Your formatted or optimized CSS appears here.</p>
+                </div>
+
+                <span class="json-panel-label json-output-label">OUTPUT</span>
+            </div>
+
+            <div class="json-editor-surface">
+                <div id="outputEditor" class="editor" style="height: 500px;"></div>
+            </div>
+
+            <div class="json-action-bar json-output-actions">
+                <button type="button"
+                        class="btn btn-copy btn-sm"
+                        id="btnCopy"
+                        onclick="copyOutput()"
+                        title="Copy processed CSS"
+                        disabled>
+                    <i class="fa-solid fa-copy" aria-hidden="true"></i>
+                    Copy
+                </button>
+
+                <div class="tool-card__action-spacer"></div>
+
+                <button type="button"
+                        class="btn btn-success btn-sm"
+                        id="btnDownload"
+                        onclick="downloadCSS()"
+                        title="Download processed CSS"
+                        disabled>
+                    <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    Download
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger btn-sm"
+                        id="btnClear"
+                        onclick="clearAll()"
+                        title="Clear both editors"
+                        disabled>
+                    <i class="fa-solid fa-broom" aria-hidden="true"></i>
+                    Clear
+                </button>
+            </div>
+        </div>
+        </section>
+    
+        <!-- Header -->
+        
+       
        
         <p id="cssformatter" class="message" role="status" aria-live="polite"></p>
-        <section class="seo-content">
-            <h2>About CSS Formatter, Minifier & Auto Prefix Tool</h2>
+    <section class="json-seo-card">
+
+        <div class="json-section-heading">
+            <div class="json-section-icon">
+                <i class="bi bi-filetype-css" aria-hidden="true"></i>
+            </div>
+
+            <div>
+                <h2>About the CSS Formatter, Minifier &amp; Auto Prefix Tool</h2>
+                <p>
+                    Keep your stylesheets clean, readable, and easier to maintain
+                    with our free online CSS developer tool.
+                </p>
+            </div>
+        </div>
+
+        <h3>What can you do with this CSS tool?</h3>
+
+        <ul>
+            <li><strong>Format CSS:</strong> Organize CSS declarations and improve readability.</li>
+            <li><strong>Beautify CSS:</strong> Make compressed or messy stylesheets easier to maintain.</li>
+            <li><strong>Minify CSS:</strong> Remove unnecessary whitespace to reduce stylesheet size.</li>
+            <li><strong>Validate CSS:</strong> Check your CSS using the validation functionality provided by the tool.</li>
+            <li><strong>Auto Prefix:</strong> Apply supported vendor prefixes to help with browser compatibility.</li>
+        </ul>
+
+        <h3>How to use the CSS Formatter</h3>
+
+        <ol>
+            <li>Paste or write your CSS in the input editor.</li>
+            <li>Select <strong>Format</strong> or <strong>Beautify</strong> to improve readability.</li>
+            <li>Choose <strong>Minify</strong> to compress your CSS.</li>
+            <li>Click <strong>Validate</strong> to check the stylesheet.</li>
+            <li>Use <strong>Auto Prefix</strong> to process supported vendor prefixes.</li>
+            <li>Copy or download your processed CSS.</li>
+        </ol>
+
+        <h3>Benefits of using an online CSS Formatter</h3>
+
+        <ul>
+            <li>Improve stylesheet readability and organization.</li>
+            <li>Reduce repetitive manual formatting.</li>
+            <li>Prepare CSS for development or deployment.</li>
+            <li>Work in a Monaco Editor interface with CSS syntax highlighting.</li>
+            <li>Process your code directly in the browser.</li>
+        </ul>
+
+        <h3>Why format CSS?</h3>
+
+        <p>
+            Inconsistent indentation and compressed stylesheets can make CSS
+            harder to understand and debug. Formatting helps developers maintain
+            consistent code, while minification can reduce file size. Auto-prefixing
+            can help with browser compatibility, but you should still test your
+            styles in the browsers your project supports.
+        </p>
+
+        <!-- FAQs -->
+        <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+
+        <!-- Related Tools -->
+        <div class="json-related-tools">
+            <h3>Related Developer Tools</h3>
+
             <p>
-                Our online CSS Formatter helps developers write clean, optimized and production-ready CSS code.
-                It allows you to format messy CSS, minify code for performance, validate syntax, and automatically add vendor prefixes for better browser compatibility.
-                This tool is designed for modern frontend developers working with responsive and cross-browser designs.
+                Explore more free tools to speed up your development workflow.
             </p>
 
-            <h2>How to Use the CSS Tool</h2>
-            <ol>
-                <li>Paste your CSS code into the input editor.</li>
-                <li>Click "Beautify" to format and organize your CSS.</li>
-                <li>Use "Minify" to compress CSS for production use.</li>
-                <li>Click "Validate" to check for syntax errors and missing braces.</li>
-                <li>Use "Auto Prefix" to add browser-specific prefixes automatically.</li>
-                <li>Copy or download the final optimized CSS instantly.</li>
-            </ol>
+            <div class="json-related-tools">
+                <a href="/box-shadow-generator">
+                    <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                    Box Shadow Generator
+                </a>
 
-            <h2>Benefits of Using This CSS Formatter</h2>
-            <ul>
-                <li>Instant CSS formatting and optimization</li>
-                <li>Supports minification for faster website performance</li>
-                <li>Auto Prefix support for cross-browser compatibility</li>
-                <li>Real-time validation with error detection</li>
-                <li>Built with Monaco Editor for a VS Code-like experience</li>
-                <li>100% browser-based – no data is stored or uploaded</li>
-            </ul>
+                <a href="/json-converter">
+                    <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                    JSON Converter
+                </a>
 
-            <h2>Why Use an Online CSS Formatter?</h2>
-            <p>
-                Writing CSS manually can often lead to formatting issues, inconsistent styles, and browser compatibility problems.
-                An online CSS formatter helps developers maintain clean code structure, improve performance, and reduce debugging time.
-                It is especially useful when working on large-scale web applications or collaborating in teams.
-            </p>
-            <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
-            <p>Check out our <a href="/box-shadow-generator">Box Shadow Generator</a> or <a href="/json-converter">JSON Converter</a> for easy formatting.</p>
+                <a href="/json-formatter">
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    JSON Formatter
+                </a>
+            </div>
+        </div>
 
-        </section>
-    </div>
+    </section>
+   
+</main>
 </div>
-
 <script src="~/js/cssformatter.js"></script>
+<link rel="stylesheet"
+      href="~/css/json-formatter.css"
+      asp-append-version="true" />
 @section HeadContent {
 
     <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" ,

@@ -1,0 +1,814 @@
+﻿
+/* =========================================================
+   DEVTOOLSWORLD - JSON FORMATTER
+   Homepage-inspired light and dark theme
+   ========================================================= */
+
+.json-tool-page {
+    --json-primary: var(--dw-primary, #635bff);
+    --json-primary-dark: var(--dw-primary-dark, #4f46e5);
+    --json-accent: var(--dw-accent, #0ea5e9);
+    --json-text: var(--dw-text, #172033);
+    --json-muted: var(--dw-muted, #64748b);
+    --json-border: var(--dw-border, #e8edf5);
+    --json-surface: var(--dw-surface, #ffffff);
+    --json-soft: var(--dw-soft, #f7f8fc);
+    --json-hover: var(--dw-hover, #f1f0ff);
+    --json-shadow: 0 10px 35px rgba(30, 41, 59, 0.055);
+    --json-radius: 20px;
+    width: min(1440px, calc(100% - 160px));
+    margin: 0 auto;
+    padding: 32px 0 64px;
+    color: var(--json-text);
+    font-family: inherit;
+    transition: color 0.25s ease;
+}
+
+body.dark-mode .json-tool-page {
+    --json-primary: var(--dw-primary, #a39bff);
+    --json-primary-dark: #8b82ff;
+    --json-accent: var(--dw-accent, #38bdf8);
+    --json-text: var(--dw-text, #e8edf7);
+    --json-muted: var(--dw-muted, #a0aec0);
+    --json-border: var(--dw-border, #303b4d);
+    --json-surface: var(--dw-surface, #151c29);
+    --json-soft: var(--dw-soft, #101722);
+    --json-hover: var(--dw-hover, #252541);
+    --json-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+}
+
+/* -------------------- Page heading -------------------- */
+
+.json-page-header {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 32px;
+}
+
+.json-page-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 14px;
+    margin-bottom: 18px;
+    color: var(--json-primary);
+    background: var(--json-hover);
+    border: 1px solid var(--json-border);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.json-page-header h1 {
+    margin: 0 auto 16px;
+    color: var(--json-text);
+    font-size: clamp(2rem, 4vw, 3.15rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.045em;
+}
+
+.json-page-subtitle {
+    max-width: 720px;
+    margin: 0 auto;
+    color: var(--json-muted);
+    font-size: 1.05rem;
+    line-height: 1.85;
+}
+
+.json-feature-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 22px;
+    margin-top: 22px;
+}
+
+    .json-feature-list span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--json-muted);
+        font-size: 0.88rem;
+        font-weight: 600;
+    }
+
+    .json-feature-list i {
+        color: var(--json-primary);
+    }
+
+/* -------------------- Editor workspace -------------------- */
+
+.json-workspace {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+.json-editor-card {
+    min-width: 0;
+    overflow: visible;
+    background: var(--json-surface);
+    border: 1px solid var(--json-border);
+    border-radius: var(--json-radius);
+    box-shadow: var(--json-shadow);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .json-editor-card:hover {
+        box-shadow: 0 14px 38px rgba(30, 41, 59, 0.08);
+    }
+
+body.dark-mode .json-editor-card:hover {
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.2);
+}
+
+.json-editor-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 21px 22px 17px;
+    border-bottom: 1px solid var(--json-border);
+}
+
+    .json-editor-heading h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 7px;
+        color: var(--json-text);
+        font-size: 1.08rem;
+        font-weight: 750;
+    }
+
+        .json-editor-heading h2 i {
+            color: var(--json-primary);
+        }
+
+    .json-editor-heading p {
+        margin: 0;
+        color: var(--json-muted);
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+.json-panel-label {
+    flex-shrink: 0;
+    padding: 6px 9px;
+    color: var(--json-primary);
+    background: var(--json-hover);
+    border-radius: 7px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.json-output-label {
+    color: #0d9488;
+    background: rgba(13, 148, 136, 0.10);
+}
+
+body.dark-mode .json-output-label {
+    color: #5eead4;
+    background: rgba(45, 212, 191, 0.12);
+}
+
+.json-editor-surface {
+    min-width: 0;
+    height: 600px;
+    overflow: hidden;
+    background: var(--json-soft);
+    border-bottom: 1px solid var(--json-border);
+    display :flex;
+}
+
+    /* Monaco editor containers */
+    .json-editor-surface .editor1,
+    .json-editor-surface .editor {
+        width: 100%;
+        height: 100%;
+        min-height: 600px;
+        overflow: hidden;
+    }
+
+    /* Keep the surrounding Monaco area consistent with the theme.
+   Monaco's internal theme is controlled by the editor JavaScript. */
+    .json-editor-surface .monaco-editor,
+    .json-editor-surface .monaco-editor-background,
+    .json-editor-surface .monaco-editor .margin {
+        max-width: 100%;
+    }
+
+/* -------------------- Action bars -------------------- */
+
+.json-action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 18px;
+    background: var(--json-surface);
+    border-radius: 0 0 var(--json-radius) var(--json-radius);
+}
+
+    .json-action-bar .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 36px;
+        padding: 8px 12px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        font-size: 0.82rem;
+        font-weight: 650;
+        line-height: 1.2;
+        white-space: nowrap;
+        transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+        .json-action-bar .btn:not(:disabled):hover {
+            transform: translateY(-1px);
+        }
+
+        .json-action-bar .btn:focus-visible,
+        .json-tool-page input:focus-visible,
+        .json-tool-page .icon-btn:focus-visible {
+            outline: 3px solid rgba(99, 91, 255, 0.3);
+            outline-offset: 2px;
+        }
+
+        .json-action-bar .btn:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+.json-upload-btn {
+    cursor: pointer;
+}
+
+    .json-upload-btn input {
+        display: none;
+    }
+
+/* Use consistent button colors without changing the existing JS classes. */
+
+.json-tool-page .btn-primary {
+    color: #fff;
+    background: var(--json-primary-dark);
+    border-color: var(--json-primary-dark);
+}
+
+    .json-tool-page .btn-primary:hover {
+        color: #fff;
+        filter: brightness(1.06);
+    }
+
+.json-tool-page .btn-format {
+    color: #fff;
+    background: #635bff;
+    border-color: #635bff;
+}
+
+.json-tool-page .btn-minify {
+    color: #fff;
+    background: #087ea4;
+    border-color: #087ea4;
+}
+
+.json-tool-page .btn-beautify {
+    color: #fff;
+    background: #0d9488;
+    border-color: #0d9488;
+}
+
+.json-tool-page .btn-fix {
+    color: #fff;
+    background: #b7791f;
+    border-color: #b7791f;
+}
+
+.json-tool-page .btn-copy {
+    color: #fff;
+    background: #4f46e5;
+    border-color: #4f46e5;
+}
+
+.json-tool-page .btn-success {
+    color: #fff;
+    background: #15803d;
+    border-color: #15803d;
+}
+
+.json-tool-page .btn-danger {
+    color: #fff;
+    background: #dc3545;
+    border-color: #dc3545;
+}
+
+.json-tool-page .btn-light,
+.json-tool-page .btn-dropdown {
+    color: var(--json-text);
+    background: var(--json-soft);
+    border: 1px solid var(--json-border);
+}
+
+    .json-tool-page .btn-light:hover,
+    .json-tool-page .btn-dropdown:hover {
+        background: var(--json-hover);
+        border-color: var(--json-primary);
+    }
+
+/* -------------------- Download dropdown -------------------- */
+
+.json-tool-page .download-dropdown,
+.json-tool-page .dropdown {
+    position: relative;
+}
+
+.json-tool-page .download-menu,
+.json-tool-page .dropdown-content {
+    position: absolute;
+    z-index: 1000;
+    top: calc(100% + 7px);
+    right: 0;
+    display: none;
+    min-width: 165px;
+    padding: 6px;
+    background: var(--json-surface);
+    border: 1px solid var(--json-border);
+    border-radius: 11px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.13);
+}
+
+.json-tool-page .download-dropdown:hover .download-menu,
+.json-tool-page .download-dropdown:focus-within .download-menu,
+.json-tool-page .dropdown:hover .dropdown-content,
+.json-tool-page .dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+.json-tool-page .download-menu button,
+.json-tool-page .dropdown-content a {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    padding: 10px 11px;
+    color: var(--json-text);
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    text-align: left;
+    text-decoration: none;
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+
+    .json-tool-page .download-menu button:hover,
+    .json-tool-page .dropdown-content a:hover {
+        color: var(--json-primary);
+        background: var(--json-hover);
+    }
+
+/* -------------------- Find and replace -------------------- */
+
+.json-tool-page .editor-find-bar {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    background: var(--json-soft);
+    border-bottom: 1px solid var(--json-border);
+}
+
+    .json-tool-page .editor-find-bar.hidden {
+        display: none !important;
+    }
+
+.json-find-content {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.json-tool-page .find-group,
+.json-tool-page .replace-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.json-tool-page .input-wrapper {
+    display: flex;
+    flex: 1;
+    min-width: 150px;
+    align-items: stretch;
+}
+
+    .json-tool-page .input-wrapper input {
+        width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        padding: 8px 11px;
+        color: var(--json-text);
+        background: var(--json-surface);
+        border: 1px solid var(--json-border);
+        border-radius: 8px 0 0 8px;
+        outline: none;
+        font: inherit;
+        font-size: 0.85rem;
+    }
+
+        .json-tool-page .input-wrapper input:focus {
+            border-color: var(--json-primary);
+            box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.10);
+        }
+
+        .json-tool-page .input-wrapper input::placeholder {
+            color: var(--json-muted);
+        }
+
+.json-tool-page .icon-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    min-width: 36px;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 7px;
+    color: var(--json-muted);
+    background: var(--json-surface);
+    border: 1px solid var(--json-border);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.json-tool-page .input-wrapper .icon-btn {
+    border-radius: 0 8px 8px 0;
+}
+
+.json-tool-page .icon-btn:hover {
+    color: var(--json-primary);
+    background: var(--json-hover);
+}
+
+.json-tool-page .match-counter {
+    color: var(--json-muted);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+/* -------------------- Status message -------------------- */
+
+.json-formatter-message {
+    min-height: 22px;
+    margin: 14px 2px 22px;
+    color: var(--json-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+    .json-formatter-message:empty {
+        min-height: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+/* -------------------- SEO content -------------------- */
+
+.json-seo-card {
+    padding: clamp(22px, 4vw, 42px);
+    color: var(--json-text);
+    background: var(--json-surface);
+    border: 1px solid var(--json-border);
+    border-radius: var(--json-radius);
+    box-shadow: var(--json-shadow);
+    margin: 60px auto;
+}
+
+    .json-seo-card h2 {
+        margin: 28px 0 12px;
+        color: var(--json-text);
+        font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+        font-weight: 750;
+        line-height: 1.35;
+    }
+
+        .json-seo-card h2:first-child {
+            margin-top: 0;
+        }
+
+    .json-seo-card p,
+    .json-seo-card li {
+        color: var(--json-muted);
+        font-size: 0.97rem;
+        line-height: 1.9;
+    }
+
+    .json-seo-card p {
+        margin-bottom: 16px;
+    }
+
+    .json-seo-card ol,
+    .json-seo-card ul {
+        padding-left: 24px;
+        margin: 10px 0 20px;
+    }
+
+    .json-seo-card li {
+        padding-left: 4px;
+        margin-bottom: 6px;
+    }
+
+        .json-seo-card li::marker {
+            color: var(--json-primary);
+            font-weight: 700;
+        }
+
+    .json-seo-card strong {
+        color: var(--json-text);
+    }
+
+    .json-seo-card a {
+        color: var(--json-primary);
+        text-decoration: none;
+        font-weight: 650;
+    }
+
+        .json-seo-card a:hover {
+            text-decoration: underline;
+        }
+
+/* Intro heading within the SEO section */
+
+.json-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+    .json-section-heading h2 {
+        margin: 0 0 5px;
+    }
+
+    .json-section-heading p {
+        margin: 0;
+        font-size: 0.88rem;
+    }
+
+.json-section-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    color: var(--json-primary);
+    background: var(--json-hover);
+    border-radius: 14px;
+    font-size: 1.2rem;
+}
+
+/* Related tools */
+
+.json-related-tools {
+    margin-top: 32px;
+    padding: 22px;
+    background: var(--json-soft);
+    border: 1px solid var(--json-border);
+    border-radius: 15px;
+}
+
+    .json-related-tools h2 {
+        margin-top: 0;
+    }
+
+    .json-related-tools > a {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 9px;
+        margin: 8px 12px 0 0;
+        padding: 10px 14px;
+        background: var(--json-surface);
+        border: 1px solid var(--json-border);
+        border-radius: 10px;
+        text-decoration: none;
+    }
+
+        .json-related-tools > a:hover {
+            background: var(--json-hover);
+            border-color: var(--json-primary);
+            text-decoration: none;
+        }
+
+/* -------------------- Existing FAQ partial -------------------- */
+/* Theme common FAQ elements without depending on its exact markup. */
+
+.json-seo-card details {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--json-border);
+}
+
+    .json-seo-card details:last-child {
+        border-bottom: 0;
+    }
+
+.json-seo-card summary {
+    color: var(--json-text);
+    font-weight: 650;
+    line-height: 1.65;
+    cursor: pointer;
+}
+
+.json-seo-card details[open] summary {
+    color: var(--json-primary);
+}
+
+.json-seo-card details p {
+    margin: 12px 0 0;
+}
+
+/* -------------------- Responsive layout -------------------- */
+
+@media (max-width: 1000px) {
+    .json-workspace {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .json-editor-surface {
+        height: 390px;
+    }
+}
+
+@media (max-width: 600px) {
+    .json-tool-page {
+        width: calc(100% - 24px);
+        padding: 24px 0 40px;
+    }
+
+    .json-page-header {
+        margin-bottom: 24px;
+    }
+
+        .json-page-header h1 {
+            font-size: 2rem;
+        }
+
+    .json-page-subtitle {
+        font-size: 0.94rem;
+        line-height: 1.7;
+    }
+
+    .json-feature-list {
+        gap: 10px 14px;
+    }
+
+        .json-feature-list span {
+            font-size: 0.8rem;
+        }
+
+    .json-editor-heading {
+        padding: 17px 15px;
+    }
+
+        .json-editor-heading h2 {
+            font-size: 1rem;
+        }
+
+        .json-editor-heading p {
+            font-size: 0.79rem;
+        }
+
+    .json-editor-surface {
+        height: 330px;
+    }
+
+    .json-action-bar {
+        gap: 8px;
+        padding: 13px;
+    }
+
+        .json-action-bar .btn {
+            min-height: 35px;
+            padding: 8px 10px;
+            font-size: 0.78rem;
+        }
+
+    .json-tool-page .editor-find-bar {
+        padding: 10px;
+    }
+
+    .json-tool-page .find-group,
+    .json-tool-page .replace-group {
+        gap: 6px;
+    }
+
+    .json-tool-page .input-wrapper {
+        flex-basis: 100%;
+    }
+
+    .json-seo-card {
+        padding: 21px 17px;
+    }
+
+        .json-seo-card p,
+        .json-seo-card li {
+            font-size: 0.91rem;
+        }
+
+    .json-section-heading {
+        align-items: flex-start;
+    }
+
+    .json-section-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .json-related-tools {
+        padding: 16px;
+    }
+
+        .json-related-tools > a {
+            margin-right: 0;
+        }
+}
+
+
+/* JSON Comparer: tool-specific styles only */
+
+.json-comparer-workspace {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.json-comparer-card {
+    min-width: 0;
+}
+
+.json-comparer-editor {
+    height: 430px;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+}
+
+    .json-comparer-editor > .editor {
+        width: 100%;
+        height: 100%;
+        min-height: 300px;
+    }
+
+.json-comparer-upload {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+    .json-comparer-upload input[type="file"] {
+        display: none;
+    }
+
+.tool-card__action-spacer {
+    flex: 1;
+}
+
+@media (max-width: 1000px) {
+    .json-comparer-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .json-comparer-editor {
+        height: 380px;
+    }
+}
+
+@media (max-width: 600px) {
+    .json-comparer-editor {
+        height: 320px;
+    }
+
+    .json-comparer-card .tool-card__actions {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .tool-card__action-spacer {
+        display: none;
+    }
+}

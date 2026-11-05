@@ -7,6 +7,8 @@
     <title>@ViewData["Title"] - DevToolsWorld</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/json-formatter.css" asp-append-version="true" />
+    <link href="~/css/layout.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/fontawesome/css/all.min.css" />
     <link rel="stylesheet" href="~/lib/toastr/toastr.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -15,7 +17,10 @@
     <link href="https://cdn.jsdelivr.net/npm/jsoneditor@9.10.0/dist/jsoneditor.min.css" rel="stylesheet" />
     <script src="~/lib/json-editor/jsoneditor.min.js"></script>
   @*   <script src="https://unpkg.com/monaco-editor@0.45.0/min/vs/loader.js"></script> *@
-    
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4544931779806917"
+            crossorigin="anonymous"></script>
+
 
     <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
     <link rel="shortcut icon" href="/favicon/favicon.ico">
@@ -30,19 +35,274 @@
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     @RenderSection("HeadContent", required: false)
 </head>
+<style>
 
+    /* Bottom rectangular ad — DevToolsWorld */
+    .dw-bottom-ad {
+        width: 100%;
+        max-width: 728px;
+        min-height: 90px;
+        margin: 32px auto 24px;
+        padding: 12px;
+        text-align: center;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .dw-bottom-ad ins.adsbygoogle {
+        display: block;
+        width: 100%;
+        min-height: 90px;
+    }
+
+    @@media (max-width: 576px) {
+        .dw-bottom-ad
+
+    {
+        max-width: 100%;
+        padding: 8px 0;
+        margin: 24px auto;
+    }
+
+    }  
+    .dw-content-with-left-ad {
+        display: grid;
+        grid-template-columns: 100px minmax(0, 1fr);
+        gap: 15px;
+       /*  max-width: 1600px; */
+        margin: 0 auto;
+        padding: 20px 16px;
+        align-items: start;
+    }
+
+    .dw-left-ad-sidebar {
+        width: 160px;
+        min-width: 0;
+        min-height: 600px;
+        overflow: hidden;
+    }
+
+        .dw-left-ad-sidebar .adsbygoogle {
+            display: inline-block;
+            width: 160px;
+            height: 600px;
+        }
+
+    .dw-main-content {
+        min-width: 0;
+    }
+
+    /* Hide the sidebar ad on smaller screens */
+    @@media (max-width: 1100px) {
+        .dw-content-with-left-ad
+
+    {
+        display: block;
+    }
+
+    .dw-left-ad-sidebar {
+        display: none;
+    }
+
+    }
+
+
+    body.dark-mode .dw-site-header {
+        background: var(--dw-surface, #151d1a);
+        border-bottom: 1px solid var(--dw-border, #2b3832);
+        color: var(--dw-text, #e6eeea);
+    }
+
+    body.dark-mode .dw-navbar {
+        background: var(--dw-surface, #151d1a);
+    }
+
+    body.dark-mode .dw-navbar-container,
+    body.dark-mode .dw-navbar-collapse {
+        background: transparent;
+    }
+
+    body.dark-mode .dw-nav-link,
+    body.dark-mode .dw-menu-trigger {
+        color: var(--dw-text, #e6eeea);
+    }
+
+        body.dark-mode .dw-nav-link:hover,
+        body.dark-mode .dw-nav-link:focus-visible,
+        body.dark-mode .dw-menu-trigger:hover,
+        body.dark-mode .dw-menu-trigger:focus-visible,
+        body.dark-mode .dw-menu-trigger[aria-expanded="true"] {
+            color: var(--dw-primary, #35b88a);
+        }
+
+    /* Dropdown chevron */
+    body.dark-mode .dw-menu-chevron {
+        color: inherit;
+    }
+
+    /* Mega menu panel */
+    body.dark-mode .dw-mega-menu {
+        background: var(--dw-surface-raised, #1b2621);
+        color: var(--dw-text, #e6eeea);
+        border: 1px solid var(--dw-border, #2b3832);
+        box-shadow: 0 18px 48px rgb(0 0 0 / 35%);
+    }
+
+    /* Mega menu heading and description */
+    body.dark-mode .dw-mega-header h2 {
+        color: var(--dw-text, #e6eeea);
+    }
+
+    body.dark-mode .dw-mega-header p {
+        color: var(--dw-muted, #a7b5ae);
+    }
+
+    body.dark-mode .dw-eyebrow {
+        color: var(--dw-primary, #35b88a);
+    }
+
+    /* Mega menu category headings */
+    body.dark-mode .dw-mega-column h3 {
+        color: var(--dw-text, #e6eeea);
+    }
+
+        body.dark-mode .dw-mega-column h3 i {
+            color: var(--dw-primary, #35b88a);
+        }
+
+    /* Rich links */
+    body.dark-mode .dw-mega-link,
+    body.dark-mode .dw-mega-simple-link {
+        color: var(--dw-text, #e6eeea);
+        background: transparent;
+        border-color: transparent;
+        text-decoration: none;
+    }
+
+        body.dark-mode .dw-mega-link strong {
+            color: var(--dw-text, #e6eeea);
+        }
+
+        body.dark-mode .dw-mega-link small {
+            color: var(--dw-muted, #a7b5ae);
+        }
+
+        body.dark-mode .dw-mega-link:hover,
+        body.dark-mode .dw-mega-simple-link:hover {
+            color: var(--dw-primary, #35b88a);
+            background: var(--dw-soft, #202c26);
+            border-color: var(--dw-border, #2b3832);
+        }
+
+    /* Colored icon tiles */
+    body.dark-mode .dw-link-icon {
+        border: 1px solid var(--dw-border, #2b3832);
+    }
+
+    /* Mega menu CTA links */
+    body.dark-mode .dw-mega-all,
+    body.dark-mode .dw-mega-footer a {
+        color: var(--dw-primary, #35b88a);
+    }
+
+        body.dark-mode .dw-mega-all:hover,
+        body.dark-mode .dw-mega-footer a:hover {
+            color: var(--dw-accent, #70d9b0);
+        }
+
+    /* Mega menu footer */
+    body.dark-mode .dw-mega-footer {
+        color: var(--dw-muted, #a7b5ae);
+        background: var(--dw-soft, #111815);
+        border-top: 1px solid var(--dw-border, #2b3832);
+    }
+
+    /* All Tools button */
+    body.dark-mode .dw-all-tools-btn {
+        color: var(--dw-primary, #35b88a);
+        background: var(--dw-primary-soft, #18382c);
+        border: 1px solid var(--dw-primary-border, #285b45);
+    }
+
+        body.dark-mode .dw-all-tools-btn:hover {
+            color: #071b12;
+            background: var(--dw-primary, #35b88a);
+            border-color: var(--dw-primary, #35b88a);
+        }
+
+    /* Theme toggle area */
+    body.dark-mode .dw-theme-control {
+        color: var(--dw-text, #e6eeea);
+    }
+
+    body.dark-mode .dw-theme-switch {
+        background: transparent;
+    }
+
+    /* Mobile navigation toggler */
+    body.dark-mode .dw-navbar-toggler {
+        border-color: var(--dw-border, #2b3832);
+        background-color: var(--dw-soft, #1b2621);
+        box-shadow: none;
+    }
+
+        /* Bootstrap's default toggler icon is dark.
+       Replace it with a light icon in dark mode. */
+        body.dark-mode .dw-navbar-toggler .navbar-toggler-icon {
+            filter: invert(1) grayscale(1) brightness(1.8);
+        }
+
+    /* Dropdown links and keyboard focus */
+    body.dark-mode .dw-site-header a:focus-visible,
+    body.dark-mode .dw-site-header button:focus-visible {
+        outline: 2px solid var(--dw-primary, #35b88a);
+        outline-offset: 3px;
+    }
+
+    /* Mobile collapsed navigation */
+    @@media (max-width: 991.98px) {
+        body .dark-mode .dw-navbar-collapse
+
+    {
+        background: var(--dw-surface, #151d1a);
+    }
+
+    body.dark-mode .dw-nav-links {
+        background: transparent;
+    }
+
+    body.dark-mode .dw-tools-nav {
+        background: transparent;
+    }
+
+    body.dark-mode .dw-mega-menu {
+        background: var(--dw-surface-raised, #1b2621);
+        box-shadow: none;
+    }
+
+    body.dark-mode .dw-nav-actions {
+        border-top: 1px solid var(--dw-border, #2b3832);
+    }
+
+    }
+</style>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg dev-navbar">
-            <div class="container-fluid">
 
-                <!-- Logo -->
-                <a class="navbar-brand" href="/">
-                    <img src="/images/logo.png" class="logo" alt="DevToolsWorld">
+    <header class="dw-site-header">
+        <nav class="navbar navbar-expand-lg dw-navbar" aria-label="Main navigation">
+            <div class="container dw-navbar-container">
+
+                <!-- Brand -->
+                <a class="navbar-brand dw-brand" href="/" aria-label="DevToolsWorld home">
+                    <img src="/images/logo.png"
+                         class="dw-logo"
+                         alt="DevToolsWorld"
+                         width="180"
+                         height="48">
                 </a>
 
-                <!-- Mobile hamburger -->
-                <button class="navbar-toggler"
+                <!-- Mobile menu -->
+                <button class="navbar-toggler dw-navbar-toggler"
                         type="button"
                         data-bs-toggle="collapse"
                         data-bs-target="#mainNavbar"
@@ -52,218 +312,227 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- Navbar content -->
-                <div class="navbar-collapse collapse" id="mainNavbar">
+                <div class="collapse navbar-collapse dw-navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav dw-nav-links">
 
-                    <ul class="navbar-nav flex-grow-1">
+                        <!-- Tools mega menu -->
+                        <li class="nav-item dw-tools-nav">
+                            <button class="nav-link dw-nav-link dw-menu-trigger"
+                                    type="button"
+                                    id="toolsMenuTrigger"
+                                    aria-expanded="false"
+                                    aria-controls="toolsMegaMenu">
+                                <span>Tools</span>
+                                <i class="bi bi-chevron-down dw-menu-chevron"
+                                   aria-hidden="true"></i>
+                            </button>
 
-                        <!-- Tools Mega Menu -->
-                        <li class="nav-item dropdown mega-menu">
-                            @* <a class="nav-link menu-trigger">Tools</a> *@
-                            <a href="#"
-                               class="nav-link menu-trigger"
-                               id="toolsMenuTrigger">
-                                Tools
-                            </a>
-                            <div class="mega-menu-content shadow-lg">
+                            <div class="dw-mega-menu" id="toolsMegaMenu" hidden>
+                                <div class="dw-mega-header">
+                                    <div>
+                                        <span class="dw-eyebrow">DEVELOPER TOOLKIT</span>
+                                        <h2>What are you building today?</h2>
+                                        <p>Useful tools for everyday development tasks.</p>
+                                    </div>
+                                    <a href="/tools" class="dw-mega-all">
+                                        View all tools <i class="bi bi-arrow-up-right"></i>
+                                    </a>
+                                </div>
 
-                                <div class="menu-grid">
-
-                                    <div class="menu-column">
-                                        <h6>API Tools</h6>
-                                        <a href="/api-builder">API Request Builder</a>
+                                <div class="dw-mega-grid">
+                                    <div class="dw-mega-column">
+                                        <h3><i class="bi bi-cloud-arrow-up"></i> API Tools</h3>
+                                        <a href="/api-builder" class="dw-mega-link">
+                                            <span class="dw-link-icon dw-icon-blue">
+                                                <i class="bi bi-braces"></i>
+                                            </span>
+                                            <span>
+                                                <strong>API Request Builder</strong>
+                                                <small>Build requests and generate code</small>
+                                            </span>
+                                        </a>
                                     </div>
 
-                                    <div class="menu-column">
-                                        <h6>JSON Tools</h6>
-                                        <a href="/json-formatter">JSON Formatter</a>
-                                        <a href="/json-comparer">JSON Comparer</a>
+                                    <div class="dw-mega-column">
+                                        <h3><i class="bi bi-braces-asterisk"></i> JSON Tools</h3>
+                                        <a href="/json-formatter" class="dw-mega-link">
+                                            <span class="dw-link-icon dw-icon-purple">
+                                                <i class="bi bi-code-square"></i>
+                                            </span>
+                                            <span>
+                                                <strong>JSON Formatter</strong>
+                                                <small>Format, validate and minify JSON</small>
+                                            </span>
+                                        </a>
+                                        <a href="/json-comparer" class="dw-mega-link">
+                                            <span class="dw-link-icon dw-icon-purple">
+                                                <i class="bi bi-file-diff"></i>
+                                            </span>
+                                            <span>
+                                                <strong>JSON Comparer</strong>
+                                                <small>Compare JSON documents</small>
+                                            </span>
+                                        </a>
                                     </div>
 
-                                    <div class="menu-column">
-                                        <h6>Code Generators</h6>
-                                        <a href="/json-to-csharp">JSON to C#</a>
-                                        <a href="/json-to-typescript">JSON to TS</a>
-                                        <a href="/json-to-sql">JSON to SQL</a>
-                                        <a href="/json-to-xml">JSON to XML</a>
+                                    <div class="dw-mega-column">
+                                        <h3><i class="bi bi-arrow-left-right"></i> Code Converters</h3>
+                                        <a href="/json-to-csharp" class="dw-mega-simple-link">JSON to C#</a>
+                                        <a href="/json-to-typescript" class="dw-mega-simple-link">JSON to TypeScript</a>
+                                        <a href="/json-to-sql" class="dw-mega-simple-link">JSON to SQL</a>
+                                        <a href="/json-to-xml" class="dw-mega-simple-link">JSON to XML</a>
                                     </div>
 
-                                    <div class="menu-column">
-                                        <h6>Formatters</h6>
-                                        <a href="/css-formatter">CSS Formatter</a>
-                                        <a href="/box-shadow-generator">Box Shadow</a>
+                                    <div class="dw-mega-column">
+                                        <h3><i class="bi bi-palette"></i> CSS Tools</h3>
+                                        <a href="/css-formatter" class="dw-mega-link">
+                                            <span class="dw-link-icon dw-icon-pink">
+                                                <i class="bi bi-filetype-css"></i>
+                                            </span>
+                                            <span>
+                                                <strong>CSS Formatter</strong>
+                                                <small>Beautify and organize CSS</small>
+                                            </span>
+                                        </a>
+                                        <a href="/box-shadow-generator" class="dw-mega-simple-link">Box Shadow Generator</a>
                                     </div>
 
-                                    <div class="menu-column">
-                                        <h6>Encoding Tools</h6>
-                                        <a href="/base64-encoder-decoder">Base64 Encoder/Decoder</a>
-                                        <a href="/javascript-obfuscator">JavaScript Obfuscator</a>
+                                    <div class="dw-mega-column">
+                                        <h3><i class="bi bi-shield-lock"></i> Encoding &amp; Security</h3>
+                                        <a href="/base64-encoder-decoder" class="dw-mega-simple-link">Base64 Encoder / Decoder</a>
+                                        <a href="/javascript-obfuscator" class="dw-mega-simple-link">JavaScript Obfuscator</a>
                                     </div>
 
-                                    <div class="menu-column">
-                                        <h6>Calculators</h6>
-                                        <a href="/zakat-calculator">Zakat Calculator</a>
+                                    <div class="dw-mega-column">
+                                        <h3><i class="bi bi-book"></i> Learn &amp; Practice</h3>
+                                        <a href="/html-practice" class="dw-mega-simple-link">HTML Practice Lab</a>
+                                        @* <a href="/zakat-calculator" class="dw-mega-simple-link">Zakat Calculator</a> *@
                                     </div>
+                                </div>
 
-                                    <div class="menu-column">
-                                        <h6>Learn & Practice</h6>
-                                        <a href="/html-practice">HTML Practice Lab</a>
-                                    </div>
-
+                                <div class="dw-mega-footer">
+                                    <span><i class="bi bi-lightning-charge"></i> Free tools for your development workflow</span>
+                                    <a href="/tools">Explore the complete toolkit <i class="bi bi-arrow-right"></i></a>
                                 </div>
                             </div>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="/about">About Us</a>
+                            <a class="nav-link dw-nav-link" href="/about">About</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="/contact">Contact</a>
+                            <a class="nav-link dw-nav-link" href="/contact">Contact</a>
                         </li>
-
                     </ul>
 
-                    <div class="top-bar">
-                        <div class="theme-toggle">
-                            <span>🌞</span>
+                    <div class="dw-nav-actions">
+                        <a href="/tools" class="dw-all-tools-btn">
+                            <i class="bi bi-grid"></i>
+                            <span>All Tools</span>
+                        </a>
 
-                            <label class="switch">
-                                <input type="checkbox" id="themeToggle">
-                                <span class="slider"></span>
+                        <div class="dw-theme-control" title="Toggle light or dark theme">
+                            <i class="bi bi-sun" aria-hidden="true"></i>
+                            <label class="dw-theme-switch" for="themeToggle">
+                                <input type="checkbox" id="themeToggle"
+                                       aria-label="Enable dark theme">
+                                <span class="dw-theme-slider"></span>
                             </label>
-
-                            <span>🌙</span>
+                            <i class="bi bi-moon-stars" aria-hidden="true"></i>
                         </div>
                     </div>
-
                 </div>
             </div>
         </nav>
     </header>
-    <div class="">
-        <main role="main" class="pb-3">
-            <div class="page-bg">
-                @RenderBody()
-            </div>
-        </main>
-    </div>
-    <footer class="footer border-top">
-        <div class="container footer-container">
 
-            <!-- About -->
-            <div class="footer-column" style="line-height: normal;">
-                <h5>DevToolsWorld</h5>
+    <main role="main" class="dw-main">
+        <div class="dw-page-bg">
+
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="dw-footer">
+        <div class="container dw-footer-container">
+
+            <div class="dw-footer-brand">
+                <a href="/" class="dw-footer-logo" aria-label="DevToolsWorld home">
+                    <img src="/images/logo.png" alt="DevToolsWorld" width="180" height="48">
+                </a>
                 <p>
-                    DevToolsWorld is a free collection of developer tools for formatting, validating, converting, comparing, encoding, and transforming JSON, XML, SQL, Base64, JavaScript, and more—all directly in your browser.
+                    Practical, free developer tools for formatting, validating,
+                    converting, comparing, and encoding data. Get more done with
+                    less friction in your daily development workflow.
                 </p>
+                <a href="/tools" class="dw-footer-cta">
+                    Explore all tools <i class="bi bi-arrow-right"></i>
+                </a>
             </div>
 
-            <!-- JSON Tools -->
-            <div class="footer-column">
-                <h6>JSON Tools</h6>
-                <nav aria-label="Footer Navigation">
-                    <ul class="footer-links">
-                        <li><a href="/json-formatter">JSON Formatter</a></li>
-                        <li><a href="/json-comparer">JSON Comparer</a></li>
-                        <li><a href="/json-to-csharp">JSON to C#</a></li>
-                        <li><a href="/json-to-typescript">JSON to TS</a></li>
-                        <li><a href="/json-to-sql">JSON to SQL</a></li>
-                        <li><a href="/json-to-xml">JSON to XML</a></li>
-                    </ul>
-                </nav>
-
+            <div class="dw-footer-column">
+                <h2>JSON &amp; Converters</h2>
+                <a href="/json-formatter">JSON Formatter</a>
+                <a href="/json-comparer">JSON Comparer</a>
+                <a href="/json-to-csharp">JSON to C#</a>
+                <a href="/json-to-typescript">JSON to TypeScript</a>
+                <a href="/json-to-sql">JSON to SQL</a>
+                <a href="/json-to-xml">JSON to XML</a>
             </div>
 
-
-            <!-- Encoding & Code Tools -->
-            <div class="footer-column">
-                <h6>Developer Tools</h6>
-                <nav aria-label="Footer Navigation">
-                    <ul class="footer-links">
-                        <li><a href="/api-builder">API Request Builder</a></li>
-                        <li><a href="/base64-encoder-decoder">Base64 Encoder/Decoder</a></li>
-                        <li><a href="/javascript-obfuscator">JavaScript Obfuscator</a></li>
-                        <li><a href="/css-formatter">CSS Formatter</a></li>
-                        <li><a href="/box-shadow-generator">Box Shadow</a></li>
-
-                    </ul>
-                </nav>
+            <div class="dw-footer-column">
+                <h2>Developer Tools</h2>
+                <a href="/api-builder">API Request Builder</a>
+                <a href="/css-formatter">CSS Formatter</a>
+                <a href="/box-shadow-generator">Box Shadow Generator</a>
+                <a href="/base64-encoder-decoder">Base64 Encoder / Decoder</a>
+                <a href="/javascript-obfuscator">JavaScript Obfuscator</a>
+                <a href="/html-practice">HTML Practice Lab</a>
             </div>
 
-            <!-- Resources -->
-            <div class="footer-column">
-                <h6>Resources</h6>
-                <nav aria-label="Footer Navigation">
-                    <ul class="footer-links">
-                        <li><a href="/about">About</a></li>
-                        <li><a href="/contact">Contact</a></li>
-                        <li><a href="/faq">FAQ</a></li>
-                        <li><a href="/privacy-policy">Privacy Policy</a></li>
-                        <li><a href="/terms-and-conditions">Terms & Conditions</a></li>
-                        <li><a href="/sitemap.xml">Sitemap</a></li>
-                    </ul>
-                </nav>
-
+            <div class="dw-footer-column">
+                <h2>Explore</h2>
+                <a href="/tools">All Tools</a>
+               @*  <a href="/zakat-calculator">Zakat Calculator</a> *@
+                <a href="/about">About Us</a>
+                <a href="/contact">Contact</a>
+                <a href="/faq">FAQ</a>
             </div>
 
-            <!-- Quick Links -->
-            <div class="footer-column">
-                <h6>Quick Access</h6>
-                <nav aria-label="Footer Navigation">
-                    <ul class="footer-links">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/tools">All Tools</a></li>
-                    </ul>
-                </nav>
-            </div>
-            <!-- Quick Links -->
-            <div class="footer-column">
-                <h6>Quick Access</h6>
-                <nav aria-label="Footer Navigation">
-                    <ul class="footer-links">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/tools">All Tools</a></li>
-                    </ul>
-                </nav>
+            <div class="dw-footer-column">
+                <h2>Policies &amp; Social</h2>
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+                <a href="/sitemap.xml">XML Sitemap</a>
 
-                <!-- Social Media -->
-
-            </div>
-            <div class="footer-column">
-                <h6>Follow Us</h6>
-                <nav aria-label="Social Media">
-                    <ul class="footer-links">
-                        <li>
-                            <a href="https://youtube.com/@@devtoolsworld?si=zorclnHzUKYqyRX5"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="footer-social-youtube">
-                                <i class="bi bi-youtube"></i>
-                                YouTube
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="https://www.tiktok.com/@@devtoolsworld?_r=1&_t=ZS-99L80IffNe1"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="footer-social-tiktok">
-                                <i class="bi bi-tiktok"></i>
-                                TikTok
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
+                <div class="dw-social-links">
+                    <a href="https://youtube.com/@@devtoolsworld?si=zorclnHzUKYqyRX5"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="DevToolsWorld on YouTube">
+                        <i class="bi bi-youtube"></i>
+                        YouTube
+                    </a>
+                    <a href="https://www.tiktok.com/@@devtoolsworld?_r=1&amp;_t=ZS-99L80IffNe1"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="DevToolsWorld on TikTok">
+                        <i class="bi bi-tiktok"></i>
+                        TikTok
+                    </a>
+                </div>
             </div>
         </div>
 
-        <div class="footer-bottom">
-            © 2026 DevToolsWorld.
-            All Rights Reserved.
-            Made for Developers ❤️
+        <div class="dw-footer-bottom">
+            <div class="container dw-footer-bottom-inner">
+                <span>&copy; @DateTime.Now.Year DevToolsWorld. All rights reserved.</span>
+                <span>Built for developers <i class="bi bi-heart-fill" aria-label="with love"></i></span>
+            </div>
         </div>
     </footer>
+
     <script src="~/lib/jquery/jquery.js"></script>
 
     @* <script src="~/lib/jquery/dist/jquery.min.js"></script> *@

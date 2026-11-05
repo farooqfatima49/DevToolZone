@@ -1,154 +1,277 @@
 ﻿@{
     ViewData["Title"] = "Free Online JSON Formatter & Validator – Format, Minify & Validate JSON";
+
     var faqs = new List<dynamic>
     {
         new { Question = "What is a JSON Formatter and Validator?", Answer = "A JSON Formatter and Validator is a tool that formats raw JSON into a readable structure and checks for syntax errors. It helps developers debug and clean API responses quickly." },
         new { Question = "Is this JSON formatter free to use?", Answer = "Yes, our JSON Formatter & Validator is completely free to use with no limitations, sign-ups, or hidden charges." },
         new { Question = "Does this tool store my JSON data?", Answer = "No, your data is never stored or sent to any server. All processing happens directly in your browser for complete privacy." },
-        new { Question = "Can I format large JSON files?", Answer = " Yes, the tool is optimized to handle large JSON files efficiently with smooth formatting and expandable structure view." },
-        new { Question = "What is the difference between format and minify in JSON?", Answer = " Formatting makes JSON readable with proper indentation, while minifying removes spaces and reduces file size for production use." },
-        new { Question = "How do I fix invalid JSON using this tool?", Answer = "You can use the \"Fix JSON\" feature to automatically correct common syntax issues like missing commas, quotes, or brackets." },
+        new { Question = "Can I format large JSON files?", Answer = "Yes, the tool is optimized to handle large JSON files efficiently with smooth formatting and expandable structure view." },
+        new { Question = "What is the difference between format and minify in JSON?", Answer = "Formatting makes JSON readable with proper indentation, while minifying removes spaces and reduces file size for production use." },
+        new { Question = "How do I fix invalid JSON using this tool?", Answer = "You can use the Fix JSON feature to automatically correct common syntax issues like missing commas, quotes, or brackets." },
         new { Question = "Can I upload a JSON file instead of pasting it?", Answer = "Yes, you can upload a JSON file directly using the upload option and then format or validate it instantly." },
-        new { Question = "What features does this JSON tool provide?", Answer = " This tool provides formatting, validation, minification, fixing JSON errors, file upload support, copy, and download options." }
+        new { Question = "What features does this JSON tool provide?", Answer = "This tool provides formatting, validation, minification, fixing JSON errors, file upload support, copy, and download options." }
+    };
+    var header = new 
+    {
+        Title = "Free Online JSON Formatter & Validator",
+        Description = "Format, validate, beautify, and minify JSON instantly. A simple, secure tool for cleaner API responses and easier debugging."
+
     };
 }
 
-<div>
-    <div class="glass-card">
-        <h1>Free Online JSON Formatter & Validator</h1>
-        <p class="subtitle">
-            Format, validate, and minify JSON online. Free & secure JSON formatting tool.
-        </p>
+@section HeadContent {   
 
-        <div class="editor-wrapper">
-            <div class="editor-card">
-                <div class="editor-box">
-                    <label>Input JSON</label>
-                    <div id="jsonInput" class="editor1"></div>
-                    <div class="button-group" aria-label="JSON tool actions">
-                        <span>
-                            <label class="btn btn-primary " title="Upload JSON File">
-                                <i class="fa-solid fa-upload"></i>
-                                <input type="file" id="jsonFileInput" hidden accept=".json">
-                            </label>
-                        </span>
-                        <button id="btnFormat" class="btn btn-format btn-sm" onclick="formatJson()" disabled>Format</button>
-                        <button id="btnMinify" class="btn btn-minify btn-sm" onclick="minifyJson()" disabled>Minify</button>
-                        <button id="btnValidate" class="btn btn-beautify btn-sm" onclick="validateJson()" disabled>Validate</button>
-                        <button id="btnFix" class="btn btn-fix btn-sm" onclick="fixJson()" disabled>Fix</button>
-
-                    </div>
-
-                </div>
-            </div>
-            <div class="editor-card">
-                <div class="editor-box">
-                    <label>Formatted Output</label>
-                    <div id="jsonOutput" class="editor"></div>
-                    <div id="editorFindBar" class="editor-find-bar hidden">
-
-                        <!-- Find Section -->
-                        <button onclick="closeFindBar()" class="icon-btn close-btn" title="Close">
-                            <i class="fa fa-times"></i>
-                        </button>
-                        <div class="editor-card">
-                            <div class="find-group">
-                                <div class="input-wrapper">
-                                    <input type="text" id="editorFind" placeholder="Find..." autocomplete="off" />
-                                    <button id="searchBtn" class="icon-btn search-btn" title="Search">
-                                        <i class="fa fa-search"></i>
-                                    </button>
-                                </div>
-
-                                <button onclick="findPrev()" class="icon-btn nav-btn" title="Previous">
-                                    <i class="fa fa-chevron-up"></i>
-                                </button>
-                                <button onclick="findNext()" class="icon-btn nav-btn" title="Next">
-                                    <i class="fa fa-chevron-down"></i>
-                                </button>
-
-                                <span id="matchCount" class="match-counter">0 / 0</span>
-
-
-                            </div>
-
-                            <!-- Replace Section -->
-                            <div class="replace-group" id="replaceGroup">
-                                <div class="input-wrapper">
-                                    <input type="text" id="editorReplace" placeholder="Replace..." />
-                                    <div class="dropdown">
-                                        <button class="btn-light btn-dropdown">Actions <i class="fa fa-caret-down"></i></button>
-                                        <div class="dropdown-content">
-                                            <a href="#" onclick="replaceCurrent()">Replace</a>
-                                            <a href="#" onclick="replaceAll()">Replace All</a>
-                                            <a href="#" onclick="replaceKeyValue()">Replace Key-Value</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                    <div class="button-group" aria-label="JSON tool actions">
-                        <button id="btnExpand" class="btn btn-light btn-sm" disabled>Expand</button>
-                        <button id="btnCopy" class="btn btn-copy btn-sm" onclick="copyOutput()" title="Copy" disabled> <i class="fa-solid fa-copy"></i></button>
-                        <div class="download-dropdown">
-                            <button class="download-btn btn btn-success btn-sm" id="btnDownload" title="Download" disabled>  <i class="fa-solid fa-download"></i> </button>
-
-                            <div class="download-menu" disabled>
-                                <button onclick="download('txt')">TXT</button>
-                                <button onclick="download('json')">JSON</button>
-
-                            </div>
-                        </div>
-                        <button id="btnClear" class="btn btn-danger btn-sm" onclick="clearFields()" title="Clear" disabled> <i class="fa-solid fa-broom"></i></button>
-
-
-                    </div>
-                </div>
-            </div>
-
-        </div>
-        <p id="formattermessage" class="message" role="status" aria-live="polite"></p>
-        <section class="seo-content">
-            <h2>About JSON Formatter & Validator</h2>
-            <p>
-                Our online JSON Formatter helps developers and non-developers quickly format, minify, and validate JSON data.
-                The formatted JSON is easy to read, editable, and can be copied or downloaded instantly.
-            </p>
-
-            <h2>How to Use the JSON Formatter</h2>
-            <ol>
-                <li>Paste your JSON into the Input JSON box.</li>
-                <li>Click "Format" to beautify the JSON.</li>
-                <li>Use "Minify" to compress JSON for production.</li>
-                <li>"Validate" will check if your JSON is correct.</li>
-                <li>Copy or expand/collapse JSON for better readability.</li>
-            </ol>
-
-            <h2>Benefits of Using Our Tool</h2>
-            <ul>
-                <li>Instant formatting and validation</li>
-                <li>Clean and readable output</li>
-                <li>No data is stored on the server</li>
-                <li>Works on all modern browsers and devices</li>
-            </ul>
-            <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
-            <p>Check out our <a href="/json-comparer">JSON Comparer</a> or <a href="/json-converter">JSON Converter</a> for easy formatting.</p>
-
-        </section>
-    </div>
-</div>
-
-<script src="~/js/json-formatter.js"></script>
-@section HeadContent {
-    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" ,
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml"
+             model="faqs"
              view-data='new ViewDataDictionary(ViewData)
-         {
-             ["Title"] = "Free JSON Formatter & Validator Online",
-             ["Description"] = "Format, validate, beautify and minify JSON instantly with our free online JSON Formatter tool. Fast, secure, and easy-to-use JSON validator with error detection.",
-             ["keywords"] = "JSON Formatter, JSON Validator, JSON Beautifier, JSON Minify, JSON Viewer, Online JSON Tool, Free JSON Formatter",
-             ["image"]="json-formatter-preview.png"
-     }' />
+             {
+                 ["Title"] = "Free JSON Formatter & Validator Online",
+                 ["Description"] = "Format, validate, beautify and minify JSON instantly with our free online JSON Formatter tool. Fast, secure, and easy-to-use JSON validator with error detection.",
+                 ["keywords"] = "JSON Formatter, JSON Validator, JSON Beautifier, JSON Minify, JSON Viewer, Online JSON Tool, Free JSON Formatter",
+                 ["image"] = "json-formatter-preview.png"
+             }' />
 }
 
+<main class="json-tool-page">  
+    <partial name="~/Views/Shared/PartialViews/_header.cshtml" model="header" />
+    <section class="json-workspace" aria-label="JSON formatter workspace">
+        <div class="json-editor-card">
+            <div class="json-editor-heading">
+                <div>
+                    <h2><i class="fa-solid fa-file-code"></i> Input JSON</h2>
+                    <p>Paste your JSON or upload a file to get started.</p>
+                </div>
+
+                <span class="json-panel-label">INPUT</span>
+            </div>
+
+            <div class="json-editor-surface">
+                <div id="jsonInput" class="editor1"></div>
+            </div>
+
+            <div class="json-action-bar" aria-label="Input JSON actions">
+                <label class="btn btn-primary json-upload-btn"
+                       title="Upload JSON File"
+                       for="jsonFileInput">
+                    <i class="fa-solid fa-upload" aria-hidden="true"></i>
+                    <span>Upload</span>
+                    <input type="file"
+                           id="jsonFileInput"
+                           hidden
+                           accept=".json,application/json" />
+                </label>
+
+                <button id="btnFormat"
+                        class="btn btn-format btn-sm"
+                        onclick="formatJson()"
+                        disabled>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Format
+                </button>
+
+                <button id="btnMinify"
+                        class="btn btn-minify btn-sm"
+                        onclick="minifyJson()"
+                        disabled>
+                    <i class="fa-solid fa-compress"></i> Minify
+                </button>
+
+                <button id="btnValidate"
+                        class="btn btn-beautify btn-sm"
+                        onclick="validateJson()"
+                        disabled>
+                    <i class="fa-solid fa-circle-check"></i> Validate
+                </button>
+
+                <button id="btnFix"
+                        class="btn btn-fix btn-sm"
+                        onclick="fixJson()"
+                        disabled>
+                    <i class="fa-solid fa-screwdriver-wrench"></i> Fix
+                </button>
+            </div>
+        </div>
+
+        <div class="json-editor-card">
+            <div class="json-editor-heading">
+                <div>
+                    <h2><i class="fa-solid fa-file-circle-check"></i> Formatted Output</h2>
+                    <p>Your formatted or minified JSON appears here.</p>
+                </div>
+
+                <span class="json-panel-label json-output-label">OUTPUT</span>
+            </div>
+
+            <div class="json-editor-surface">
+                <div id="jsonOutput" class="editor"></div>
+            </div>
+
+            <div id="editorFindBar" class="editor-find-bar hidden">
+                <button type="button"
+                        onclick="closeFindBar()"
+                        class="icon-btn close-btn"
+                        title="Close find and replace"
+                        aria-label="Close find and replace">
+                    <i class="fa fa-times"></i>
+                </button>
+
+                <div class="json-find-content">
+                    <div class="find-group">
+                        <div class="input-wrapper">
+                            <input type="text"
+                                   id="editorFind"
+                                   placeholder="Find..."
+                                   autocomplete="off"
+                                   aria-label="Find text" />
+
+                            <button type="button"
+                                    id="searchBtn"
+                                    class="icon-btn search-btn"
+                                    title="Search"
+                                    aria-label="Search">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </div>
+
+                        <button type="button"
+                                onclick="findPrev()"
+                                class="icon-btn nav-btn"
+                                title="Previous match"
+                                aria-label="Previous match">
+                            <i class="fa fa-chevron-up"></i>
+                        </button>
+
+                        <button type="button"
+                                onclick="findNext()"
+                                class="icon-btn nav-btn"
+                                title="Next match"
+                                aria-label="Next match">
+                            <i class="fa fa-chevron-down"></i>
+                        </button>
+
+                        <span id="matchCount" class="match-counter">0 / 0</span>
+                    </div>
+
+                    <div class="replace-group" id="replaceGroup">
+                        <div class="input-wrapper">
+                            <input type="text"
+                                   id="editorReplace"
+                                   placeholder="Replace..."
+                                   aria-label="Replacement text" />
+
+                            <div class="dropdown">
+                                <button type="button"
+                                        class="btn-light btn-dropdown">
+                                    Actions <i class="fa fa-caret-down"></i>
+                                </button>
+
+                                <div class="dropdown-content">
+                                    <a href="#" onclick="replaceCurrent(); return false;">Replace</a>
+                                    <a href="#" onclick="replaceAll(); return false;">Replace All</a>
+                                    <a href="#" onclick="replaceKeyValue(); return false;">Replace Key-Value</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="json-action-bar json-output-actions"
+                 aria-label="Output JSON actions">
+                <button id="btnExpand"
+                        class="btn btn-light btn-sm"
+                        disabled>
+                    <i class="fa-solid fa-up-right-and-down-left-from-center"></i> Expand
+                </button>
+
+                <button id="btnCopy"
+                        class="btn btn-copy btn-sm"
+                        onclick="copyOutput()"
+                        title="Copy output"
+                        aria-label="Copy output"
+                        disabled>
+                    <i class="fa-solid fa-copy"></i> Copy
+                </button>
+
+                <div class="download-dropdown">
+                    <button class="download-btn btn btn-success btn-sm"
+                            id="btnDownload"
+                            title="Download output"
+                            disabled>
+                        <i class="fa-solid fa-download"></i> Download
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+
+                    <div class="download-menu">
+                        <button type="button" onclick="download('txt')">Download TXT</button>
+                        <button type="button" onclick="download('json')">Download JSON</button>
+                    </div>
+                </div>
+
+                <button id="btnClear"
+                        class="btn btn-danger btn-sm"
+                        onclick="clearFields()"
+                        title="Clear fields"
+                        aria-label="Clear fields"
+                        disabled>
+                    <i class="fa-solid fa-broom"></i> Clear
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <p id="formattermessage"
+       class="message json-formatter-message"
+       role="status"
+       aria-live="polite"></p>
+
+    <section class="json-seo-card">
+        <div class="json-section-heading">
+            <span class="json-section-icon"><i class="fa-solid fa-book-open"></i></span>
+            <div>
+                <h2>About JSON Formatter &amp; Validator</h2>
+                <p>Everything you need to work with JSON data.</p>
+            </div>
+        </div>
+
+        <p>
+            Our online JSON Formatter helps developers and non-developers quickly
+            format, minify, and validate JSON data. The formatted JSON is easier
+            to read, edit, copy, and download.
+        </p>
+
+        <h2>How to Use the JSON Formatter</h2>
+        <ol>
+            <li>Paste your JSON into the Input JSON box or upload a JSON file.</li>
+            <li>Click <strong>Format</strong> to make the JSON easier to read.</li>
+            <li>Use <strong>Minify</strong> to remove unnecessary whitespace.</li>
+            <li>Click <strong>Validate</strong> to check whether the JSON is valid.</li>
+            <li>Use the available output controls to expand, copy, or download your JSON.</li>
+        </ol>
+
+        <h2>Benefits of Using Our Tool</h2>
+        <ul>
+            <li>Fast formatting and validation.</li>
+            <li>Cleaner, more readable JSON output.</li>
+            <li>Browser-based processing without sending your JSON to our server.</li>
+            <li>Convenient file upload, copy, and download options.</li>
+        </ul>
+
+        <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+
+        <div class="json-related-tools">
+            <h2>Explore Related JSON Tools</h2>
+            <p>Continue working with your JSON data using these tools:</p>
+            <a href="/json-comparer">
+                <i class="fa-solid fa-code-compare"></i> JSON Comparer
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="/json-converter">
+                <i class="fa-solid fa-arrows-rotate"></i> JSON Converter
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </div>
+    </section>
+</main>
+
+<script src="~/js/json-formatter.js" asp-append-version="true"></script>

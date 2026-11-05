@@ -1,182 +1,688 @@
-﻿@{
+﻿@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
     ViewData["Title"] = "All Developer Tools";
-    Layout = "_Layout"; 
+    ViewData["Description"] = "Explore free online developer tools to format JSON, convert data, build API requests, format CSS, encode Base64 and more.";
+    Layout = "_Layout";
+
+    var baseUrl = (Configuration["AppSettings:BaseUrl"] ?? "").TrimEnd('/');
+    var fullUrl = $"{baseUrl}{Context.Request.Path}";
+
+    var jsonTools = new[]
+    {
+        new { Title = "JSON Formatter", Description = "Format, validate, beautify and minify JSON instantly.", Url = "/json-formatter", Icon = "bi-braces", Category = "JSON" },
+        new { Title = "JSON Comparer", Description = "Compare two JSON documents and identify differences.", Url = "/json-comparer", Icon = "bi-file-diff", Category = "JSON" },
+        new { Title = "JSON Converter", Description = "Convert JSON data into useful formats and structures.", Url = "/json-converter", Icon = "bi-arrow-left-right", Category = "JSON" },
+        new { Title = "JSON to C#", Description = "Generate C# classes and models from JSON data.", Url = "/json-to-csharp", Icon = "bi-filetype-cs", Category = "Converter" },
+        new { Title = "JSON to TypeScript", Description = "Generate TypeScript interfaces from JSON objects.", Url = "/json-to-typescript", Icon = "bi-filetype-tsx", Category = "Converter" },
+        new { Title = "JSON to SQL", Description = "Transform JSON data into SQL tables and insert statements.", Url = "/json-to-sql", Icon = "bi-database", Category = "Converter" },
+        new { Title = "JSON to XML", Description = "Convert JSON objects into structured XML documents.", Url = "/json-to-xml", Icon = "bi-filetype-xml", Category = "Converter" }
+    };
+
+    var developerTools = new[]
+    {
+        new { Title = "JavaScript Obfuscator", Description = "Obfuscate JavaScript to make source code harder to read.", Url = "/javascript-obfuscator", Icon = "bi-shield-lock", Category = "JavaScript" },
+        new { Title = "Base64 Encoder / Decoder", Description = "Encode and decode Base64 text quickly and easily.", Url = "/base64-encoder-decoder", Icon = "bi-lock", Category = "Encoding" },
+        new { Title = "CSS Formatter", Description = "Beautify, organize and minify CSS code.", Url = "/css-formatter", Icon = "bi-filetype-css", Category = "CSS" },
+        new { Title = "Box Shadow Generator", Description = "Create CSS shadows with adjustable settings and a live preview.", Url = "/box-shadow-generator", Icon = "bi-palette", Category = "CSS" },
+        new { Title = "API Request Builder", Description = "Build API requests and generate code for popular programming languages.", Url = "/api-builder", Icon = "bi-cloud-arrow-up", Category = "API" },
+        new { Title = "HTML Practice Lab", Description = "Learn HTML tags through interactive coding and live previews.", Url = "/html-practice", Icon = "bi-code-square", Category = "Learning" },
+       // new { Title = "Zakat Calculator", Description = "Calculate Zakat with an organized breakdown of assets and liabilities.", Url = "/zakat-calculator", Icon = "bi-calculator", Category = "Calculator" }
+    };
+
+    var allTools = jsonTools.Concat(developerTools).ToArray();
 }
+<style>
 
-<section class="tools-section">
-    <h2>All Developer Tools</h2>
-    <div class="tools-grid">
-        <a href="/json-formatter" class="tool-card">
-            <h3>JSON Formatter</h3>
-            <p>Format, validate and beautify JSON instantly.</p>
-        </a>
+    /* =========================================
+       DEVTOOLSWORLD TOOLS DIRECTORY
+       Light and dark theme
+       ========================================= */
 
-        <a href="/json-comparer" class="tool-card">
-            <h3>JSON Comparer</h3>
-            <p>Compare two JSON objects and highlight differences.</p>
-        </a>
-        <a href="/json-converter" class="tool-card">
-            <h3>JSON Converter</h3>
-            <p>Convert JSON into multiple formats and structures instantly.</p>
-        </a>
-
-        <a href="/json-to-csharp" class="tool-card">
-            <h3>JSON to C# Converter</h3>
-            <p>Convert JSON into C# classes and models automatically.</p>
-        </a>
-
-        <a href="/json-to-typescript" class="tool-card">
-            <h3>JSON to TS Converter</h3>
-            <p>Generate TypeScript interfaces from JSON data quickly.</p>
-        </a>
-
-        <a href="/json-to-sql" class="tool-card">
-            <h3>JSON to SQL Converter</h3>
-            <p>Convert JSON into SQL tables and insert statements.</p>
-        </a>
-
-        <a href="/json-to-xml" class="tool-card">
-            <h3>JSON to XML Converter</h3>
-            <p>Transform JSON data into structured XML format instantly.</p>
-        </a>
-        
-        <a href="/javascript-obfuscator" class="tool-card">
-            <h3>JS Obfuscator</h3>
-            <p>Protect JavaScript code by making it unreadable.</p>
-        </a>
-
-        <a href="/base64-encoder-decoder" class="tool-card">
-            <h3>Base64 Encoder</h3>
-            <p>Encode and decode Base64 strings and files.</p>
-        </a>
-        <a href="/css-formatter" class="tool-card">
-            <h3>CSS Formatter</h3>
-            <p>Format, minify and validate CSS instantly</p>
-        </a>
-        <a href="/box-shadow-generator" class="tool-card">
-            <h3>Box Shadow Generator</h3>
-            <p>Create professional CSS shadows with presets & live preview</p>
-        </a>
-        <!-- Add up to 30 tools like this -->
-
-    </div>
-    <div class="row" style="margin-top: 20px;"></div>
-    <h2>Other Tools</h2>
-   
-    <div class="tools-grid">
-        <a href="/api-builder" class="tool-card">
-            <h3>API Request Builder</h3>
-            <p>
-                Generate Fetch, Axios, cURL, C#, Python, PHP, Java and Go code.
-            </p>
-        </a>
-        <a href="zakat-calculator" class="tool-card">
-            <h3>Zakat Calculator</h3>
-            <p>Calculate your Zakat with complete asset & liability breakdown</p>
-        </a>
-    </div>
-</section>
-@section HeadContent {
-    @inject Microsoft.Extensions.Configuration.IConfiguration Configuration
-    @{
-        var baseUrl = Configuration["AppSettings:BaseUrl"];
-        var fullUrl = $"{baseUrl}{Context.Request.Path}";
+    .dw-tools-directory {
+        --tools-accent: var(--dw-primary, #168f68);
+        --tools-accent-soft: var(--dw-primary-soft, #eaf8f1);
+        --tools-accent-border: var(--dw-primary-border, #b9e8d4);
+        --tools-text: var(--dw-text, #202938);
+        --tools-muted: var(--dw-muted, #64748b);
+        --tools-surface: var(--dw-surface, #ffffff);
+        --tools-raised: var(--dw-surface-raised, #ffffff);
+        --tools-soft: var(--dw-soft, #f8fafc);
+        --tools-border: var(--dw-border, #e5e7eb);
+        color: var(--tools-text);
+        padding: 32px 0 64px;
     }
+
+        .dw-tools-directory,
+        .dw-tools-directory * {
+            box-sizing: border-box;
+        }
+
+    /* Page hero */
+
+    .dw-tools-hero {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        overflow: hidden;
+        padding: clamp(28px, 5vw, 56px);
+        margin-bottom: 56px;
+        border: 1px solid var(--tools-border);
+        border-radius: 24px;
+        background: radial-gradient( circle at 90% 15%, var(--tools-accent-soft), transparent 36% ), var(--tools-surface);
+    }
+
+    .dw-tools-hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 740px;
+    }
+
+    .dw-tools-eyebrow,
+    .dw-tools-section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--tools-accent);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+    }
+
+    .dw-tools-hero h1 {
+        margin: 16px 0;
+        color: var(--tools-text);
+        font-size: clamp(2rem, 4vw, 3.25rem);
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 1.15;
+    }
+
+    .dw-tools-hero-content > p {
+        max-width: 680px;
+        margin: 0;
+        color: var(--tools-muted);
+        font-size: 1.05rem;
+        line-height: 1.85;
+    }
+
+    .dw-tools-hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 22px;
+        margin-top: 24px;
+    }
+
+        .dw-tools-hero-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--tools-muted);
+            font-size: 0.9rem;
+        }
+
+        .dw-tools-hero-meta i {
+            color: var(--tools-accent);
+        }
+
+    .dw-tools-hero-icon {
+        position: relative;
+        display: grid;
+        flex: 0 0 150px;
+        width: 150px;
+        height: 150px;
+        place-items: center;
+        border: 1px solid var(--tools-accent-border);
+        border-radius: 32px;
+        background: var(--tools-accent-soft);
+        color: var(--tools-accent);
+    }
+
+        .dw-tools-hero-icon > i {
+            z-index: 1;
+            font-size: 4rem;
+        }
+
+    .dw-tools-orbit {
+        position: absolute;
+        border: 1px solid var(--tools-accent-border);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .dw-tools-orbit-one {
+        inset: -14px;
+    }
+
+    .dw-tools-orbit-two {
+        inset: 14px;
+    }
+
+    /* Tool sections */
+
+    .dw-tools-group {
+        margin-top: 52px;
+    }
+
+    .dw-tools-section-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 24px;
+    }
+
+        .dw-tools-section-heading h2 {
+            margin: 9px 0 8px;
+            color: var(--tools-text);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .dw-tools-section-heading p {
+            margin: 0;
+            color: var(--tools-muted);
+            line-height: 1.7;
+        }
+
+    .dw-tools-count {
+        flex-shrink: 0;
+        padding: 8px 12px;
+        border: 1px solid var(--tools-border);
+        border-radius: 999px;
+        background: var(--tools-soft);
+        color: var(--tools-muted);
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+
+    /* Responsive cards */
+
+    .dw-tools-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .dw-tool-card {
+        display: flex;
+        min-width: 0;
+        min-height: 235px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+        border: 1px solid var(--tools-border);
+        border-radius: 18px;
+        background: var(--tools-surface);
+        color: var(--tools-text);
+        text-decoration: none;
+        box-shadow: 0 2px 8px rgb(15 23 42 / 3%);
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+        .dw-tool-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--tools-accent-border);
+            background: var(--tools-raised);
+            color: var(--tools-text);
+            box-shadow: 0 14px 32px rgb(15 23 42 / 8%);
+        }
+
+        .dw-tool-card:focus-visible {
+            outline: 3px solid var(--tools-accent);
+            outline-offset: 4px;
+        }
+
+    .dw-tool-card-top {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .dw-tool-icon {
+        display: grid;
+        flex: 0 0 48px;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border: 1px solid var(--tools-accent-border);
+        border-radius: 14px;
+        background: var(--tools-accent-soft);
+        color: var(--tools-accent);
+    }
+
+        .dw-tool-icon i {
+            font-size: 1.35rem;
+        }
+
+    .dw-tool-category {
+        padding: 5px 9px;
+        border: 1px solid var(--tools-border);
+        border-radius: 999px;
+        background: var(--tools-soft);
+        color: var(--tools-muted);
+        font-size: 0.72rem;
+        font-weight: 700;
+    }
+
+    .dw-tool-card h3 {
+        margin: 0 0 10px;
+        color: var(--tools-text);
+        font-size: 1.08rem;
+        font-weight: 750;
+        line-height: 1.45;
+    }
+
+    .dw-tool-card p {
+        margin: 0 0 20px;
+        color: var(--tools-muted);
+        font-size: 0.92rem;
+        line-height: 1.75;
+    }
+
+    .dw-tool-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+        color: var(--tools-accent);
+        font-size: 0.9rem;
+        font-weight: 700;
+    }
+
+        .dw-tool-card-link i {
+            transition: transform 0.2s ease;
+        }
+
+    .dw-tool-card:hover .dw-tool-card-link i {
+        transform: translate(3px, -3px);
+    }
+
+    /* Bottom call to action */
+
+    .dw-tools-bottom-cta {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin-top: 64px;
+        padding: 28px;
+        border: 1px solid var(--tools-accent-border);
+        border-radius: 20px;
+        background: var(--tools-accent-soft);
+    }
+
+    .dw-tools-cta-icon {
+        display: grid;
+        flex: 0 0 52px;
+        width: 52px;
+        height: 52px;
+        place-items: center;
+        border: 1px solid var(--tools-accent-border);
+        border-radius: 15px;
+        background: var(--tools-surface);
+        color: var(--tools-accent);
+        font-size: 1.5rem;
+    }
+
+    .dw-tools-cta-content {
+        flex: 1;
+    }
+
+        .dw-tools-cta-content h2 {
+            margin: 0 0 8px;
+            color: var(--tools-text);
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .dw-tools-cta-content p {
+            margin: 0;
+            color: var(--tools-muted);
+            line-height: 1.7;
+        }
+
+    .dw-tools-cta-button {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 17px;
+        border: 1px solid var(--tools-accent);
+        border-radius: 11px;
+        background: var(--tools-accent);
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+        .dw-tools-cta-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.94);
+            color: #ffffff;
+        }
+
+        .dw-tools-cta-button:focus-visible {
+            outline: 3px solid var(--tools-accent);
+            outline-offset: 4px;
+        }
+
+    /* =========================================
+       DARK MODE
+       Uses your existing body.dark-mode class
+       ========================================= */
+
+    body.dark-mode .dw-tools-directory {
+        --tools-accent: var(--dw-primary, #35b88a);
+        --tools-accent-soft: var(--dw-primary-soft, #18382c);
+        --tools-accent-border: var(--dw-primary-border, #285b45);
+        --tools-text: var(--dw-text, #e6eeea);
+        --tools-muted: var(--dw-muted, #a7b5ae);
+        --tools-surface: var(--dw-surface, #151d1a);
+        --tools-raised: var(--dw-surface-raised, #1b2621);
+        --tools-soft: var(--dw-soft, #111815);
+        --tools-border: var(--dw-border, #2b3832);
+    }
+
+    body.dark-mode .dw-tools-hero {
+        box-shadow: inset 0 0 0 1px rgb(255 255 255 / 1%);
+    }
+
+    body.dark-mode .dw-tool-card {
+        box-shadow: 0 3px 12px rgb(0 0 0 / 12%);
+    }
+
+        body.dark-mode .dw-tool-card:hover {
+            box-shadow: 0 16px 32px rgb(0 0 0 / 24%);
+        }
+
+    body.dark-mode .dw-tools-bottom-cta {
+        background: var(--tools-accent-soft);
+    }
+
+    body.dark-mode .dw-tools-cta-button {
+        color: #071b12;
+    }
+
+        body.dark-mode .dw-tools-cta-button:hover {
+            color: #071b12;
+        }
+
+    /* Responsive layout */
+
+    @@media (max-width: 991.98px) {
+        .dw-tools-grid
+
+    {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dw-tools-hero-icon {
+        flex-basis: 110px;
+        width: 110px;
+        height: 110px;
+        border-radius: 26px;
+    }
+
+        .dw-tools-hero-icon > i {
+            font-size: 3rem;
+        }
+
+    .dw-tools-bottom-cta {
+        flex-wrap: wrap;
+    }
+
+    .dw-tools-cta-button {
+        margin-left: 74px;
+    }
+
+    }
+
+    @@media (max-width: 575.98px) {
+        .dw-tools-directory
+
+    {
+        padding-top: 20px;
+        padding-bottom: 40px;
+    }
+
+    .dw-tools-hero {
+        padding: 26px 22px;
+        margin-bottom: 38px;
+        border-radius: 18px;
+    }
+
+    .dw-tools-hero-icon {
+        display: none;
+    }
+
+    .dw-tools-hero-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .dw-tools-group {
+        margin-top: 40px;
+    }
+
+    .dw-tools-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .dw-tools-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .dw-tool-card {
+        min-height: 0;
+        padding: 21px;
+    }
+
+    .dw-tools-bottom-cta {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-top: 42px;
+        padding: 22px;
+    }
+
+    .dw-tools-cta-button {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .dw-tools-directory *, .dw-tools-directory *::before, .dw-tools-directory *::after
+
+    {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    }
+</style>
+<main class="json-tool-page">
+<section class="dw-tools-directory">
+
+    <!-- Page introduction -->
+    <div class="dw-tools-hero">
+        <div class="dw-tools-hero-content">
+            <span class="dw-tools-eyebrow">
+                <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+                DEVELOPER TOOLKIT
+            </span>
+
+            <h1>All Developer Tools</h1>
+
+            <p>
+                Everything you need for everyday development, in one place.
+                Format code, convert data, build API requests and simplify
+                repetitive tasks with free online tools.
+            </p>
+
+            <div class="dw-tools-hero-meta">
+                <span>
+                    <i class="bi bi-check-circle" aria-hidden="true"></i>
+                    Free to use
+                </span>
+                <span>
+                    <i class="bi bi-lightning-charge" aria-hidden="true"></i>
+                    Quick and convenient
+                </span>
+                <span>
+                    <i class="bi bi-code-slash" aria-hidden="true"></i>
+                    Built for developers
+                </span>
+            </div>
+        </div>
+
+        <div class="dw-tools-hero-icon" aria-hidden="true">
+            <i class="bi bi-terminal"></i>
+            <span class="dw-tools-orbit dw-tools-orbit-one"></span>
+            <span class="dw-tools-orbit dw-tools-orbit-two"></span>
+        </div>
+    </div>
+
+    <!-- JSON and conversion tools -->
+    <section class="dw-tools-group" aria-labelledby="json-tools-heading">
+        <div class="dw-tools-section-heading">
+            <div>
+                <span class="dw-tools-section-label">FORMAT &amp; TRANSFORM</span>
+                <h2 id="json-tools-heading">JSON &amp; Data Converters</h2>
+                <p>Work with JSON data and convert it into the formats you need.</p>
+            </div>
+
+            <span class="dw-tools-count">
+                @jsonTools.Length tools
+            </span>
+        </div>
+
+        <div class="dw-tools-grid">
+            @foreach (var tool in jsonTools)
+            {
+                <a href="@tool.Url" class="dw-tool-card">
+                    <div class="dw-tool-card-top">
+                        <span class="dw-tool-icon">
+                            <i class="bi @tool.Icon" aria-hidden="true"></i>
+                        </span>
+                        <span class="dw-tool-category">@tool.Category</span>
+                    </div>
+
+                    <h3>@tool.Title</h3>
+                    <p>@tool.Description</p>
+
+                    <span class="dw-tool-card-link">
+                        Open tool
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </span>
+                </a>
+            }
+        </div>
+    </section>
+
+    <!-- Other developer tools -->
+    <section class="dw-tools-group" aria-labelledby="other-tools-heading">
+        <div class="dw-tools-section-heading">
+            <div>
+                <span class="dw-tools-section-label">BUILD &amp; CREATE</span>
+                <h2 id="other-tools-heading">More Developer Tools</h2>
+                <p>Utilities for APIs, styling, encoding, learning and calculations.</p>
+            </div>
+
+            <span class="dw-tools-count">
+                @developerTools.Length tools
+            </span>
+        </div>
+
+        <div class="dw-tools-grid">
+            @foreach (var tool in developerTools)
+            {
+                <a href="@tool.Url" class="dw-tool-card">
+                    <div class="dw-tool-card-top">
+                        <span class="dw-tool-icon">
+                            <i class="bi @tool.Icon" aria-hidden="true"></i>
+                        </span>
+                        <span class="dw-tool-category">@tool.Category</span>
+                    </div>
+
+                    <h3>@tool.Title</h3>
+                    <p>@tool.Description</p>
+
+                    <span class="dw-tool-card-link">
+                        Open tool
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </span>
+                </a>
+            }
+        </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="dw-tools-bottom-cta">
+        <div class="dw-tools-cta-icon">
+            <i class="bi bi-code-square" aria-hidden="true"></i>
+        </div>
+
+        <div class="dw-tools-cta-content">
+            <h2>Make your development workflow easier</h2>
+            <p>
+                Choose a tool, get your task done, and get back to building.
+                No unnecessary steps.
+            </p>
+        </div>
+
+        <a href="/html-practice" class="dw-tools-cta-button">
+            Try HTML Practice Lab
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+    </section>
+
+</section>
+</main>
+@section HeadContent {
+    <meta name="description" content="Explore free online developer tools to format JSON, convert data, build API requests, format CSS, encode Base64 and more.">
+    <link rel="canonical" href="@fullUrl">
+
     <meta property="og:title" content="All Developer Tools - DevToolsWorld">
-    <meta property="og:description" content="Explore free online tools like JSON Formatter, Converter, Base64 Encoder, JavaScript Obfuscator and more.">
+    <meta property="og:description" content="Explore free online developer tools for JSON formatting, code conversion, API requests, CSS, Base64 and more.">
     <meta property="og:url" content="@fullUrl">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="@Configuration["AppSettings:BaseUrl"]/images/tools-preview.png">
+    <meta property="og:image" content="@(baseUrl)/images/tools-preview.png">
+
     <script type="application/ld+json">
         {
-          "@@context": "https://schema.org",
-              "@@type": "ItemList",
-          "name": "DevToolsWorld Online Tools",
-          "itemListElement": [
-            {
-                  "@@type": "ListItem",
-              "position": 1,
-                  "url": "@Configuration["AppSettings:BaseUrl"]/json-formatter",
-              "name": "JSON Formatter"
-            },
-            {
-                  "@@type": "ListItem",
-              "position": 2,
-                  "url": "@Configuration["AppSettings:BaseUrl"]/json-comparer",
-              "name": "JSON Comparer"
-            },
-            {
-                  "@@type": "ListItem",
-              "position": 3,
-                  "url": "@Configuration["AppSettings:BaseUrl"]/json-converter",
-              "name": "JSON Converter"
-            },
-            {
-                  "@@type": "ListItem",
-              "position": 4,
-                  "url": "@Configuration["AppSettings:BaseUrl"]/base64-encoder-decoder",
-              "name": "Base64 Encoder Decoder"
-            },
-            {
-                  "@@type": "ListItem",
-              "position": 5,
-                  "url": "@Configuration["AppSettings:BaseUrl"]/javascript-obfuscator",
-              "name": "JavaScript Obfuscator"
-            },
-            {
-                    "@@type": "ListItem",
-                "position": 5,
-                        "url": "@Configuration["AppSettings:BaseUrl"]/api-builder",
-                "name": "JavaScript Obfuscator"
-            }            ,
-            {
-                "@@type": "ListItem",
-            "position": 5,
-                        "url": "@Configuration["AppSettings:BaseUrl"]/zakat-calculator",
-            "name": "JavaScript Obfuscator"
-            } ,
-            {
-                    "@@type": "ListItem",
-                "position": 5,
-                                "url": "@Configuration["AppSettings:BaseUrl"]/box-shadow-generator",
-                "name": "JavaScript Obfuscator"
-            }
-            ,
-            {
-                    "@@type": "ListItem",
-                "position": 5,
-                "url": "@Configuration["AppSettings:BaseUrl"]/css-formatter",
-                "name": "JavaScript Obfuscator"
-            }
-            ,
-            {
-                    "@@type": "ListItem",
-                "position": 5,
-                "url": "@Configuration["AppSettings:BaseUrl"]/json-to-csharp",
-                "name": "JavaScript Obfuscator"
-            }
-            ,
-            {
-                    "@@type": "ListItem",
-                "position": 5,
-                "url": "@Configuration["AppSettings:BaseUrl"]/json-to-typescript",
-                "name": "JavaScript Obfuscator"
-            }
-            ,
-            {
-                    "@@type": "ListItem",
-                "position": 5,
-                "url": "@Configuration["AppSettings:BaseUrl"]/json-to-sql",
-                "name": "JavaScript Obfuscator"
-            }
-            ,
-            {
-                    "@@type": "ListItem",
-                "position": 5,
-                "url": "@Configuration["AppSettings:BaseUrl"]/json-to-xml",
-                "name": "JavaScript Obfuscator"
-            }
-          ]
+            "@@context": "https://schema.org",
+            "@@type": "ItemList",
+            "name": "DevToolsWorld Online Developer Tools",
+            "url": "@fullUrl",
+            "numberOfItems": @allTools.Length,
+            "itemListElement": [
+                @for (var i = 0; i < allTools.Length; i++)
+                {
+                        var tool = allTools[i];
+                        <text>
+                        {
+                            "@@type": "ListItem",
+                            "position": @(i + 1),
+                            "name": "@tool.Title",
+                            "url": "@(baseUrl + tool.Url)"
+                        }@(i < allTools.Length - 1 ? "," : "")
+                        </text>
+                }
+            ]
         }
     </script>
 }

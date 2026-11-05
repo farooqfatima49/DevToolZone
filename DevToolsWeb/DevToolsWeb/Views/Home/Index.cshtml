@@ -1,74 +1,683 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿
+
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+
+@{
+    ViewData["Title"] = "Free Online Developer Tools";
+    var baseUrl = Configuration["AppSettings:BaseUrl"]?.TrimEnd('/');
 }
-<div style="display: block; width: 100%;">
-<section class="hero">
-    <div class="hero-content">
-        <h1>All Your Online Tools in One Place</h1>
-        <p>Fast, Free & Easy-to-use utilities</p>
-        <a href="#tools" class="btn">Explore Tools</a>
-    </div>
-</section>
 
-<!-- TOOLS SECTION -->
-<section id="tools" class="tools">
-    <h2>Our Services</h2>
-
-    <div class="card-grid">
-
-        <!-- JSON Formatter -->
-        <div class="card">
-            <h3>API Request Builder</h3>
-            <p>
-                Generate
-                Fetch, Axios, cURL, C#, Python, PHP, Java and Go code.
-            </p>
-            <a href="/api-builder" class="btn btn-light">Open Tool</a>
-        </div>
-        <div class="card">
-            <h3>JSON Formatter</h3>
-            <p>Format, minify, validate and fix your JSON instantly.</p>
-            <a href="/json-formatter" class="btn btn-light">Open Tool</a>
-        </div>
-
-        <div class="card">
-                <h3>CSS Formatter</h3>
-                <p>Format, beautify, and organize your CSS code online</p>
-            <a href="/css-formatter" class="btn btn-light">Open Tool</a>
-        </div>
-       
-        <!-- JSON Converter -->
-        @* <div class="card">
-            <h3>Json Converter</h3>
-            <p>Convert JSON into C#, TypeScript, SQL and more instantly.</p>
-            <a href="/json-converter" class="btn btn-light">Open Tool</a>
-        </div> *@
-
-        <div class="card">
-            <h3>Base64 Encoder / Decoder</h3>
-            <p> Encode plain text into Base64 or decode Base64 into readable text instantly.</p>
-            <a href="/base64-encoder-decoder" class="btn btn-light">Open Tool</a>
-        </div>
-        <div class="card">
-            <h3>Javascript Obfuscator</h3>
-            <p> Free Online JavaScript Obfuscator Tool | Protect & Encrypt Your Code</p>
-            <a href="/javascript-obfuscator" class="btn btn-light">Open Tool</a>
-        </div>
-
-    </div>
-</section>
-<div class ="explore-tools" style="text-align:center; margin-top:25px; color: #ffffff;">
-    <p>Looking for more tools?</p>
-    <a href="/tools" class="btn btn-primary">Explore All Tools</a>
-</div>
-</div>
 @section HeadContent {
-    @inject Microsoft.Extensions.Configuration.IConfiguration Configuration
-    @model IEnumerable<dynamic>
-    @{
-        var baseUrl = Configuration["AppSettings:BaseUrl"];
+    @if (!string.IsNullOrWhiteSpace(baseUrl))
+    {
+        <link rel="canonical" href="@($"{baseUrl}/")" />
     }
-    <link rel="canonical" href="@baseUrl/" />
+
+    <meta name="description" content="Explore free online developer tools to format JSON and CSS, build API requests, encode Base64 and obfuscate JavaScript. Fast, simple and easy to use." />
+    <meta name="theme-color" content="#ffffff" />
+    @* <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" /> *@
 }
+
+<main class="dw-home">
+
+    <!-- HERO -->
+    <section class="dw-hero" id="home">
+        <div class="dw-hero-glow dw-glow-one"></div>
+        <div class="dw-hero-glow dw-glow-two"></div>
+        <div class="dw-grid-pattern"></div>
+
+        <div class="dw-hero-inner">
+
+            <div class="dw-hero-copy dw-reveal">
+                <div class="dw-eyebrow">
+                    <span class="dw-status-dot"></span>
+                    YOUR EVERYDAY DEVELOPER TOOLKIT
+                </div>
+
+                <h1>
+                    Build faster.<br />
+                    <span class="dw-gradient-text">Debug smarter.</span>
+                </h1>
+
+                <p class="dw-hero-description">
+                    The tools developers need, without the busywork.
+                    Format code, build API requests and simplify everyday
+                    development tasks — all in one place.
+                </p>
+
+                <div class="dw-hero-actions">
+                    <a href="#tools" class="dw-button dw-button-primary">
+                        Explore Developer Tools
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="/tools" class="dw-button dw-button-secondary">
+                        View All Tools
+                    </a>
+                </div>
+
+                <div class="dw-trust-points">
+                    <span><span class="dw-check">✓</span> Free to use</span>
+                    <span><span class="dw-check">✓</span> No sign-up required</span>
+                    <span><span class="dw-check">✓</span> Quick and simple</span>
+                </div>
+            </div>
+
+            <!-- DECORATIVE CODE WORKSPACE -->
+            <div class="dw-hero-visual dw-reveal dw-reveal-delay">
+                <div class="dw-floating-chip dw-chip-top">
+                    <span class="dw-chip-icon dw-chip-purple">{ }</span>
+                    JSON formatted
+                    <span class="dw-chip-success">✓</span>
+                </div>
+
+                <div class="dw-code-window">
+                    <div class="dw-window-header">
+                        <div class="dw-window-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+
+                        <div class="dw-window-tab">
+                            <span class="dw-file-icon">{ }</span>
+                            sample.json
+                        </div>
+
+                        <span class="dw-window-menu">•••</span>
+                    </div>
+
+                    <div class="dw-code-body" aria-label="Illustrative JSON code preview">
+                        <div class="dw-code-line">
+                            <span class="dw-line-number">1</span>
+                            <span><span class="dw-code-brace">{</span></span>
+                        </div>
+                        <div class="dw-code-line">
+                            <span class="dw-line-number">2</span>
+                            <span class="dw-code-indent">
+                                <span class="dw-code-key">"developer"</span><span>:</span>
+                                <span class="dw-code-string">"You"</span><span>,</span>
+                            </span>
+                        </div>
+                        <div class="dw-code-line">
+                            <span class="dw-line-number">3</span>
+                            <span class="dw-code-indent">
+                                <span class="dw-code-key">"workflow"</span><span>:</span>
+                                <span class="dw-code-string">"Efficient"</span><span>,</span>
+                            </span>
+                        </div>
+                        <div class="dw-code-line">
+                            <span class="dw-line-number">4</span>
+                            <span class="dw-code-indent">
+                                <span class="dw-code-key">"bugs"</span><span>:</span>
+                                <span class="dw-code-number">0</span><span>,</span>
+                            </span>
+                        </div>
+                        <div class="dw-code-line">
+                            <span class="dw-line-number">5</span>
+                            <span class="dw-code-indent">
+                                <span class="dw-code-key">"readyToBuild"</span><span>:</span>
+                                <span class="dw-code-boolean">true</span>
+                            </span>
+                        </div>
+                        <div class="dw-code-line">
+                            <span class="dw-line-number">6</span>
+                            <span><span class="dw-code-brace">}</span><span class="dw-cursor"> </span></span>
+                        </div>
+                    </div>
+
+                    <div class="dw-window-footer">
+                        <span><span class="dw-status-dot"></span> Ready to build</span>
+                        <span>JSON · UTF-8</span>
+                    </div>
+                </div>
+
+                <div class="dw-floating-chip dw-chip-bottom">
+                    <span class="dw-chip-icon dw-chip-green">⚡</span>
+                    Less busywork
+                    <span class="dw-chip-success">✓</span>
+                </div>
+            </div>
+        </div>
+
+        <a href="#tools" class="dw-scroll-cue" aria-label="Scroll to developer tools">
+            <span></span>
+        </a>
+    </section>
+
+    <!-- QUICK SEARCH -->
+    <section class="dw-discover dw-reveal" aria-label="Find a developer tool">
+        <div class="dw-discover-heading">
+            <span class="dw-section-kicker">THE RIGHT TOOL, RIGHT NOW</span>
+            <h2>What are you building today?</h2>
+            <p>Find a tool and get straight to work.</p>
+        </div>
+
+        <div class="dw-search-wrap">
+            <span class="dw-search-icon" aria-hidden="true">⌕</span>
+            <input type="search"
+                   id="dwToolSearch"
+                   placeholder="Search JSON, CSS, API, Base64..."
+                   aria-label="Search developer tools"
+                   autocomplete="off" />
+            <kbd>Search</kbd>
+        </div>
+
+        <div class="dw-filter-list" aria-label="Filter tools by category">
+            <button type="button" class="dw-filter active" data-filter="all" aria-pressed="true">All tools</button>
+            <button type="button" class="dw-filter" data-filter="api" aria-pressed="false">API</button>
+            <button type="button" class="dw-filter" data-filter="json" aria-pressed="false">JSON</button>
+            <button type="button" class="dw-filter" data-filter="css" aria-pressed="false">CSS</button>
+            <button type="button" class="dw-filter" data-filter="encoding" aria-pressed="false">Encoding</button>
+            <button type="button" class="dw-filter" data-filter="javascript" aria-pressed="false">JavaScript</button>
+        </div>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="tools" class="dw-tools-section">
+        <div class="dw-section-heading dw-reveal">
+            <div>
+                <span class="dw-section-kicker">BUILT FOR YOUR WORKFLOW</span>
+                <h2>Tools that just <span class="dw-gradient-text">work.</span></h2>
+                <p>Small utilities. Smoother development. More time for great code.</p>
+            </div>
+
+            <a href="/tools" class="dw-text-link">
+                Browse all tools <span aria-hidden="true">→</span>
+            </a>
+        </div>
+
+        <div class="dw-tool-grid" id="dwToolGrid">
+
+            <article class="dw-tool-card dw-reveal"
+                     data-category="api"
+                     data-search="api request builder fetch axios curl c# csharp python php java go http client code generator">
+                <div class="dw-card-top">
+                    <div class="dw-tool-icon dw-icon-purple" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M8 5 2.5 12 8 19M16 5l5.5 7-5.5 7M14 3l-4 18"
+                                  stroke="currentColor" stroke-width="1.8"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="dw-card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="dw-tool-category">API DEVELOPMENT</span>
+                <h3>API Request Builder</h3>
+                <p>Generate Fetch, Axios, cURL, C#, Python, PHP, Java and Go code for your API requests.</p>
+                <a href="/api-builder" class="dw-card-link" aria-label="Open API Request Builder">
+                    Open tool <span aria-hidden="true">→</span>
+                </a>
+            </article>
+
+            <article class="dw-tool-card dw-reveal dw-delay-1"
+                     data-category="json"
+                     data-search="json formatter beautifier minify validate fix parser">
+                <div class="dw-card-top">
+                    <div class="dw-tool-icon dw-icon-blue" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M8 4H6a2 2 0 0 0-2 2v3a3 3 0 0 1-3 3 3 3 0 0 1 3 3v3a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v3a3 3 0 0 0 3 3 3 3 0 0 0-3 3v3a2 2 0 0 1-2 2h-2M10 9l-2 3 2 3M14 9l2 3-2 3"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="dw-card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="dw-tool-category">DATA & FORMATTING</span>
+                <h3>JSON Formatter</h3>
+                <p>Format, minify and validate JSON to make data easier to read, debug and maintain.</p>
+                <a href="/json-formatter" class="dw-card-link" aria-label="Open JSON Formatter">
+                    Open tool <span aria-hidden="true">→</span>
+                </a>
+            </article>
+
+            <article class="dw-tool-card dw-reveal dw-delay-2"
+                     data-category="css"
+                     data-search="css formatter beautifier organize stylesheet minifier">
+                <div class="dw-card-top">
+                    <div class="dw-tool-icon dw-icon-cyan" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="m5 3-2 18 9 2 9-2-2-18H5Z"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linejoin="round" />
+                            <path d="M7 7h10M8 11h8M9 15h6"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <span class="dw-card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="dw-tool-category">FRONTEND DEVELOPMENT</span>
+                <h3>CSS Formatter</h3>
+                <p>Beautify and organize your CSS with cleaner formatting that makes stylesheets easier to maintain.</p>
+                <a href="/css-formatter" class="dw-card-link" aria-label="Open CSS Formatter">
+                    Open tool <span aria-hidden="true">→</span>
+                </a>
+            </article>
+
+            <article class="dw-tool-card dw-reveal"
+                     data-category="encoding"
+                     data-search="base64 encoder decoder encode decode text">
+                <div class="dw-card-top">
+                    <div class="dw-tool-icon dw-icon-green" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <rect x="3" y="4" width="18" height="16" rx="3"
+                                  stroke="currentColor" stroke-width="1.7" />
+                            <path d="M7 9h3M7 12h3M7 15h3M14 9h3M14 12h3M14 15h3"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <span class="dw-card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="dw-tool-category">ENCODING & DECODING</span>
+                <h3>Base64 Encoder / Decoder</h3>
+                <p>Encode text into Base64 or decode Base64 strings back into readable text.</p>
+                <a href="/base64-encoder-decoder" class="dw-card-link" aria-label="Open Base64 Encoder and Decoder">
+                    Open tool <span aria-hidden="true">→</span>
+                </a>
+            </article>
+
+            <article class="dw-tool-card dw-reveal dw-delay-1"
+                     data-category="javascript"
+                     data-search="javascript obfuscator protect encrypt source code obfuscation">
+                <div class="dw-card-top">
+                    <div class="dw-tool-icon dw-icon-orange" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linejoin="round" />
+                            <path d="m9 10-2 2 2 2M15 10l2 2-2 2M13 9l-2 6"
+                                  stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <span class="dw-card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <span class="dw-tool-category">JAVASCRIPT</span>
+                <h3>JavaScript Obfuscator</h3>
+                <p>Make JavaScript source harder to read through obfuscation techniques.</p>
+                <a href="/javascript-obfuscator" class="dw-card-link" aria-label="Open JavaScript Obfuscator">
+                    Open tool <span aria-hidden="true">→</span>
+                </a>
+            </article>
+
+            <!-- Add future tools using the same dw-tool-card structure. -->
+
+        </div>
+
+        <div id="dwNoResults" class="dw-no-results" hidden>
+            <span aria-hidden="true">⌕</span>
+            <h3>No matching tools found</h3>
+            <p>Try another keyword or choose a different category.</p>
+            <button type="button" id="dwResetSearch" class="dw-button dw-button-secondary">
+                Reset search
+            </button>
+        </div>
+
+        <div class="dw-tools-bottom dw-reveal">
+            <span class="dw-bottom-decoration" aria-hidden="true">{ }</span>
+            <div>
+                <h3>Your next useful tool is just a click away.</h3>
+                <p>Explore the full collection of developer utilities.</p>
+            </div>
+            <a href="/tools" class="dw-button dw-button-primary">
+                Explore All Tools <span aria-hidden="true">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- WORKFLOW BENEFITS -->
+    <section class="dw-benefits">
+        <div class="dw-benefits-inner dw-reveal">
+            <div class="dw-benefits-heading">
+                <span class="dw-section-kicker">LESS FRICTION, MORE FLOW</span>
+                <h2>Built around the way <span class="dw-gradient-text">developers work.</span></h2>
+                <p>Useful utilities for everyday tasks, from formatting data to preparing API requests.</p>
+            </div>
+
+            <div class="dw-benefit-grid">
+                <div class="dw-benefit">
+                    <span class="dw-benefit-symbol">01</span>
+                    <h3>Get straight to work</h3>
+                    <p>Open a tool directly and focus on the task in front of you.</p>
+                </div>
+                <div class="dw-benefit">
+                    <span class="dw-benefit-symbol">02</span>
+                    <h3>Keep your workflow simple</h3>
+                    <p>Find common development utilities in one convenient place.</p>
+                </div>
+                <div class="dw-benefit">
+                    <span class="dw-benefit-symbol">03</span>
+                    <h3>Build with confidence</h3>
+                    <p>Use practical tools to make routine development tasks easier.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- DEVELOPER WORKFLOW PANELS -->
+    <section class="dw-workflows">
+        <div class="dw-workflows-inner">
+
+            <div class="dw-panel-heading dw-reveal">
+                <div>
+                    <span class="dw-section-kicker">YOUR DEVELOPMENT WORKFLOW</span>
+                    <h2>One workspace. <span class="dw-gradient-text">Multiple solutions.</span></h2>
+                    <p>Choose your task and get straight to the tools that help you complete it.</p>
+                </div>
+            </div>
+
+            <div class="dw-workflow-grid">
+
+                <article class="dw-workflow-card dw-workflow-api dw-reveal">
+                    <div class="dw-workflow-icon">&lt;/&gt;</div>
+                    <span class="dw-workflow-label">01 / API DEVELOPMENT</span>
+                    <h3>Build and explore APIs</h3>
+                    <p>Prepare API request code for different programming languages and simplify your development workflow.</p>
+
+                    <div class="dw-mini-code">
+                        <span class="dw-mini-comment">// Generate request code</span>
+                        <br />
+                        <span class="dw-mini-purple">const</span> response =
+                        <span class="dw-mini-blue">await fetch</span>(url);
+                    </div>
+
+                    <a href="/api-builder" class="dw-panel-link">
+                        Open API Request Builder <span>→</span>
+                    </a>
+                </article>
+
+                <article class="dw-workflow-card dw-workflow-data dw-reveal dw-delay-1">
+                    <div class="dw-workflow-icon">{ }</div>
+                    <span class="dw-workflow-label">02 / DATA FORMATTING</span>
+                    <h3>Make data readable</h3>
+                    <p>Format, validate and organize JSON data to make debugging and data inspection easier.</p>
+
+                    <div class="dw-mini-code">
+                        <span class="dw-mini-comment">// Your data, organized</span>
+                        <br />
+                        <span class="dw-mini-purple">"status"</span>:
+                        <span class="dw-mini-green">"success"</span>
+                        <br />
+                        <span class="dw-mini-purple">"active"</span>:
+                        <span class="dw-mini-blue">true</span>
+                    </div>
+
+                    <a href="/json-formatter" class="dw-panel-link">
+                        Format JSON <span>→</span>
+                    </a>
+                </article>
+
+                <article class="dw-workflow-card dw-workflow-ui dw-reveal dw-delay-2">
+                    <div class="dw-workflow-icon">#</div>
+                    <span class="dw-workflow-label">03 / FRONTEND DEVELOPMENT</span>
+                    <h3>Keep styles clean</h3>
+                    <p>Beautify CSS and make your stylesheets easier to understand, maintain and troubleshoot.</p>
+
+                    <div class="dw-mini-code">
+                        <span class="dw-mini-purple">.container</span> {
+                        <br />
+                        &nbsp;&nbsp;<span class="dw-mini-blue">display</span>:
+                        <span class="dw-mini-green">flex</span>;
+                        <br />
+                        }
+                    </div>
+
+                    <a href="/css-formatter" class="dw-panel-link">
+                        Format CSS <span>→</span>
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CODE LAB / DEVELOPER WORKSPACE -->
+    <section class="dw-codelab-section">
+        <div class="dw-codelab-inner dw-reveal">
+
+            <div class="dw-codelab-copy">
+                <span class="dw-section-kicker">MADE FOR EVERYDAY CODING</span>
+                <h2>Spend less time on repetitive tasks.</h2>
+                <p>
+                    From preparing HTTP requests to cleaning up data and
+                    protecting JavaScript source code, keep everyday
+                    development utilities within easy reach.
+                </p>
+
+                <ul class="dw-codelab-list">
+                    <li>
+                        <span>✓</span>
+                        Generate request snippets for multiple languages.
+                    </li>
+                    <li>
+                        <span>✓</span>
+                        Clean up JSON and CSS formatting.
+                    </li>
+                    <li>
+                        <span>✓</span>
+                        Encode and decode Base64 text.
+                    </li>
+                    <li>
+                        <span>✓</span>
+                        Obfuscate JavaScript source code.
+                    </li>
+                </ul>
+
+                <a href="/tools" class="dw-button dw-button-primary">
+                    Explore the Toolbox <span>→</span>
+                </a>
+            </div>
+
+            <div class="dw-codelab-preview">
+                <div class="dw-lab-topbar">
+                    <div class="dw-window-dots" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span>developer-workflow.js</span>
+                    <span class="dw-lab-language">JavaScript</span>
+                </div>
+
+                <div class="dw-lab-editor">
+                    <div>
+                        <span class="dw-lab-ln">01</span>
+                        <span class="dw-mini-comment">// A cleaner development workflow</span>
+                    </div>
+                    <div>
+                        <span class="dw-lab-ln">02</span>
+                        <span class="dw-mini-purple">const</span> tools = [
+                    </div>
+                    <div>
+                        <span class="dw-lab-ln">03</span>
+                        &nbsp;&nbsp;<span class="dw-mini-green">"API Builder"</span>,
+                    </div>
+                    <div>
+                        <span class="dw-lab-ln">04</span>
+                        &nbsp;&nbsp;<span class="dw-mini-green">"JSON Formatter"</span>,
+                    </div>
+                    <div>
+                        <span class="dw-lab-ln">05</span>
+                        &nbsp;&nbsp;<span class="dw-mini-green">"CSS Formatter"</span>
+                    </div>
+                    <div>
+                        <span class="dw-lab-ln">06  ];</span>
+                    </div>
+                    <div>
+                        <span class="dw-lab-ln">07</span>
+                    </div>
+                    <div>
+                        <span class="dw-lab-ln">08</span>
+                        <span class="dw-mini-purple">console</span>.<span class="dw-mini-blue">log</span>(
+                    </div>
+                    <div>
+                        <span class="dw-lab-ln">09</span>
+                        &nbsp;&nbsp;<span class="dw-mini-green">"Ready to build!"</span>
+                    </div>
+                    <div>
+                        <span class="dw-lab-ln">10</span> );
+                    </div>
+                </div>
+
+                <div class="dw-lab-status">
+                    <span><i></i> Example code preview</span>
+                    <span>UTF-8</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- QUICK DEVELOPER TIPS -->
+    <section class="dw-tips-section">
+        <div class="dw-tips-inner">
+
+            <div class="dw-panel-heading dw-reveal">
+                <div>
+                    <span class="dw-section-kicker">SMALL TIPS, BETTER WORKFLOWS</span>
+                    <h2>Useful things to remember.</h2>
+                    <p>A few practical reminders for common development tasks.</p>
+                </div>
+            </div>
+
+            <div class="dw-tips-grid">
+
+                <article class="dw-tip-card dw-reveal">
+                    <div class="dw-tip-number">TIP 01</div>
+                    <h3>Validate JSON before debugging</h3>
+                    <p>
+                        Check syntax, quotation marks, commas and bracket
+                        matching before investigating an API response.
+                    </p>
+                    <a href="/json-formatter" class="dw-panel-link">
+                        Check JSON <span>→</span>
+                    </a>
+                </article>
+
+                <article class="dw-tip-card dw-reveal dw-delay-1">
+                    <div class="dw-tip-number">TIP 02</div>
+                    <h3>Keep HTTP requests reproducible</h3>
+                    <p>
+                        Record the method, URL, headers and request body
+                        so that API issues are easier to reproduce.
+                    </p>
+                    <a href="/api-builder" class="dw-panel-link">
+                        Build a request <span>→</span>
+                    </a>
+                </article>
+
+                <article class="dw-tip-card dw-reveal dw-delay-2">
+                    <div class="dw-tip-number">TIP 03</div>
+                    <h3>Remember what Base64 does</h3>
+                    <p>
+                        Base64 changes how data is represented; it does
+                        not encrypt sensitive information.
+                    </p>
+                    <a href="/base64-encoder-decoder" class="dw-panel-link">
+                        Try Base64 <span>→</span>
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="dw-faq-section">
+        <div class="dw-faq-inner">
+
+            <div class="dw-faq-intro dw-reveal">
+                <span class="dw-section-kicker">GOOD TO KNOW</span>
+                <h2>Frequently asked questions</h2>
+                <p>
+                    A few answers to help you get started with DevToolsWorld.
+                </p>
+                <a href="/tools" class="dw-panel-link">
+                    Browse all tools <span>→</span>
+                </a>
+            </div>
+
+            <div class="dw-faq-list dw-reveal">
+
+                <details class="dw-faq-item">
+                    <summary>What is DevToolsWorld?</summary>
+                    <p>
+                        DevToolsWorld is an online collection of utilities
+                        designed to simplify common development tasks,
+                        including formatting code, preparing API requests,
+                        encoding text and obfuscating JavaScript.
+                    </p>
+                </details>
+
+                <details class="dw-faq-item">
+                    <summary>Do I need to create an account?</summary>
+                    <p>
+                        The homepage provides direct access to the listed
+                        tools without requiring a separate account to browse
+                        the collection. Individual tool functionality may
+                        depend on how that tool is implemented.
+                    </p>
+                </details>
+
+                <details class="dw-faq-item">
+                    <summary>Which developer tools are available?</summary>
+                    <p>
+                        Current homepage tools include an API Request Builder,
+                        JSON Formatter, CSS Formatter, Base64 Encoder /
+                        Decoder and JavaScript Obfuscator.
+                    </p>
+                </details>
+
+                <details class="dw-faq-item">
+                    <summary>Is Base64 a secure way to protect data?</summary>
+                    <p>
+                        No. Base64 is an encoding format, not encryption.
+                        Do not use it alone to protect passwords, secrets
+                        or confidential information.
+                    </p>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FINAL CALL TO ACTION -->
+    <section class="dw-final-cta">
+        <div class="dw-final-cta-inner dw-reveal">
+            <div class="dw-cta-decoration" aria-hidden="true">&lt;/&gt;</div>
+            <span class="dw-section-kicker">YOUR NEXT TASK STARTS HERE</span>
+            <h2>Ready to get back to building?</h2>
+            <p>
+                Find the right utility for your next coding task
+                and keep your workflow moving.
+            </p>
+            <a href="/tools" class="dw-button dw-button-primary">
+                Explore All Developer Tools <span>→</span>
+            </a>
+        </div>
+    </section>
+    <div class="dw-bottom-ad" aria-label="Advertisement">
+        
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-format="fluid"
+             data-ad-layout-key="-f9+5v+4m-d8+7b"
+             data-ad-client="ca-pub-4544931779806917"
+             data-ad-slot="6114483133"></ins>
+        <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
+    
+
+</main>
+
+@section Scripts {
+    <script src="~/js/home.js" asp-append-version="true" defer></script>
+}
+
+
+
 
 

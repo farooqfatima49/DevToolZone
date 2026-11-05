@@ -16,101 +16,171 @@
 
     new { Question = "Is my JSON data secure when using this tool?", Answer = "Yes, all processing is done in your browser. Your JSON data is not uploaded or stored on any server, ensuring complete privacy and security." }
     };
+    var header = new
+    {
+        Title = "Free Online JSON Comparer",
+        Description = "Compare two JSON objects online, identify differences, and debug API responses with ease."
+
+    };
 }
 
-<div >
-    <div class="glass-card">
+<main class="json-tool-page">
+    <partial name="~/Views/Shared/PartialViews/_header.cshtml" model="header" />
+       <section class="json-workspace" aria-label="JSON comparison workspace">
+            <div class="json-editor-card">
+                <div class="json-editor-heading">
+                    <div>
+                        <h2><i class="fa-solid fa-file-code"></i> First JSON</h2>
+                        <p>Paste your original JSON or upload a file.</p>
+                    </div>
 
-        <!-- Header -->
-        <h1>Free Online JSON Comparer – Highlight Differences</h1>
-        <p class="subtitle">
-            Compare two JSON objects online. Highlight differences and validate JSON.
-        </p>
-        <div class="text-end">
-            
-        </div>
-        <div class="editor-wrapper">
-            <div class="editor-card">
-                <div class="editor-box">
-                    <label>First JSON</label>
+                    <span class="json-panel-label">INPUT A</span>
+                </div>
+                <div class="json-editor-surface">
                     <div id="editor1" class="editor"></div>
-                    <div class="button-group">
-                        <span>
-                            <label class="btn btn-primary btn-sm" title="Upload JSON File">
-                                <i class="fa-solid fa-upload"></i>
-                                <input type="file" id="jsonFileInput1" hidden accept=".json">
-                            </label>
-                        </span>
-                    </div>
-                   
                 </div>
-            </div>
-            <div class="editor-card">
-                <div class="editor-box">
-                    <label>Second JSON</label>
+                <div class="json-action-bar json-output-actions"
+                     aria-label="Output JSON actions">
+                    <label class="btn btn-primary btn-sm json-comparer-upload"
+                           title="Upload first JSON file"
+                           for="jsonFileInput1">
+                        <i class="fa-solid fa-upload" aria-hidden="true"></i>
+                        Upload JSON
+                        <input type="file"
+                               id="jsonFileInput1"
+                               hidden
+                               accept=".json,application/json" />
+                    </label>
+                 </div>               
+             </div>
+            <div class="json-editor-card">
+                <div class="json-editor-heading">
+                    <div>
+                        <h2><i class="fa-solid fa-file-circle-check"></i> Second JSON</h2>
+                        <p>Upload or enter the JSON you want to compare.</p>
+                    </div>
+
+                    <span class="json-panel-label json-output-label">INPUT B</span>
+                </div>
+                <div class="json-editor-surface">
                     <div id="editor2" class="editor"></div>
-                    <div class="button-group">
-                    <span>
-                        <label class="btn btn-primary btn-sm" title="Upload JSON File">
-                            <i class="fa-solid fa-upload"></i>
-                            <input type="file" id="jsonFileInput2" hidden accept=".json">
-                        </label>
-                    </span>
-                        <button onclick="compareJson()" class="btn btn-light btn-sm" id="btnCompare" title="Compare" disabled><i class="fa-solid fa-code-compare"></i></button>
-                        <button onclick="clearEditors()" class="btn btn-danger btn-sm" id="btnClear" title="Clear" disabled><i class="fa-solid fa-broom"></i></button>
-                    </div>
                 </div>
-            </div>
+                <div class="json-action-bar json-output-actions"
+                     aria-label="Output JSON actions">
+                    <label class="btn btn-primary btn-sm json-comparer-upload"
+                           title="Upload second JSON file"
+                           for="jsonFileInput2">
+                        <i class="fa-solid fa-upload" aria-hidden="true"></i>
+                        Upload JSON
+                        <input type="file"
+                               id="jsonFileInput2"
+                               hidden
+                               accept=".json,application/json" />
+                    </label>
 
-        </div>
-       
+                    <div class="tool-card__action-spacer"></div>
+
+                    <button type="button"
+                            onclick="compareJson()"
+                            class="btn btn-primary btn-sm"
+                            id="btnCompare"
+                            title="Compare JSON"
+                            disabled>
+                        <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+                        Compare JSONs
+                    </button>
+
+                    <button type="button"
+                            onclick="clearEditors()"
+                            class="btn btn-danger btn-sm"
+                            id="btnClear"
+                            title="Clear editors"
+                            disabled>
+                        <i class="fa-solid fa-broom" aria-hidden="true"></i>
+                        Clear
+                    </button>
+                 </div>
+                
+             </div>
+
+        
+        </section>
+
+
         <p id="comparermessage" class="message" role="status" aria-live="polite"></p>
-        <section class="seo-content">
-
+    <section class="json-seo-card">
+        <div class="json-section-heading">
+            <span class="json-section-icon"><i class="fa-solid fa-book-open"></i></span>
+            <div>
+                <h2>About JSON Comparer</h2>
+                <p>Compare JSON data and identify changes more efficiently.</p>
+            </div>
+        </div>
              <!-- Features Section -->
-            <h2>Features of Our JSON Diff Tool</h2>
-            <ul>
-                <li>Compare <strong>JSON objects</strong> line by line and highlight differences automatically.</li>
-                <li>Supports large JSON files with proper formatting and validation.</li>
-                <li>Free, secure, and easy to use online — no installation required.</li>
-                <li>Copy or export the highlighted JSON differences for debugging.</li>
-            </ul>
+        <h2>Features of Our JSON Diff Tool</h2>
+        <ul>
+            <li>Compare JSON objects and highlight differences automatically.</li>
+            <li>Inspect changes between API responses and configuration files.</li>
+            <li>Use the tool online without installing additional software.</li>
+            <li>Review highlighted differences directly in the editors.</li>
+        </ul>
 
             <!-- Benefits Section -->
-            <h2>Why Use a JSON Comparer?</h2>
-            <ol>
-                <li>Ensure <strong>data consistency</strong> across APIs and systems.</li>
-                <li>Debug JSON responses quickly and efficiently.</li>
-                <li>Save time by automatically highlighting mismatches.</li>
-                <li>Improve the quality of JSON code for web projects and applications.</li>
-            </ol>
+        <h2>Why Use a JSON Comparer?</h2>
 
-            <!-- Instructions Section -->
-            <h2>How to Use the JSON Comparer Tool</h2>
-            <p>
-                1. Paste your first JSON object in the left editor.<br>
-                2. Paste your second JSON object in the right editor.<br>
-                3. Click <strong>Compare JSONs</strong> to see differences highlighted in both editors.<br>
-                4. Click <strong>Clear Editors</strong> to reset and compare new JSON objects.
-            </p>
+        <ol>
+            <li>Ensure data consistency across APIs and systems.</li>
+            <li>Debug JSON responses more efficiently.</li>
+            <li>Identify mismatches without manually checking every property.</li>
+            <li>Review configuration changes during development and testing.</li>
+        </ol>
 
-            <!-- Who Can Benefit Section -->
-            <h2>Who Can Benefit From This Tool?</h2>
-            <ul>
-                <li>Web developers debugging API responses</li>
-                <li>Data engineers comparing JSON datasets</li>
-                <li>Software testers validating configurations</li>
-                <li>Students learning JSON structure and syntax</li>
-            </ul>
+        <h2>How to Use the JSON Comparer Tool</h2>
+
+        <ol>
+            <li>Paste your first JSON object in the first editor.</li>
+            <li>Paste your second JSON object in the second editor.</li>
+            <li>Click <strong>Compare JSONs</strong> to compare the content.</li>
+            <li>Review the differences highlighted by the comparison tool.</li>
+            <li>Click <strong>Clear</strong> to start another comparison.</li>
+        </ol>
+
+        <h2>Who Can Benefit From This Tool?</h2>
+
+        <ul>
+            <li>Web developers debugging API responses.</li>
+            <li>Data engineers comparing JSON datasets.</li>
+            <li>Software testers validating configurations.</li>
+            <li>Students learning JSON structure and syntax.</li>
+        </ul>
             <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
-           
-            <p>Check out our <a href="/base64-encoder-decoder">Base64 Encoder / Decoder</a> or <a href="/json-converter">JSON Converter</a> for easy conversions.</p>
+        <div class="json-related-tools">
+            <h2>Explore Related Tools</h2>
+
+            <p>Explore more free tools for working with data:</p>
+
+            <a href="/base64-encoder-decoder">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                Base64 Encoder / Decoder
+                <i class="fa-solid fa-arrow-up-right-from-square"
+                   aria-hidden="true"></i>
+            </a>
+
+            <a href="/json-converter">
+                <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                JSON Converter
+                <i class="fa-solid fa-arrow-up-right-from-square"
+                   aria-hidden="true"></i>
+            </a>
+        </div>
 
         </section>
-    </div>
-</div>
+   
+</main>
 <script src="~/js/json-comparer.js"></script>
-
+<link rel="stylesheet"
+      href="~/css/json-formatter.css"
+      asp-append-version="true" />
 @section HeadContent {
     <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs"
              view-data='new ViewDataDictionary(ViewData)

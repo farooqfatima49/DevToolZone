@@ -14,82 +14,225 @@
 
     new { Question = "Can I encode files using Base64?", Answer = "Yes. You can upload a file using the upload button, and the tool will convert its content into Base64 format." }
 };
+    var header = new
+    {
+        Title = "Free Online Base64 Encoder & Decoder",
+        Description = "Encode text into Base64 or decode Base64 strings instantly. A simple, browser-based utility for developers."
+
+    };
 }
-<div>
-    <div class="glass-card">
-        <h1>Free Online Base64 Encoder & Decoder</h1>
-        <p class="subtitle">
-            Encode text to Base64 or decode Base64 strings instantly. Fast, secure, and works entirely in your browser.
+<div class="dw-content-with-left-ad">
 
-        </p>
-        <div class="editor-wrapper">
-            <div class="editor-card">
-                <div class="editor-box">
-                    <textarea id="inputText" placeholder="Enter text or Base64 string here..."></textarea>
-                    <div class="button-group" aria-label="Encoder tool actions">
-                        <span >
-                            <label class="btn btn-primary btn-sm" title="Upload File">
-                                <i class="fa-solid fa-upload"></i>
-                                <input type="file" id="encoderInput" hidden accept=".txt,.base64,.json">
-                            </label>
-                        </span>
-                        <button onclick="encodeBase64()" class="btn btn-light" id="btnEncode" disabled>Encode</button>
-                        <button onclick="decodeBase64()" class="btn btn-light" id="btnDecode" disabled>Decode</button>
-                        @* <button onclick="clearFields(0)" class="btn btn-danger btn-sm" id="btnClear" title="Clear" disabled><i class="fa-solid fa-broom"></i></button>
- *@
-                    </div>
-                    
-                    
+    <!-- LEFT SIDEBAR AD -->
+    <aside class="dw-left-ad-sidebar" aria-label="Advertisement">
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4544931779806917"
+                crossorigin="anonymous"></script>
+        <!-- devAd1 -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-4544931779806917"
+             data-ad-slot="2879699720"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </aside>
+ <main class="json-tool-page">
+    <partial name="~/Views/Shared/PartialViews/_header.cshtml" model="header" />
+    <section class="json-workspace" aria-label="Base64 encoder and decoder workspace">
+
+        <!-- Input Panel -->
+        <div class="json-editor-card">
+            <div class="json-editor-heading">
+                <div>
+                    <h2>Input Text</h2>
+                    <p>Enter text or paste a Base64 string to process.</p>
                 </div>
+
+                <span class="json-panel-label">INPUT</span>
             </div>
-            <div class="editor-card">
-                <div class="editor-box">
-                   <textarea id="outputText" placeholder="Result will appear here..."></textarea>
-                    <div class="button-group" aria-label="JSON tool actions">
-                        <button onclick="copy()" class="btn btn-copy " id="btnCopy" title="Copy" disabled> <i class="fa-solid fa-copy"></i></button>
 
-                        <div class="download-dropdown">
-                            <button class="download-btn btn btn-success btn-sm" id="btnDownload" title="Download" disabled><i class="fa-solid fa-download"></i></button>
-                            <div class="download-menu">
-                                <button onclick="download('txt')">TXT</button>                                
-                            </div>
-                        </div>
-                        <button onclick="clearFields(1)" class="btn btn-danger btn-sm" id="btnOutputClear" title="Clear" disabled> <i class="fa-solid fa-broom"></i></button>
-                    </div>
-                </div>
+            <div class="json-editor-surface">
+                <textarea id="inputText"
+                          class="base64-textarea"
+                          placeholder="Enter text or Base64 string here..."
+                          aria-label="Input text or Base64 string"></textarea>
+            </div>
+
+            <div class="json-action-bar">
+                <label class="json-comparer-upload" title="Upload a supported file">
+                    <i class="fa-solid fa-upload" aria-hidden="true"></i>
+                    <span>Upload File</span>
+                    <input type="file"
+                           id="encoderInput"
+                           accept=".txt,.base64,.json"
+                           hidden />
+                </label>
+
+                <div class="tool-card__action-spacer"></div>
+
+                <button type="button"
+                        onclick="encodeBase64()"
+                        class="btn btn-primary btn-sm"
+                        id="btnEncode"
+                        disabled>
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                    Encode
+                </button>
+
+                <button type="button"
+                        onclick="decodeBase64()"
+                        class="btn btn-light btn-sm"
+                        id="btnDecode"
+                        disabled>
+                    <i class="fa-solid fa-lock-open" aria-hidden="true"></i>
+                    Decode
+                </button>
             </div>
         </div>
-        <p id="encodermessage" class="message" role="status" aria-live="polite"></p>
-        <section class="seo-content">
 
-            <h2>What is Base64 Encoding?</h2>
+        <!-- Output Panel -->
+        <div class="json-editor-card">
+            <div class="json-editor-heading">
+                <div>
+                    <h2>Output Result</h2>
+                    <p>Your encoded or decoded result will appear here.</p>
+                </div>
+
+                <span class="json-panel-label json-output-label">OUTPUT</span>
+            </div>
+
+            <div class="json-editor-surface">
+                <textarea id="outputText"
+                          class="base64-textarea"
+                          placeholder="Result will appear here..."
+                          aria-label="Encoded or decoded output"></textarea>
+            </div>
+
+            <div class="json-action-bar json-output-actions">
+                <button type="button"
+                        onclick="copy()"
+                        class="btn btn-copy btn-sm"
+                        id="btnCopy"
+                        title="Copy output"
+                        disabled>
+                    <i class="fa-solid fa-copy" aria-hidden="true"></i>
+                    Copy
+                </button>
+
+                <div class="tool-card__action-spacer"></div>
+
+                <div class="download-dropdown">
+                    <button type="button"
+                            class="download-btn btn btn-success btn-sm"
+                            id="btnDownload"
+                            title="Download output"
+                            disabled>
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                        Download
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="download-menu">
+                        <button type="button" onclick="download('txt')">TXT</button>
+                    </div>
+                </div>
+
+                <button type="button"
+                        onclick="clearFields(1)"
+                        class="btn btn-danger btn-sm"
+                        id="btnOutputClear"
+                        title="Clear output"
+                        disabled>
+                    <i class="fa-solid fa-broom" aria-hidden="true"></i>
+                    Clear
+                </button>
+            </div>
+        </div>
+    </section> 
+    <p id="encodermessage" class="message" role="status" aria-live="polite"></p>
+    <section class="json-seo-card">
+
+        <div class="json-section-heading">
+            <div class="json-section-icon">
+                <i class="bi bi-lock" aria-hidden="true"></i>
+            </div>
+
+            <div>
+                <h2>About the Base64 Encoder &amp; Decoder</h2>
+                <p>
+                    Convert text to Base64 and decode Base64 strings with a
+                    straightforward online developer tool.
+                </p>
+            </div>
+        </div>
+
+        <h3>What is Base64 encoding?</h3>
+
+        <p>
+            Base64 is a method of representing binary data using a set of
+            ASCII characters. It is often used when data needs to be represented
+            as text, such as in APIs, email attachments, and data URLs.
+        </p>
+
+        <h3>How to use the Base64 Encoder and Decoder</h3>
+
+        <ol>
+            <li>Enter your text or Base64 string in the input box.</li>
+            <li>Click <strong>Encode</strong> to convert the input to Base64.</li>
+            <li>Click <strong>Decode</strong> to convert Base64 back to its original representation.</li>
+            <li>Copy the result or download it as a TXT file.</li>
+        </ol>
+
+        <h3>Common uses of Base64</h3>
+
+        <ul>
+            <li>Representing binary data in text-based formats.</li>
+            <li>Transmitting data through APIs and web applications.</li>
+            <li>Encoding email attachments.</li>
+            <li>Embedding supported data in HTML and CSS.</li>
+        </ul>
+
+        <h3>Is Base64 secure?</h3>
+
+        <p>
+            Base64 is an encoding format, not a security mechanism. It does
+            not encrypt or password-protect your data. Use appropriate
+            encryption and secure transport when protecting sensitive information.
+        </p>
+
+        <!-- FAQs -->
+        <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
+
+        <!-- Related Tools -->
+        <div class="json-related-tools">
+            <h3>Related Developer Tools</h3>
 
             <p>
-                Base64 encoding converts binary or text data into a readable ASCII string format.
-                It is widely used in web development for encoding data in URLs, APIs, and email attachments.
+                Explore other tools to simplify your development workflow.
             </p>
 
-            <h2>How to Use the Base64 Encoder Decoder</h2>
+            <div class="json-related-tools">
+                <a href="/json-formatter">
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    JSON Formatter
+                </a>
 
-            <ol>
-                <li>Paste your text or Base64 string in the input box.</li>
-                <li>Click <strong>Encode</strong> to convert text into Base64.</li>
-                <li>Click <strong>Decode</strong> to convert Base64 back to readable text.</li>
-                <li>Copy the result using the copy button.</li>
-            </ol>
+                <a href="/json-to-csharp">
+                    <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                    JSON to C# Converter
+                </a>
 
-            <h2>Common Uses of Base64</h2>
-            <ul>
-                <li>Encoding API credentials</li>
-                <li>Email attachments</li>
-                <li>Embedding images in HTML or CSS</li>
-                <li>Secure data transfer</li>
-            </ul>
-            <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
-            <p>Check out our <a href="/json-formatter">JSON Formatter</a> or <a href="/json-to-csharp">JSON to C# Converter</a> for easy formatting.</p>
-
-        </section>
-    </div>
+                <a href="/json-comparer">
+                    <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+                    JSON Comparer
+                </a>
+            </div>
+        </div>
+    </section>
+    
+</main>
 </div>
 <script src="~/js/base64encoder.js"></script>
 @section HeadContent {
