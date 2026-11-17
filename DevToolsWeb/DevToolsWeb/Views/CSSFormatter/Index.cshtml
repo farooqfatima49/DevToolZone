@@ -8,7 +8,7 @@
         },
         new {
             Question = "What does the Auto Prefix feature do?",
-            Answer = "Auto Prefix automatically adds vendor prefixes like -webkit-, -moz-, and -ms- to CSS properties so your styles work across different browsers."
+            Answer = "Auto Prefix inserts -webkit-, -moz- or -ms- copies of a fixed set of properties (transform, transition, animation, box-shadow, backdrop-filter, user-select, appearance and the main flexbox properties) before the unprefixed declaration. The table on this page lists exactly which prefixes each property gets. Modern browsers rarely need most of them, so check your target browsers."
         },
         new {
             Question = "Is this CSS tool free to use?",
@@ -271,6 +271,56 @@
             <li>Work in a Monaco Editor interface with CSS syntax highlighting.</li>
             <li>Process your code directly in the browser.</li>
         </ul>
+
+        <h3>Before and after</h3>
+        <p>Minified CSS copied from a production site is hard to read:</p>
+        <pre class="json-code-example"><code>.card{display:flex;gap:12px;padding:16px}.card:hover{transform:translateY(-2px);box-shadow:0 4px 12px #00000026}</code></pre>
+        <p><strong>Format</strong> puts each rule and declaration on its own line:</p>
+        <pre class="json-code-example"><code>.card {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px #00000026;
+}</code></pre>
+
+        <h3>What Auto Prefix adds</h3>
+        <p>
+            Auto Prefix inserts vendor-prefixed copies before these properties:
+        </p>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>Property</th><th>Prefixes added</th></tr></thead>
+                <tbody>
+                    <tr><td><code>transform</code></td><td><code>-webkit-</code>, <code>-ms-</code></td></tr>
+                    <tr><td><code>transition</code>, <code>animation</code>, <code>box-shadow</code>, <code>backdrop-filter</code></td><td><code>-webkit-</code></td></tr>
+                    <tr><td><code>user-select</code></td><td><code>-webkit-</code>, <code>-moz-</code>, <code>-ms-</code></td></tr>
+                    <tr><td><code>flex</code>, <code>flex-direction</code>, <code>justify-content</code>, <code>align-items</code></td><td><code>-webkit-</code>, <code>-ms-</code></td></tr>
+                    <tr><td><code>appearance</code></td><td><code>-webkit-</code>, <code>-moz-</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            It works one line at a time, so select <strong>Format</strong> first if your
+            CSS is minified. Declarations that are already prefixed are left
+            unchanged.
+        </p>
+
+        <h3>Do you still need vendor prefixes?</h3>
+        <p>
+            For most modern projects, fewer than you might think. Current versions of
+            Chrome, Edge, Firefox and Safari support <code>transform</code>,
+            <code>transition</code>, <code>animation</code>, <code>box-shadow</code>
+            and flexbox without prefixes. Prefixes still matter for
+            <code>backdrop-filter</code> and <code>user-select</code> in some Safari
+            versions, and for older browsers that your project may still support. If
+            you have a build pipeline, a tool such as Autoprefixer driven by your
+            project's browser list is the most precise option. This tool is for
+            quick, one-off stylesheets.
+        </p>
 
         <h3>Why format CSS?</h3>
 

@@ -310,6 +310,7 @@
         padding: 14px 15px;
         line-height: 1.65;
         resize: vertical;
+        height: 140px;
     }
 
         .dw-contact-page input::placeholder,
@@ -740,6 +741,21 @@
             submitButton.classList.add("is-loading");
             buttonText.textContent = "Sending...";
             responseBox.replaceChildren();
+            form.querySelectorAll("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
+
+            // Fallback text when the server doesn't send a JSON message (e.g. proxy or gateway errors).
+            const fallbackByStatus = {
+                400: "Some fields are not valid. Please check the form and try again.",
+                413: "Your message is too large. Please shorten it and try again.",
+                429: "You're sending messages too quickly. Please wait a minute and try again.",
+                500: "Something went wrong on our side. Please try again later.",
+                502: "Our server is temporarily unavailable. Please try again in a few minutes.",
+                503: "Our email service is temporarily unavailable. Please try again in a few minutes.",
+                504: "The server took too long to respond. Please try again."
+            };
+
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 30000);
 
             try {
                 const response = await fetch("/contact/send", {
@@ -748,35 +764,51 @@
                         "Content-Type": "application/json",
                         "Accept": "application/json"
                     },
-                    body: JSON.stringify(data)
+                    body: JSON.stringify(data),
+                    signal: controller.signal
                 });
 
                 let result = null;
-
                 try {
                     result = await response.json();
                 } catch {
-                    // Handle responses that don't contain JSON.
+                    // Response had no JSON body.
                 }
 
-                if (response.ok) {
+                if (response.ok && result?.success !== false) {
                     showMessage(
                         result?.message || "Your message has been sent successfully.",
                         "success"
                     );
                     form.reset();
                 } else {
-                    showMessage(
-                        result?.message || "We couldn't send your message. Please try again.",
-                        "error"
-                    );
+                    // Highlight fields the server rejected.
+                    if (result?.errors) {
+                        Object.keys(result.errors).forEach(key => {
+                            const field = document.getElementById(key);
+                            if (field) field.setAttribute("aria-invalid", "true");
+                        });
+                    }
+
+                    let message = result?.message
+                        || fallbackByStatus[response.status]
+                        || `We couldn't send your message (error ${response.status}). Please try again.`;
+
+                    if (result?.code) message += ` (Ref: ${result.code})`;
+                    if (result?.detail) console.error("Contact form error detail:", result.detail);
+
+                    showMessage(message, "error");
                 }
-            } catch {
+            } catch (err) {
                 showMessage(
-                    "Unable to reach the server. Please check your connection and try again.",
+                    err?.name === "AbortError"
+                        ? "The request timed out. Please try again."
+                        : "Unable to reach the server. Please check your connection and try again.",
                     "error"
                 );
             } finally {
+                clearTimeout(timer);
+                responseBox.focus();
                 submitButton.disabled = false;
                 submitButton.classList.remove("is-loading");
                 buttonText.textContent = "Send Message";

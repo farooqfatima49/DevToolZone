@@ -1,23 +1,23 @@
-﻿@{
-    ViewData["Title"] = "Free Online JavaScript Obfuscator Tool | Protect & Encrypt Your Code";
+@{
+    ViewData["Title"] = "Free Online JavaScript Obfuscator & Minifier";
     var faqs = new List<dynamic>
 {
-    new { Question = "What is a JavaScript obfuscator?", Answer = "A JavaScript obfuscator is a tool that converts readable JavaScript code into a complex and unreadable format to protect it from reverse engineering and misuse." },
+    new { Question = "How does this JavaScript obfuscator work?", Answer = "It encodes your whole script as a Base64 string and wraps it in eval(atob(\"...\")). When the browser runs the output, atob decodes the string and eval executes the original code. The code still works the same, but it can no longer be read directly in the file or in view-source." },
 
-    new { Question = "Does obfuscated JavaScript still work?", Answer = "Yes, obfuscated JavaScript functions exactly the same as the original code. Only its readability is reduced for humans." },
+    new { Question = "Can the obfuscated code be reversed?", Answer = "Yes, easily. Anyone who recognizes the eval(atob(...)) pattern can decode the Base64 string and recover your original source exactly. This tool discourages casual copying; it doesn't protect intellectual property. For stronger protection, use a dedicated obfuscator that renames variables, flattens control flow and encrypts strings, and keep sensitive logic on the server." },
 
-    new { Question = "Will obfuscation affect website performance?", Answer = "No, obfuscation does not significantly affect performance. The code runs the same way in the browser, but it may slightly increase file size depending on the level of obfuscation." },
+    new { Question = "Does obfuscated JavaScript still work?", Answer = "In most cases, yes. Two situations need care: Content Security Policies that don't allow 'unsafe-eval' will block the obfuscated script, and the code runs through eval, which may behave differently in strict-mode modules. Always test the output in your application." },
 
-    new { Question = "Is this JavaScript obfuscator free?", Answer = "Yes, this tool is completely free to use online with no installation or signup required." },
+    new { Question = "What is the difference between minification and obfuscation?", Answer = "Minification removes whitespace and line breaks to make files smaller and faster to download. Obfuscation hides how code works. They're often combined, but they solve different problems. Base64-based obfuscation actually makes files about 33% larger." },
 
-    new { Question = "What is the difference between minification and obfuscation?", Answer = "Minification reduces file size by removing spaces and unnecessary characters, while obfuscation transforms the code into an unreadable format for security purposes." },
+    new { Question = "Is the minifier safe for all code?", Answer = "No. The built-in minifier collapses whitespace with simple text rules. It doesn't parse JavaScript, so code with // line comments, code that relies on automatic semicolon insertion, or strings and template literals containing multiple spaces can be changed or broken. For production builds, use a parser-based minifier such as Terser or esbuild." },
 
-    new { Question = "Can obfuscated JavaScript be reversed?", Answer = "Obfuscation makes code difficult to understand, but it is not 100% secure. However, it significantly increases the effort required to reverse engineer the code." }
+    new { Question = "Is my code sent to a server?", Answer = "No. Obfuscation and minification run in your browser, and your code isn't uploaded to DevToolsWorld servers." }
 };
     var header = new
     {
         Title = "Free Online JavaScript Obfuscator",
-        Description = "Obfuscate JavaScript instantly to make your code harder to understand. Minify, copy, and download your code with this free browser-based developer tool."
+        Description = "Hide JavaScript from casual inspection by wrapping it in an encoded eval loader, or quickly collapse whitespace. Runs in your browser."
 
     };
 }
@@ -141,64 +141,77 @@
             <div>
                 <h2>About the JavaScript Obfuscator</h2>
                 <p>
-                    Transform readable JavaScript into code that is more difficult
-                    to understand, while retaining its intended functionality.
+                    Hide the source of a script from casual inspection, and learn
+                    what this kind of obfuscation can and can't do.
                 </p>
             </div>
         </div>
 
-        <h3>Features of Our JavaScript Obfuscator Tool</h3>
-
-        <ul>
-            <li>Obfuscate JavaScript code to discourage casual inspection and copying.</li>
-            <li>Minify JavaScript to remove unnecessary whitespace and characters.</li>
-            <li>Process code directly in your browser, subject to the implementation of the tool.</li>
-            <li>Copy or download the transformed JavaScript code.</li>
-            <li>Use the tool for free without creating an account.</li>
-        </ul>
-
-        <h3>Why Use a JavaScript Obfuscator?</h3>
-
+        <h3>How it works</h3>
         <p>
-            JavaScript code delivered to a browser can be inspected by users.
-            Obfuscation makes source code harder to read and understand, which
-            can discourage casual copying and reverse engineering.
+            The <strong>Obfuscate</strong> button encodes your whole script as
+            UTF-8 Base64 and wraps it in a small loader that decodes and runs it. For
+            example, this input:
+        </p>
+        <pre class="json-code-example"><code>alert("Hi")</code></pre>
+        <p>becomes:</p>
+        <pre class="json-code-example"><code>eval(decodeURIComponent(escape(atob("YWxlcnQoIkhpIik="))))</code></pre>
+        <p>
+            When the browser runs this, <code>atob</code> decodes the Base64 text,
+            <code>decodeURIComponent(escape(...))</code> restores any non-English
+            characters, and <code>eval</code> runs the original code. Someone opening
+            the file sees an encoded string instead of readable logic.
         </p>
 
+        <h3>What it protects against, and what it doesn't</h3>
         <ul>
-            <li>Make frontend implementation details less readable.</li>
-            <li>Increase the effort required to understand client-side code.</li>
-            <li>Combine obfuscation with minification when appropriate.</li>
-            <li>Prepare JavaScript files for deployment after testing the output.</li>
+            <li><strong>It helps with:</strong> casual copy-and-paste of a script from view-source, and making a snippet less obvious at a glance.</li>
+            <li><strong>It doesn't help with:</strong> anyone who wants your code. Decoding the Base64 string recovers the original source exactly. Pasting it into the <a href="/base64-encoder-decoder">Base64 decoder</a> is enough.</li>
+            <li><strong>It never makes secrets safe:</strong> API keys, passwords and private business rules in front-end JavaScript can always be extracted. Keep them on your server.</li>
         </ul>
 
-        <h3>How to Use the JavaScript Obfuscator</h3>
+        <h3>Things to check before deploying obfuscated code</h3>
+        <ul>
+            <li>
+                <strong>Content Security Policy:</strong> if your site sends a CSP header
+                without <code>'unsafe-eval'</code>, the browser blocks the obfuscated
+                script. Many security scanners also flag <code>eval</code> usage.
+            </li>
+            <li>
+                <strong>File size:</strong> Base64 adds about 33% to the file size, so
+                minify first if size matters.
+            </li>
+            <li>
+                <strong>Debugging:</strong> stack traces point into
+                <code>eval</code> code, which makes production errors harder to trace.
+                Keep the original source and deploy the obfuscated copy.
+            </li>
+        </ul>
 
+        <h3>About the Minify button</h3>
+        <p>
+            <strong>Minify</strong> collapses runs of whitespace and removes spaces
+            around <code>{ } ; , :</code>. It's useful for quickly compacting short,
+            simple snippets. Because it works on plain text rather than parsing
+            JavaScript, it can break code that:
+        </p>
+        <ul>
+            <li>uses <code>//</code> line comments, because everything after the first one ends up on the same line and is commented out;</li>
+            <li>relies on automatic semicolon insertion (statements without <code>;</code> at the end of a line);</li>
+            <li>contains strings or template literals where spacing matters.</li>
+        </ul>
+        <p>
+            For production bundles, use a parser-based minifier such as Terser or
+            esbuild, which also shortens variable names safely.
+        </p>
+
+        <h3>How to use the tool</h3>
         <ol>
-            <li>Paste your JavaScript source code into the input editor.</li>
-            <li>Click <strong>Obfuscate</strong> to transform your code.</li>
-            <li>Alternatively, click <strong>Minify</strong> to reduce unnecessary characters.</li>
-            <li>Review and test the output to ensure your application still works correctly.</li>
-            <li>Click <strong>Copy</strong> or <strong>Download</strong> to save the result.</li>
+            <li>Paste your JavaScript into the input editor.</li>
+            <li>Select <strong>Obfuscate</strong> or <strong>Minify</strong>.</li>
+            <li>Test the output in your application before deploying it.</li>
+            <li>Select <strong>Copy</strong> or <strong>Download</strong> to save the result.</li>
         </ol>
-
-        <h3>Who Can Benefit From This Tool?</h3>
-
-        <ul>
-            <li>Web developers preparing frontend JavaScript for deployment.</li>
-            <li>Freelancers delivering JavaScript-based client projects.</li>
-            <li>Software engineers improving the readability protection of client-side code.</li>
-            <li>Students learning about JavaScript minification and obfuscation.</li>
-        </ul>
-
-        <h3>Is JavaScript Obfuscation a Security Measure?</h3>
-
-        <p>
-            Obfuscation is not encryption and does not guarantee that your source
-            code will remain secret. Never embed passwords, API secrets, private
-            keys, or sensitive business logic in frontend JavaScript. Keep
-            sensitive operations on a secure server and validate requests there.
-        </p>
 
         <!-- FAQs -->
         <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
@@ -240,10 +253,10 @@
     <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" ,
              view-data='new ViewDataDictionary(ViewData)
          {
-             ["Title"] = "Free Online JavaScript Obfuscator Tool | Protect & Minify JS Code",
-             ["Description"] = "Obfuscate and protect your JavaScript code online for free. Minify, secure, and make your JS code unreadable while keeping it fully functional.",
-             ["keywords"] = "JavaScript Obfuscator, JS Obfuscator Online, JavaScript Minifier, Protect JS Code, Obfuscate JavaScript, Free JS Obfuscator Tool",
-             ["image"]="json-formatter-preview.png"
+             ["Title"] = "Free Online JavaScript Obfuscator & Minifier",
+             ["Description"] = "Hide JavaScript from casual inspection with an encoded eval loader, or quickly compact it. Free and browser-based, with a clear explanation of what obfuscation can and cannot protect.",
+             ["keywords"] = "JavaScript obfuscator, JS obfuscator online, obfuscate JavaScript, JavaScript minifier, eval atob",
+             ["image"]="devtoolsbanner.png"
      }' />
 
 }

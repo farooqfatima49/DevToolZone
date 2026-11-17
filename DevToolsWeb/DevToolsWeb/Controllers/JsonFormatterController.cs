@@ -2,45 +2,47 @@
 {
     public class JsonFormatterController : Controller
     {
+        // Only these converter pages exist. Any other /json-to-{type} URL returns 404
+        // instead of an unlimited number of duplicate converter pages.
+        private static readonly HashSet<string> SupportedTypes =
+            new(StringComparer.OrdinalIgnoreCase) { "csharp", "typescript", "sql", "xml" };
+
         private readonly ILogger<JsonFormatterController> _logger;
 
         public JsonFormatterController(ILogger<JsonFormatterController> logger)
         {
             _logger = logger;
         }
-        
+
         [Route("json-formatter")]
         public IActionResult Index()
         {
             return View();
         }
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
         [Route("json-to-{type}")]
         public IActionResult ModelConverter(string type)
         {
-            ViewBag.Type = type?.ToLower();
+            if (string.IsNullOrWhiteSpace(type) || !SupportedTypes.Contains(type))
+            {
+                return NotFound();
+            }
+
+            ViewBag.Type = type.ToLowerInvariant();
             return View("Converter");
         }
 
         [Route("json-converter")]
         public IActionResult Converter()
         {
-            ViewBag.Type = "csharp"; // default
+            ViewBag.Type = "all";
             return View();
         }
+
         [Route("json-comparer")]
         public IActionResult Comparer()
         {
             return View();
-        }
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
     }
 }

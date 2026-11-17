@@ -975,7 +975,9 @@ button {
 
 
 
-
+.dw-about-section-heading > a {
+    color: var(-about-accent);
+}
 .output-editor {
     height: 600px;
     overflow: auto;
@@ -983,7 +985,7 @@ button {
     padding: 10px;
     border-radius: 6px;
     border: 1px solid #ddd;
-    color: #333;
+    /*color: #333;*/
     width: 100%
 }
 

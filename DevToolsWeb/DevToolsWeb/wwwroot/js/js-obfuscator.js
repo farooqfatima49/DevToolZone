@@ -24,7 +24,8 @@ function obfuscateJs() {
     try {
         // Simple obfuscation (Base64 encoding)
         const encoded = btoa(unescape(encodeURIComponent(input)));
-        const obfuscated = `eval(atob("${encoded}"))`;
+        // decodeURIComponent(escape(...)) restores UTF-8 so non-ASCII characters survive.
+        const obfuscated = `eval(decodeURIComponent(escape(atob("${encoded}"))))`;
         document.getElementById("jsOutput").value = obfuscated;
         toggleOutputButtons()
     } catch (e) {

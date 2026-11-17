@@ -18,8 +18,18 @@
     <script src="~/lib/json-editor/jsoneditor.min.js"></script>
   @*   <script src="https://unpkg.com/monaco-editor@0.45.0/min/vs/loader.js"></script> *@
 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4544931779806917"
-            crossorigin="anonymous"></script>
+    @{
+        // Pages that are utilities, error screens or have little publisher content
+        // set ViewData["NoIndex"] / ViewData["NoAds"] so they are not indexed and
+        // never show Google-served ads (AdSense "ads on screens without content").
+        var noIndex = ViewData["NoIndex"] as bool? ?? false;
+        var noAds = (ViewData["NoAds"] as bool? ?? false) || noIndex;
+    }
+    @if (!noAds)
+    {
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4544931779806917"
+                crossorigin="anonymous"></script>
+    }
 
 
     <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
@@ -31,7 +41,7 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon/android-chrome-512x512.png">
 
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="@(noIndex ? "noindex, follow" : "index, follow")" />
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     @RenderSection("HeadContent", required: false)
 </head>
@@ -533,9 +543,6 @@
         </div>
     </footer>
 
-    <script src="~/lib/jquery/jquery.js"></script>
-
-    @* <script src="~/lib/jquery/dist/jquery.min.js"></script> *@
     <script src="~/lib/jquery/jquery.js"></script>
     <script src="~/lib/toastr/toastr.min.js"></script>
     @* <script src="https://unpkg.com/monaco-editor@0.45.0/min/vs/loader.js"></script> *@

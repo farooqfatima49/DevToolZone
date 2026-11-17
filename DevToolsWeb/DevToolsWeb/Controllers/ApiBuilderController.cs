@@ -5,6 +5,7 @@ namespace DevToolsWeb.Controllers
 {
     public class ApiBuilderController : Controller
     {
+        [Route("api-builder")]
         public IActionResult Index()
         {
             return View();

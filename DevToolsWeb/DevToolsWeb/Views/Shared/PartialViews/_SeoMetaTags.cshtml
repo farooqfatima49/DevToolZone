@@ -1,15 +1,26 @@
 ﻿ @inject Microsoft.Extensions.Configuration.IConfiguration Configuration
  @model IEnumerable<dynamic>
 @{
-    var baseUrl = Configuration["AppSettings:BaseUrl"];
-    var fullUrl = $"{baseUrl}{Context.Request.Path}";
+    var baseUrl = (Configuration["AppSettings:BaseUrl"] ?? "").TrimEnd('/');
+    // Canonical URLs are always lower-case so /JSON-Formatter and /json-formatter
+    // are not treated as two separate (duplicate) pages.
+    var path = Context.Request.Path.Value?.ToLowerInvariant() ?? "/";
+    if (path.Length > 1) { path = path.TrimEnd('/'); }
+    var fullUrl = $"{baseUrl}{path}";
+    var image = ViewData["image"] as string;
+    var imageUrl = $"{baseUrl}/images/{(string.IsNullOrWhiteSpace(image) ? "devtoolsbanner.png" : image)}";
+    var jsonOptions = new System.Text.Json.JsonSerializerOptions
+    {
+        WriteIndented = true,
+        // Default encoder escapes < and > so text can never close the <script> tag early.
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.Default
+    };
 }
 
 <meta name="title" content="@ViewData["Title"] - DevToolsWorld">
 <meta name="description" content="@ViewData["Description"]">
 <meta name="keywords" content="@ViewData["keywords"]">
 <meta name="author" content="DevToolsWorld">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="@fullUrl" />
 
 <!-- Open Graph / Facebook -->
@@ -17,49 +28,56 @@
 <meta property="og:title" content="@ViewData["Title"]">
 <meta property="og:description" content="@ViewData["Description"]">
 <meta property="og:url" content="@fullUrl">
-<meta property="og:image" content="@Configuration["AppSettings:BaseUrl"]/images/@ViewData["image"]">
+<meta property="og:image" content="@imageUrl">
 <meta property="og:site_name" content="DevToolsWorld">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="@ViewData["Title"]">
 <meta name="twitter:description" content="@ViewData["Description"]">
-<meta name="twitter:image" content="@Configuration["AppSettings:BaseUrl"]/images/@ViewData["image"]">
-@if (Model != null)
+<meta name="twitter:image" content="@imageUrl">
+@if (Model != null && Model.Any())
 {
+    @* WebApplication and FAQPage are separate schema.org types: questions belong to
+       an FAQPage, not to a WebApplication's mainEntity.
+       Dictionaries are used because an anonymous-type member written as @type is
+       serialized as "type" (the @ is only C#'s verbatim prefix), which search
+       engines don't recognise as JSON-LD. *@
+    var webApp = new Dictionary<string, object?>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "WebApplication",
+        ["name"] = ViewData["Title"]?.ToString(),
+        ["url"] = fullUrl,
+        ["applicationCategory"] = "DeveloperApplication",
+        ["operatingSystem"] = "All",
+        ["description"] = ViewData["Description"]?.ToString(),
+        ["offers"] = new Dictionary<string, object>
+        {
+            ["@type"] = "Offer",
+            ["price"] = "0",
+            ["priceCurrency"] = "USD"
+        }
+    };
+    var faqPage = new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "FAQPage",
+        ["mainEntity"] = Model.Select(f => (object)new Dictionary<string, object>
+        {
+            ["@type"] = "Question",
+            ["name"] = (string)f.Question,
+            ["acceptedAnswer"] = new Dictionary<string, object>
+            {
+                ["@type"] = "Answer",
+                ["text"] = (string)f.Answer
+            }
+        }).ToList()
+    };
 <script type="application/ld+json">
-    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-                new
-                {
-                    @context = "https://schema.org",
-                    @type = "WebApplication",
-                    name = ViewData["Title"],
-                    url = fullUrl,
-                    applicationCategory = "DeveloperApplication",
-                    operatingSystem = "All",
-                    description = ViewData["Description"],
-                    offers = new
-                    {
-                        @type = "Offer",
-                        price = "0",
-                        priceCurrency = "USD"
-                    },
-                    mainEntity = Model.Select(f => new
-                    {
-                        @type = "Question",
-                        name = f.Question,
-                        acceptedAnswer = new
-                        {
-                            @type = "Answer",
-                            text = f.Answer
-                        }
-                    })
-                },
-                new System.Text.Json.JsonSerializerOptions
-                {
-                    WriteIndented = true,
-                    Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-                }
-            ))
+@Html.Raw(System.Text.Json.JsonSerializer.Serialize(webApp, jsonOptions))
+</script>
+<script type="application/ld+json">
+@Html.Raw(System.Text.Json.JsonSerializer.Serialize(faqPage, jsonOptions))
 </script>
 }

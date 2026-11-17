@@ -236,32 +236,57 @@ function mapSQLType(value) {
 // ================================
 function jsonToXml(obj, rootName) {
 
-    function convert(obj) {
-        let xml = "";
-
-        for (let key in obj) {
-
-            if (Array.isArray(obj[key])) {
-
-                obj[key].forEach(item => {
-                    xml += `<${key}>${convert(item)}</${key}>`;
-                });
-
-            } else if (typeof obj[key] === "object" && obj[key] !== null) {
-
-                xml += `<${key}>${convert(obj[key])}</${key}>`;
-
-            } else {
-
-                xml += `<${key}>${obj[key]}</${key}>`;
-
-            }
-        }
-
-        return xml;
+    // Escape characters that are not allowed inside XML text.
+    function escapeXml(value) {
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&apos;");
     }
 
-    return `<${rootName}>${convert(obj)}</${rootName}>`;
+    // JSON keys can contain characters that are not valid in XML element names.
+    function toElementName(name) {
+        let safe = String(name).replace(/[^A-Za-z0-9_.-]/g, "_");
+        if (!/^[A-Za-z_]/.test(safe)) {
+            safe = "_" + safe;
+        }
+        return safe;
+    }
+
+    function toNode(name, value) {
+        const tag = toElementName(name);
+
+        if (value === null || value === undefined) {
+            return `<${tag}/>`;
+        }
+
+        // Arrays become repeated elements: "tags": ["a","b"] -> <tags>a</tags><tags>b</tags>
+        if (Array.isArray(value)) {
+            return value.map(item => toNode(name, item)).join("");
+        }
+
+        if (typeof value === "object") {
+            return `<${tag}>${toChildren(value)}</${tag}>`;
+        }
+
+        return `<${tag}>${escapeXml(value)}</${tag}>`;
+    }
+
+    function toChildren(value) {
+        return Object.keys(value).map(key => toNode(key, value[key])).join("");
+    }
+
+    if (Array.isArray(obj)) {
+        return `<${rootName}>${obj.map(item => toNode("item", item)).join("")}</${rootName}>`;
+    }
+
+    if (obj !== null && typeof obj === "object") {
+        return `<${rootName}>${toChildren(obj)}</${rootName}>`;
+    }
+
+    return `<${rootName}>${escapeXml(obj)}</${rootName}>`;
 }
 function formatXml(xml) {
     let formatted = '';

@@ -8,9 +8,9 @@
         new { Question = "Does this tool store my JSON data?", Answer = "No, your data is never stored or sent to any server. All processing happens directly in your browser for complete privacy." },
         new { Question = "Can I format large JSON files?", Answer = "Yes, the tool is optimized to handle large JSON files efficiently with smooth formatting and expandable structure view." },
         new { Question = "What is the difference between format and minify in JSON?", Answer = "Formatting makes JSON readable with proper indentation, while minifying removes spaces and reduces file size for production use." },
-        new { Question = "How do I fix invalid JSON using this tool?", Answer = "You can use the Fix JSON feature to automatically correct common syntax issues like missing commas, quotes, or brackets." },
+        new { Question = "How do I fix invalid JSON using this tool?", Answer = "Select Validate to see the parser's error message, which points to where parsing failed. The Fix button can automatically repair two common problems: single-quoted strings and trailing commas. Other errors, such as missing commas, unquoted keys or unclosed brackets, need to be corrected by hand; the common-errors section on this page shows how." },
         new { Question = "Can I upload a JSON file instead of pasting it?", Answer = "Yes, you can upload a JSON file directly using the upload option and then format or validate it instantly." },
-        new { Question = "What features does this JSON tool provide?", Answer = "This tool provides formatting, validation, minification, fixing JSON errors, file upload support, copy, and download options." }
+        new { Question = "What features does this JSON tool provide?", Answer = "Formatting with indentation, minification, validation with parser error messages, an automatic fix for single quotes and trailing commas, a tree view with expand and collapse, find and replace, file upload, copy, and download as TXT or JSON." }
     };
     var header = new 
     {
@@ -249,13 +249,89 @@
             <li>Use the available output controls to expand, copy, or download your JSON.</li>
         </ol>
 
-        <h2>Benefits of Using Our Tool</h2>
-        <ul>
-            <li>Fast formatting and validation.</li>
-            <li>Cleaner, more readable JSON output.</li>
-            <li>Browser-based processing without sending your JSON to our server.</li>
-            <li>Convenient file upload, copy, and download options.</li>
-        </ul>
+        <h2>Format vs. minify: what's the difference?</h2>
+        <p>
+            Formatting (also called beautifying or pretty-printing) adds line breaks
+            and indentation so a person can read the structure. Minifying removes all
+            whitespace that isn't required, which makes the payload smaller for network
+            transfer or storage. Both contain exactly the same data:
+        </p>
+        <pre class="json-code-example"><code>{"user":{"id":7,"tags":["a","b"]}}</code></pre>
+        <pre class="json-code-example"><code>{
+  "user": {
+    "id": 7,
+    "tags": [
+      "a",
+      "b"
+    ]
+  }
+}</code></pre>
+
+        <h2>Common JSON errors and how to fix them</h2>
+        <p>
+            Most invalid JSON comes from a small set of mistakes, often from copying
+            JavaScript object literals or hand-editing configuration files. If
+            <strong>Validate</strong> reports an error, check these first:
+        </p>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr><th>Problem</th><th>Invalid</th><th>Valid</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Trailing comma</td>
+                        <td><code>{"a": 1, "b": 2,}</code></td>
+                        <td><code>{"a": 1, "b": 2}</code></td>
+                    </tr>
+                    <tr>
+                        <td>Single quotes</td>
+                        <td><code>{'name': 'Ada'}</code></td>
+                        <td><code>{"name": "Ada"}</code></td>
+                    </tr>
+                    <tr>
+                        <td>Unquoted key</td>
+                        <td><code>{name: "Ada"}</code></td>
+                        <td><code>{"name": "Ada"}</code></td>
+                    </tr>
+                    <tr>
+                        <td>Missing comma</td>
+                        <td><code>{"a": 1 "b": 2}</code></td>
+                        <td><code>{"a": 1, "b": 2}</code></td>
+                    </tr>
+                    <tr>
+                        <td>Comments</td>
+                        <td><code>{"a": 1 // note}</code></td>
+                        <td><code>{"a": 1}</code></td>
+                    </tr>
+                    <tr>
+                        <td>Unsupported values</td>
+                        <td><code>{"a": undefined, "b": NaN}</code></td>
+                        <td><code>{"a": null, "b": null}</code></td>
+                    </tr>
+                    <tr>
+                        <td>Unescaped characters</td>
+                        <td><code>{"path": "C:\new"}</code></td>
+                        <td><code>{"path": "C:\\new"}</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            The <strong>Fix</strong> button automatically handles the first two cases
+            (trailing commas and single quotes). It replaces <em>every</em> single
+            quote, so a value such as <code>"it's"</code> may be changed too. Always
+            check the output before using it. The other cases need to be fixed by hand.
+        </p>
+
+        <h2>Privacy</h2>
+        <p>
+            Formatting, minifying and validating run entirely in your browser. The JSON
+            you paste or upload isn't sent to DevToolsWorld servers. That makes the tool
+            suitable for API responses that may contain internal data, though it's still
+            good practice to remove secrets and personal data before sharing JSON
+            anywhere.
+        </p>
 
         <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
 

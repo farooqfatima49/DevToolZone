@@ -39,7 +39,7 @@
         },
         new {
             Question = "How do I convert JSON to SQL queries?",
-            Answer = "Our JSON to SQL Converter can transform supported JSON data into SQL statements for tasks such as data preparation, testing, and database imports. Review the generated statements before running them against a database.",
+            Answer = "Our JSON to SQL Converter generates a SQL Server CREATE TABLE statement from a JSON object, with column types inferred from the values (INT, DECIMAL, BIT, NVARCHAR). It creates the table structure only, not INSERT statements. Review the column types and add a primary key before running it against a database.",
             LinkText = "JSON to SQL Converter",
             LinkUrl = "/json-to-sql",
             LinkTitle = "JSON to SQL Converter"
@@ -646,7 +646,7 @@
                  ["Title"] = "Frequently Asked Questions | DevToolsWorld",
                  ["Description"] = "Find answers about DevToolsWorld free online developer tools, including JSON formatting, code conversion, Base64 encoding, privacy, and usage.",
          ["keywords"]="DevToolsWorld FAQ, JSON Formatter Help, JSON Comparer Questions, JSON Converter Support, Base64 encoder decoder, online developer tools FAQ" ,
-         ["image"]="json-formatter-preview.png"
+         ["image"]="devtoolsbanner.png"
          }' />
 
         <script type="application/ld+json">

@@ -12,7 +12,8 @@
 
     new { Question = "How do I decode a Base64 string?", Answer = "Paste the Base64 encoded text into the input field and click the Decode button. The original text will appear in the output area." },
 
-    new { Question = "Can I encode files using Base64?", Answer = "Yes. You can upload a file using the upload button, and the tool will convert its content into Base64 format." }
+    new { Question = "Can I encode files using Base64?", Answer = "You can upload a text file, such as .txt, .json or .csv. Its contents are loaded into the input box, and you can then encode them. Binary files such as images or PDFs are read as text and won't encode correctly, so use a dedicated file-to-Base64 tool for those." },
+        new { Question = "Why do I get \"Invalid Base64 string\" when decoding?", Answer = "The input contains characters that aren't part of standard Base64, or its length is wrong. Common causes are URL-safe Base64 (with - and _ instead of + and /), a data: URL prefix such as data:image/png;base64, that hasn't been removed, or a string that was cut off when copying." }
 };
     var header = new
     {
@@ -185,13 +186,77 @@
             <li>Copy the result or download it as a TXT file.</li>
         </ol>
 
-        <h3>Common uses of Base64</h3>
+        <h3>How Base64 works: a worked example</h3>
+        <p>
+            Base64 takes the input bytes three at a time (24 bits) and splits them
+            into four groups of 6 bits. Each 6-bit value (0–63) is mapped to one
+            character of the alphabet <code>A–Z</code>, <code>a–z</code>,
+            <code>0–9</code>, <code>+</code> and <code>/</code>. Encoding the text
+            <code>Hi!</code>:
+        </p>
+        <div class="table-responsive">
+            <table class="table">
+                <tbody>
+                    <tr><th scope="row">Characters</th><td><code>H</code></td><td><code>i</code></td><td><code>!</code></td><td></td></tr>
+                    <tr><th scope="row">Bytes</th><td><code>01001000</code></td><td><code>01101001</code></td><td><code>00100001</code></td><td></td></tr>
+                    <tr><th scope="row">6-bit groups</th><td><code>010010</code></td><td><code>000110</code></td><td><code>100100</code></td><td><code>100001</code></td></tr>
+                    <tr><th scope="row">Values</th><td>18</td><td>6</td><td>36</td><td>33</td></tr>
+                    <tr><th scope="row">Base64</th><td><code>S</code></td><td><code>G</code></td><td><code>k</code></td><td><code>h</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>So <code>Hi!</code> encodes to <code>SGkh</code>.</p>
 
+        <h3>What the <code>=</code> padding means</h3>
+        <p>
+            When the input length isn't a multiple of three, the last group is
+            incomplete and the output is padded with <code>=</code> so its length is a
+            multiple of four:
+        </p>
         <ul>
-            <li>Representing binary data in text-based formats.</li>
-            <li>Transmitting data through APIs and web applications.</li>
-            <li>Encoding email attachments.</li>
-            <li>Embedding supported data in HTML and CSS.</li>
+            <li><code>Hi!</code> (3 bytes) → <code>SGkh</code> (no padding)</li>
+            <li><code>Hi</code> (2 bytes) → <code>SGk=</code> (one <code>=</code>)</li>
+            <li><code>H</code> (1 byte) → <code>SA==</code> (two <code>=</code>)</li>
+        </ul>
+
+        <h3>Size overhead</h3>
+        <p>
+            Every 3 bytes become 4 characters, so Base64 output is about
+            <strong>33% larger</strong> than the original data. A 300 KB image becomes
+            about 400 KB of Base64 text. That's why embedding large images as
+            <code>data:</code> URLs in HTML or CSS usually makes pages slower. Base64
+            is best for small icons or when a text-only channel leaves no other
+            choice.
+        </p>
+
+        <h3>Unicode text and UTF-8</h3>
+        <p>
+            Base64 encodes bytes, not characters, so text has to be converted to bytes
+            first. This tool uses UTF-8, the encoding used by almost every web API. For
+            example, <code>café</code> encodes to <code>Y2Fmw6k=</code>, because
+            <code>é</code> takes two bytes in UTF-8. If a Base64 string was created from
+            a different character encoding, such as Windows-1252, decoding it as UTF-8
+            may show garbled characters.
+        </p>
+
+        <h3>Base64 vs. Base64URL</h3>
+        <p>
+            Standard Base64 uses <code>+</code> and <code>/</code>, which have special
+            meanings in URLs. The URL-safe variant (Base64URL), used by JSON Web Tokens
+            (JWT), replaces them with <code>-</code> and <code>_</code> and often drops
+            the <code>=</code> padding. This tool works with standard Base64. To decode
+            a Base64URL value, first replace <code>-</code> with <code>+</code> and
+            <code>_</code> with <code>/</code>. Missing <code>=</code> padding is
+            accepted.
+        </p>
+
+        <h3>Common uses of Base64</h3>
+        <ul>
+            <li><strong>HTTP Basic authentication:</strong> the <code>Authorization: Basic …</code> header contains <code>username:password</code> encoded in Base64. It is encoded, not encrypted, so it must only be sent over HTTPS.</li>
+            <li><strong>Data URLs:</strong> small images or fonts embedded directly in HTML or CSS, for example <code>data:image/png;base64,…</code>.</li>
+            <li><strong>Email attachments:</strong> MIME encodes binary attachments as Base64 so they can travel through text-only mail systems.</li>
+            <li><strong>JSON APIs:</strong> JSON has no binary type, so files and byte arrays are often sent as Base64 strings.</li>
+            <li><strong>JWTs:</strong> the header and payload of a JSON Web Token are Base64URL-encoded JSON.</li>
         </ul>
 
         <h3>Is Base64 secure?</h3>
@@ -242,7 +307,7 @@
              ["Title"] = "Base64 Encode Decode Online | Free Base64 Encoder Decoder Tool",
              ["Description"] = "Free online Base64 encoder and decoder tool. Encode text to Base64 or decode Base64 strings instantly. Fast, secure and easy to use developer utility.",
              ["keywords"] = "base64 encode, base64 decode, base64 encoder online, base64 decoder online, encode base64, decode base64, developer tools",
-             ["image"]="json-formatter-preview.png"
+             ["image"]="devtoolsbanner.png"
      }' />
 }
    

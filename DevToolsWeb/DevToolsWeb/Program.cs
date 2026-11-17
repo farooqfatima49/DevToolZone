@@ -50,114 +50,79 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
+    app.UseExceptionHandler("/error");
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 
-app.UseRouting();
-
-app.UseAuthorization();
-
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
-app.MapControllerRoute(
-    name: "jsonFormatter",
-    pattern: "json-formatter",
-    defaults: new { controller = "JsonFormatter", action = "Index" }
-);
-
-app.MapControllerRoute(
-    name: "jsonConverter",
-    pattern: "json-converter",
-    defaults: new { controller = "JsonFormatter", action = "Converter" }
-);
-app.MapControllerRoute(
-    name: "jsonConverter",
-    pattern: "json-to-{type}",
-    defaults: new { controller = "JsonConverter", action = "ModelConverter" });
-app.MapControllerRoute(
-    name: "contact",
-    pattern: "contact",
-    defaults: new { controller = "Contact", action = "Index" }
-);
-app.MapControllerRoute(
-    name: "sitemap",
-    pattern: "sitemap.xml",
-    defaults: new { controller = "Sitemap", action = "Index" }
-);
-app.MapControllerRoute(
-    name: "about",
-    pattern: "about",
-    defaults: new { controller = "Home", action = "About" }
-);
-app.MapControllerRoute(
-    name: "terms",
-    pattern: "terms-and-conditions",
-    defaults: new { controller = "Home", action = "Terms" }
-);
-
- app.MapControllerRoute(
-    name: "privacy",
-    pattern: "privacy-policy",
-    defaults: new { controller = "Home", action = "Privacy" }
-);
-app.MapControllerRoute(
-    name: "faq",
-    pattern: "faq",
-    defaults: new { controller = "Home", action = "Faq" }
-);
-app.MapControllerRoute(
-    name: "base64converter",
-    pattern: "base64-encoder-decoder",
-    defaults: new { controller = "BaseConverter", action = "Index" }
-);
-app.MapControllerRoute(
-    name: "jsonobfuscator",
-    pattern: "javascript-obfuscator",
-    defaults: new { controller = "JavascriptFormatter", action = "Index" }
-);
-app.MapControllerRoute(
-    name: "tools",
-    pattern: "tools",
-    defaults: new { controller = "Home", action = "AllTools" }
-);
-app.MapControllerRoute(
-    name: "css formatter",
-    pattern: "css-formatter",
-    defaults: new { controller = "CSSFormatter", action = "Index" }
-);
-app.MapControllerRoute(
-    name: "shadow generator",
-    pattern: "box-shadow-generator",
-    defaults: new { controller = "CSSFormatter", action = "BoxShadowGenerator" }
-);
-app.MapControllerRoute(
-    name: "zakat calculator",
-    pattern: "zakat-calculator",
-    defaults: new { controller = "Calculator", action = "Index" }
-);
-app.MapControllerRoute(
-    name: "blob converter",
-    pattern: "blob-converter",
-    defaults: new { controller = "BaseConverter", action = "BlobConverter" }
-);
-app.MapControllerRoute(
-    name: "api builder",
-    pattern: "api-builder",
-    defaults: new { controller = "ApiBuilder", action = "Index" }
-);
-app.MapControllerRoute(
-    name: "htnl practice",
-    pattern: "html-practice",
-    defaults: new { controller = "HtmlPractice", action = "Index" }
-);
 app.UseResponseCompression();
+
+// Permanently redirect legacy / duplicate URLs (e.g. /Home/About) to the single
+// canonical URL of each page so search engines don't index duplicate content.
+var legacyRedirects = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+{
+    ["/home"] = "/",
+    ["/home/index"] = "/",
+    ["/home/about"] = "/about",
+    ["/home/faq"] = "/faq",
+    ["/home/alltools"] = "/tools",
+    ["/home/privacy"] = "/privacy-policy",
+    ["/home/terms"] = "/terms-and-conditions",
+    ["/jsonformatter"] = "/json-formatter",
+    ["/jsonformatter/index"] = "/json-formatter",
+    ["/jsonformatter/converter"] = "/json-converter",
+    ["/jsonformatter/comparer"] = "/json-comparer",
+    ["/baseconverter"] = "/base64-encoder-decoder",
+    ["/baseconverter/index"] = "/base64-encoder-decoder",
+    ["/javascriptformatter"] = "/javascript-obfuscator",
+    ["/javascriptformatter/index"] = "/javascript-obfuscator",
+    ["/cssformatter"] = "/css-formatter",
+    ["/cssformatter/index"] = "/css-formatter",
+    ["/cssformatter/boxshadow"] = "/box-shadow-generator",
+    ["/apibuilder"] = "/api-builder",
+    ["/apibuilder/index"] = "/api-builder",
+    ["/htmlpractice"] = "/html-practice",
+    ["/htmlpractice/index"] = "/html-practice",
+    ["/calculator"] = "/zakat-calculator",
+    ["/calculator/index"] = "/zakat-calculator",
+    ["/contact/index"] = "/contact",
+    ["/sitemap"] = "/sitemap.xml",
+};
+app.Use(async (context, next) =>
+{
+    var path = context.Request.Path.Value ?? "/";
+    var trimmed = path.Length > 1 ? path.TrimEnd('/') : path;
+    if (legacyRedirects.TryGetValue(trimmed, out var target))
+    {
+        context.Response.Redirect(target + context.Request.QueryString, permanent: true);
+        return;
+    }
+    await next();
+});
 
 app.UseStaticFiles();
 
+// Friendly, non-indexed error pages for browser requests (404 etc.).
+// API endpoints keep their own JSON/plain status responses.
+app.UseWhen(
+    context => !context.Request.Path.StartsWithSegments("/api")
+               && !context.Request.Path.StartsWithSegments("/contact/send"),
+    branch => branch.UseStatusCodePagesWithReExecute("/error/{0}"));
+
+app.UseRouting();
+
+app.UseRateLimiter();
+
+app.UseAuthorization();
+
+// Every page has a single attribute route on its controller action
+// (e.g. [Route("json-formatter")]). The conventional route only remains
+// as a fallback for actions without an attribute route.
 app.MapControllers();
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
 app.Run();

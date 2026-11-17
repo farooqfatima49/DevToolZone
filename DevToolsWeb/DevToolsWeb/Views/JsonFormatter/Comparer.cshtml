@@ -1,25 +1,25 @@
-﻿@{
-    ViewData["Title"] = "Free Online JSON Formatter & Validator – Format, Minify & Validate JSON";
+@{
+    ViewData["Title"] = "Free Online JSON Comparer & Diff Tool";
     var faqs = new List<dynamic>
     {
-    new { Question = "What is a JSON comparer tool?", Answer = "A JSON comparer is an online tool that allows you to compare two JSON objects or files, highlight differences, and validate JSON structure in real-time." },
+    new { Question = "What does the JSON Comparer do?", Answer = "It parses two JSON documents, re-formats both with the same 2-space indentation, and then compares them line by line. Lines that differ are highlighted in both editors, and a message tells you whether the two documents are identical." },
 
-    new { Question = "How do I use this JSON diff tool?", Answer = "Paste your first JSON in the left editor and the second JSON in the right editor, then click \"Compare JSONs\". Differences will be highlighted automatically." },
+    new { Question = "How do I compare two JSON files?", Answer = "Paste or upload the first document into the First JSON editor and the second into the Second JSON editor, then select \"Compare JSONs\". Use Clear to start a new comparison." },
 
-    new { Question = "Is this JSON comparer free?", Answer = "Yes, our JSON comparer is completely free and online. No registration or software installation is required." },
+    new { Question = "Does key order matter?", Answer = "Yes. The comparison is order-sensitive, so {\"a\":1,\"b\":2} and {\"b\":2,\"a\":1} are reported as different even though they hold the same data. If order is not important to you, put the keys in the same order before comparing." },
 
-    new { Question = "Can I compare large JSON files?", Answer = "Yes, the tool supports large JSON objects, though extremely large files may take a few seconds to process." },
+    new { Question = "Does whitespace or indentation matter?", Answer = "No. Both documents are parsed and re-formatted before they are compared, so differences in spacing, indentation or line breaks are ignored. Only differences in keys, values and structure are highlighted." },
 
-    new { Question = "What if my JSON is invalid?", Answer = "If your JSON is invalid, the tool shows an error message with the exact line and character, so you can fix it before comparing." },
+    new { Question = "What happens if one of my JSON documents is invalid?", Answer = "The comparison stops and the parser's error message is shown, so you can correct the document first. Common causes are trailing commas, single quotes and unquoted keys; the JSON Formatter can help you find and fix them." },
 
-    new { Question = "Does this JSON comparer show differences visually?", Answer = "Yes, the tool highlights differences between JSON files with color indicators, making it easy to identify added, removed, or modified values instantly." },
+    new { Question = "Is my JSON uploaded to a server?", Answer = "No. Parsing and comparison run entirely in your browser with JavaScript. Your JSON is not sent to or stored on DevToolsWorld servers." },
 
-    new { Question = "Is my JSON data secure when using this tool?", Answer = "Yes, all processing is done in your browser. Your JSON data is not uploaded or stored on any server, ensuring complete privacy and security." }
+    new { Question = "Is this JSON comparer free?", Answer = "Yes. It is free to use and does not require an account or any installation." }
     };
     var header = new
     {
         Title = "Free Online JSON Comparer",
-        Description = "Compare two JSON objects online, identify differences, and debug API responses with ease."
+        Description = "Compare two JSON documents side by side, highlight the lines that differ, and debug API responses or configuration changes."
 
     };
 }
@@ -116,42 +116,76 @@
                 <p>Compare JSON data and identify changes more efficiently.</p>
             </div>
         </div>
-             <!-- Features Section -->
-        <h2>Features of Our JSON Diff Tool</h2>
+        <h2>How the comparison works</h2>
+        <p>
+            The comparer first parses each document with the browser's built-in
+            <code>JSON.parse</code>. If both are valid, they are re-formatted with the
+            same 2-space indentation so that differences in whitespace, tabs or line
+            breaks don't matter. The two formatted documents are then compared line
+            by line, and every line that differs is highlighted in both editors.
+            Finally, the tool tells you whether the two documents are identical.
+        </p>
+
+        <h3>Example: comparing two API responses</h3>
+        <p>Say an endpoint returned this yesterday:</p>
+        <pre class="json-code-example"><code>{
+  "id": 42,
+  "name": "Ada",
+  "roles": ["admin", "editor"],
+  "active": true
+}</code></pre>
+        <p>and this today:</p>
+        <pre class="json-code-example"><code>{
+  "id": 42,
+  "name": "Ada",
+  "roles": ["editor"],
+  "active": false
+}</code></pre>
+        <p>
+            The comparer highlights the <code>roles</code> lines and the
+            <code>active</code> line. Because the <code>"admin"</code> entry was
+            removed, the array is one line shorter and the lines after it shift up,
+            so they are highlighted too. In a line-based diff, an insertion or
+            deletion marks the lines that follow it as well.
+        </p>
+
+        <h2>Tips for accurate results</h2>
         <ul>
-            <li>Compare JSON objects and highlight differences automatically.</li>
-            <li>Inspect changes between API responses and configuration files.</li>
-            <li>Use the tool online without installing additional software.</li>
-            <li>Review highlighted differences directly in the editors.</li>
+            <li>
+                <strong>Key order matters.</strong> <code>{"a":1,"b":2}</code> and
+                <code>{"b":2,"a":1}</code> contain the same data but are reported as
+                different. If your source doesn't guarantee key order, sort the keys
+                first.
+            </li>
+            <li>
+                <strong>Array order matters.</strong> In JSON, <code>[1, 2]</code> and
+                <code>[2, 1]</code> are different values, and the comparer treats them
+                that way.
+            </li>
+            <li>
+                <strong>Types matter.</strong> <code>"42"</code> (a string) and
+                <code>42</code> (a number) are different values. This is a common cause
+                of bugs when a backend changes how it serializes IDs.
+            </li>
+            <li>
+                <strong>Remove noisy fields.</strong> Timestamps, request IDs and
+                tokens change on every call. Delete them from both documents before
+                comparing so that only meaningful changes are highlighted.
+            </li>
+            <li>
+                <strong>Fix invalid JSON first.</strong> Trailing commas, single quotes
+                and comments aren't valid JSON. Use the
+                <a href="/json-formatter">JSON Formatter</a> to validate each document
+                before comparing.
+            </li>
         </ul>
 
-            <!-- Benefits Section -->
-        <h2>Why Use a JSON Comparer?</h2>
-
-        <ol>
-            <li>Ensure data consistency across APIs and systems.</li>
-            <li>Debug JSON responses more efficiently.</li>
-            <li>Identify mismatches without manually checking every property.</li>
-            <li>Review configuration changes during development and testing.</li>
-        </ol>
-
-        <h2>How to Use the JSON Comparer Tool</h2>
-
-        <ol>
-            <li>Paste your first JSON object in the first editor.</li>
-            <li>Paste your second JSON object in the second editor.</li>
-            <li>Click <strong>Compare JSONs</strong> to compare the content.</li>
-            <li>Review the differences highlighted by the comparison tool.</li>
-            <li>Click <strong>Clear</strong> to start another comparison.</li>
-        </ol>
-
-        <h2>Who Can Benefit From This Tool?</h2>
-
+        <h2>Common uses</h2>
         <ul>
-            <li>Web developers debugging API responses.</li>
-            <li>Data engineers comparing JSON datasets.</li>
-            <li>Software testers validating configurations.</li>
-            <li>Students learning JSON structure and syntax.</li>
+            <li>Checking what changed in an API response after a deployment.</li>
+            <li>Comparing <code>appsettings.json</code>, <code>package.json</code> or other configuration files between environments.</li>
+            <li>Verifying that a serializer change didn't alter the output.</li>
+            <li>Reviewing test fixtures and expected-versus-actual results.</li>
         </ul>
             <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
         <div class="json-related-tools">
@@ -185,9 +219,9 @@
     <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs"
              view-data='new ViewDataDictionary(ViewData)
          {
-             ["Title"] = "Free Zakat Calculator Online - Calculate Zakat Accurately with Live Gold Prices",
-             ["Description"] = "Calculate your Zakat instantly with our free online Zakat calculator. Supports gold, silver, cash, bank balance, investments, and liabilities with live market prices and Nisab calculation.",
-             ["keywords"] = "Zakat Calculator, calculate Zakat online, Zakat on gold, Zakat on silver, Nisab calculator, Islamic finance calculator, Zakat calculation tool, free Zakat calculator, gold price Zakat, silver Nisab calculator",
-             ["image"] = "zakat-calculator-preview.png"
+             ["Title"] = "Free Online JSON Comparer & Diff Tool",
+             ["Description"] = "Compare two JSON documents side by side and highlight the differences. Whitespace-insensitive, runs in your browser, and explains common causes of unexpected diffs.",
+             ["keywords"] = "JSON compare, JSON diff, compare JSON online, JSON comparer, JSON difference checker, compare API responses",
+             ["image"] = "json-comparer-preview.png"
          }' />
 }

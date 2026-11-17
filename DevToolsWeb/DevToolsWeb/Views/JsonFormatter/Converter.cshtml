@@ -1,37 +1,226 @@
-﻿@{
-    var type = (ViewBag.Type ?? "csharp").ToString().ToLower();
-    string pageTitle = type switch
+@{
+    // "all" = the /json-converter hub page; the others are the dedicated /json-to-{type} pages.
+    var type = (ViewBag.Type ?? "all").ToString().ToLower();
+    var selectedType = type == "all" ? "csharp" : type;
+
+    const string exampleJson = @"{
+  ""id"": 1,
+  ""name"": ""Ada"",
+  ""price"": 9.99,
+  ""active"": true,
+  ""tags"": [""new"", ""sale""],
+  ""address"": { ""city"": ""London"", ""zip"": ""N1"" }
+}";
+
+    string pageTitle, metaTitle, metaDescription, keywords, headerDescription, intro, exampleOutput, limitationsIntro;
+    (string Json, string Target)[] mappings;
+    string[] limitations;
+    var specificFaqs = new List<dynamic>();
+
+    switch (type)
     {
-        "csharp" => "JSON to C# Model Converter Online",
-        "typescript" => "JSON to TypeScript Interface Generator",
-        "sql" => "JSON to SQL Table Converter",
-        "xml" => "JSON to XML Converter",
-        _ => "Free Online JSON Converter – Convert JSON to C# / SQL /typescript /XML"
-    };
+        case "csharp":
+            pageTitle = "JSON to C# Class Converter";
+            metaTitle = "JSON to C# Class Converter – Generate C# Models from JSON";
+            metaDescription = "Paste JSON and generate C# model classes with properties, nested classes and List<T> collections. Free, runs in your browser. See the type mapping and an example.";
+            keywords = "JSON to C#, JSON to C# class, generate C# model from JSON, JSON to POCO, C# class generator";
+            headerDescription = "Generate C# model classes from a JSON sample, with nested classes and List<T> properties created automatically.";
+            intro = "When you consume a REST API from .NET, you usually need a class that matches the JSON so System.Text.Json or Newtonsoft.Json can deserialize it. Writing those classes by hand is slow and error-prone for large payloads. This converter reads a sample JSON document and generates a public C# class with an auto-property for every key. Nested objects become their own classes, and arrays become List<T> properties.";
+            exampleOutput = @"public class Root
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public decimal Price { get; set; }
+    public bool Active { get; set; }
+    public List<string> Tags { get; set; }
+    public Address Address { get; set; }
+}
+
+public class Address
+{
+    public string City { get; set; }
+    public string Zip { get; set; }
+}";
+            mappings = new[]
+            {
+                ("string", "string"),
+                ("whole number (42)", "int"),
+                ("decimal number (9.99)", "decimal"),
+                ("true / false", "bool"),
+                ("nested object", "a new class named after the key"),
+                ("array", "List<T> (T taken from the first element)"),
+                ("null", "object"),
+            };
+            limitationsIntro = "The generated code is a starting point. Review it before using it:";
+            limitations = new[]
+            {
+                "Property names are created by upper-casing the first letter of the JSON key. Keys such as \"first-name\" or \"2fa\" are not valid C# identifiers and must be renamed. Add [JsonPropertyName(\"first-name\")] to keep the mapping.",
+                "Whole numbers become int. Use long for IDs or counters that can exceed 2,147,483,647.",
+                "Values that are null in the sample become object. Replace them with the real type, such as string? or int?.",
+                "For arrays, only the first element is inspected. If later elements have extra properties, add them manually.",
+                "Two nested objects with the same key name produce two classes with the same name. Rename one of them.",
+                "The output doesn't include using directives. Add using System.Collections.Generic; if your project doesn't use implicit usings.",
+            };
+            specificFaqs.Add(new { Question = "How do I deserialize JSON into the generated C# class?", Answer = "With System.Text.Json, call JsonSerializer.Deserialize<Root>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true }). Case-insensitive matching is needed because the generated property names are PascalCase while JSON keys are often camelCase. With Newtonsoft.Json, JsonConvert.DeserializeObject<Root>(json) works because it matches names case-insensitively by default." });
+            specificFaqs.Add(new { Question = "Why is a property generated as object?", Answer = "The value was null in your sample, so its real type couldn't be determined. Replace object with the correct type, for example string? or int?." });
+            specificFaqs.Add(new { Question = "Does it generate records or nullable reference types?", Answer = "No. It generates classes with { get; set; } auto-properties, which work with every .NET version. You can convert them to records or add ? annotations afterwards." });
+            break;
+
+        case "typescript":
+            pageTitle = "JSON to TypeScript Interface Generator";
+            metaTitle = "JSON to TypeScript Interface Generator – Convert JSON to TS Types";
+            metaDescription = "Generate TypeScript interfaces from JSON, including nested interfaces and typed arrays. Free and browser-based, with a type-mapping table and worked example.";
+            keywords = "JSON to TypeScript, JSON to TS interface, generate TypeScript types from JSON, TypeScript interface generator";
+            headerDescription = "Turn a JSON sample into exported TypeScript interfaces, with nested objects and typed arrays, so your API responses are type-checked.";
+            intro = "Typing API responses in TypeScript catches mistakes, such as a misspelled property or a number treated as a string, at compile time instead of in production. This generator reads a JSON sample and produces an exported interface for the root object and for every nested object. You can paste the result straight into a .ts file and use it with fetch, Axios or Angular's HttpClient.";
+            exampleOutput = @"export interface Root {
+  id: number;
+  name: string;
+  price: number;
+  active: boolean;
+  tags: string[];
+  address: Address;
+}
+
+export interface Address {
+  city: string;
+  zip: string;
+}";
+            mappings = new[]
+            {
+                ("string", "string"),
+                ("number (42 or 9.99)", "number"),
+                ("true / false", "boolean"),
+                ("nested object", "a new exported interface"),
+                ("array", "T[] (T taken from the first element)"),
+                ("null", "any"),
+            };
+            limitationsIntro = "Things to check in the generated interfaces:";
+            limitations = new[]
+            {
+                "Every property is generated as required. If a field is sometimes missing, mark it optional (field?: string).",
+                "null values become any. Replace them with a union such as string | null to keep type safety.",
+                "Only the first element of an array is inspected, so arrays of mixed shapes need a union type added by hand.",
+                "JSON keys that aren't valid identifiers (for example \"first-name\") must be quoted: 'first-name': string.",
+                "Nested objects with the same key name produce duplicate interface names. Rename one of them.",
+            };
+            specificFaqs.Add(new { Question = "Should I use an interface or a type alias?", Answer = "For describing the shape of JSON objects, both work. Interfaces can be extended and merged, which makes them a common default for API models. You can change export interface Root { ... } to export type Root = { ... } if your codebase prefers type aliases." });
+            specificFaqs.Add(new { Question = "Does a TypeScript interface validate data at runtime?", Answer = "No. Interfaces are erased at compile time, so they only describe the shape you expect. If you need runtime validation of untrusted API responses, use a schema library and derive the type from the schema." });
+            break;
+
+        case "sql":
+            pageTitle = "JSON to SQL Table Converter";
+            metaTitle = "JSON to SQL CREATE TABLE Converter – Generate a Table Schema from JSON";
+            metaDescription = "Generate a SQL Server CREATE TABLE statement from a JSON object, with INT, DECIMAL, BIT and NVARCHAR column types inferred from your data. Free and browser-based.";
+            keywords = "JSON to SQL, JSON to CREATE TABLE, JSON to SQL Server table, generate SQL schema from JSON";
+            headerDescription = "Infer a SQL Server CREATE TABLE statement from a JSON object, with column types based on the values in your sample.";
+            intro = "When you need to store API data or import a JSON file into a relational database, the first step is a table whose columns match the JSON keys. This tool reads a JSON object, or the first object of an array, and generates a CREATE TABLE statement in SQL Server (T-SQL) syntax. It picks a column type for each key from the type of its value.";
+            exampleOutput = @"CREATE TABLE MyTable (
+    id INT,
+    name NVARCHAR(255),
+    price DECIMAL(18,2),
+    active BIT,
+    tags NVARCHAR(MAX),
+    address NVARCHAR(MAX)
+);";
+            mappings = new[]
+            {
+                ("string", "NVARCHAR(255)"),
+                ("whole number (42)", "INT"),
+                ("decimal number (9.99)", "DECIMAL(18,2)"),
+                ("true / false", "BIT"),
+                ("nested object or array", "NVARCHAR(MAX) (store as JSON text)"),
+                ("null", "NVARCHAR(MAX)"),
+            };
+            limitationsIntro = "Before running the script against a real database:";
+            limitations = new[]
+            {
+                "Rename MyTable to your table name and add a PRIMARY KEY (for example id INT NOT NULL PRIMARY KEY).",
+                "All columns are nullable. Add NOT NULL where your data requires a value.",
+                "Nested objects and arrays become NVARCHAR(MAX) columns. For relational data, normalize them into separate tables with foreign keys instead.",
+                "Strings default to NVARCHAR(255). Widen the column for long text, or narrow it for codes and IDs.",
+                "The output only creates the table. It doesn't include INSERT statements for the data.",
+                "The syntax targets SQL Server. For MySQL or PostgreSQL, change BIT to BOOLEAN and NVARCHAR to VARCHAR or TEXT.",
+            };
+            specificFaqs.Add(new { Question = "Which database is the generated SQL for?", Answer = "The column types (NVARCHAR, BIT, DECIMAL(18,2)) are SQL Server / Azure SQL syntax. Other databases use different names, for example BOOLEAN and VARCHAR or TEXT in PostgreSQL and MySQL, so adjust the types before running the script there." });
+            specificFaqs.Add(new { Question = "Can SQL Server query the JSON stored in an NVARCHAR(MAX) column?", Answer = "Yes. SQL Server 2016 and later provide JSON_VALUE, JSON_QUERY and OPENJSON, which read values from JSON stored as text. That is a practical option for nested data you rarely filter on." });
+            break;
+
+        case "xml":
+            pageTitle = "JSON to XML Converter";
+            metaTitle = "JSON to XML Converter – Convert JSON Objects to Formatted XML";
+            metaDescription = "Convert JSON to well-formed, indented XML. Arrays become repeated elements, special characters are escaped, and invalid key names are made XML-safe. Free and browser-based.";
+            keywords = "JSON to XML, convert JSON to XML online, JSON XML converter, JSON to XML formatter";
+            headerDescription = "Convert JSON into indented, well-formed XML for SOAP services, legacy integrations and configuration files.";
+            intro = "Many enterprise systems, SOAP web services and older integrations still expect XML. This converter turns a JSON document into indented XML under a <root> element. Each key becomes an element, arrays become repeated elements, and characters such as & and < are escaped so the result is well-formed.";
+            exampleOutput = @"<root>
+  <id>1</id>
+  <name>Ada</name>
+  <price>9.99</price>
+  <active>true</active>
+  <tags>new</tags>
+  <tags>sale</tags>
+  <address>
+    <city>London</city>
+    <zip>N1</zip>
+  </address>
+</root>";
+            mappings = new[]
+            {
+                ("key: value", "<key>value</key>"),
+                ("nested object", "nested child elements"),
+                ("array \"tags\": [a, b]", "repeated elements <tags>a</tags><tags>b</tags>"),
+                ("top-level array", "<item> elements inside <root>"),
+                ("null", "an empty element <key/>"),
+                ("& < > \" '", "escaped as &amp; &lt; &gt; &quot; &apos;"),
+            };
+            limitationsIntro = "Notes about the generated XML:";
+            limitations = new[]
+            {
+                "Everything becomes an element. XML attributes aren't generated.",
+                "Characters that aren't allowed in XML element names (spaces, @, $ and so on) are replaced with an underscore, and names that start with a digit get a leading underscore.",
+                "Data types aren't preserved. 42, \"42\" and true all become plain element text, so the receiving system must know how to interpret them.",
+                "An empty array produces no element at all, so it can't be told apart from a missing key.",
+            };
+            specificFaqs.Add(new { Question = "Why are array items repeated instead of wrapped?", Answer = "Repeating the element (<tags>a</tags><tags>b</tags>) is the most common convention for JSON-to-XML mapping and is what many XML deserializers expect for collections. If your schema requires a wrapper element, add it around the repeated items." });
+            specificFaqs.Add(new { Question = "Is the output valid XML?", Answer = "Yes. Values are escaped and invalid element names are made safe, so the result is well-formed XML. Whether it matches a specific XSD schema depends on that schema's element names and order." });
+            break;
+
+        default:
+            pageTitle = "Free Online JSON Converter";
+            metaTitle = "Free Online JSON Converter – JSON to C#, TypeScript, SQL & XML";
+            metaDescription = "Convert JSON to C# classes, TypeScript interfaces, SQL CREATE TABLE statements or XML in one place. Free, browser-based, with examples for each format.";
+            keywords = "JSON converter, JSON to C#, JSON to TypeScript, JSON to SQL, JSON to XML, JSON code generator";
+            headerDescription = "Convert a JSON sample into C# classes, TypeScript interfaces, a SQL table or XML. Choose a format, paste your JSON and convert.";
+            intro = "API responses, configuration files and data exports are often JSON, but the code that uses them needs models, schemas or other formats. This converter turns a JSON sample into four common targets. Pick the output format from the list below the editors, or open the dedicated page for each format to see its type mapping, example output and limitations.";
+            exampleOutput = "";
+            mappings = Array.Empty<(string, string)>();
+            limitationsIntro = "";
+            limitations = Array.Empty<string>();
+            break;
+    }
+
     ViewData["Title"] = pageTitle;
-    var faqs = new List<dynamic>
+
+    var faqs = new List<dynamic>(specificFaqs)
     {
-        new { Question = "Which conversions does this tool support?", Answer = "This tool supports JSON to C#, JSON to SQL, JSON to TypeScript, JSON to XML, and JSON formatting & validation." },
-
-        new { Question = "Is my data safe while converting JSON?", Answer = "Yes, your data is completely safe because all conversions happen in your browser and nothing is stored on our servers." },
-
-        new { Question = "Can I convert large JSON files?", Answer = "Yes, you can convert large JSON files depending on your browser performance since all processing is done client-side." },
-
-        new { Question = "Does JSON to C# conversion generate classes?", Answer = "Yes, the tool automatically generates C# model classes based on your JSON structure." },
-
-        new { Question = "Can I convert nested JSON structures?", Answer = "Yes, nested JSON objects and arrays are fully supported for all conversion types including C#, SQL, and TypeScript." },
-
-        new { Question = "Do I need to install any software?", Answer = "No installation is required. This tool runs directly in your browser." },
-
-        new { Question = "Is this tool free?", Answer = "Yes, it is completely free." },
-
-        new { Question = "Is my JSON stored?", Answer = "No, all processing is done client-side." }
+        new { Question = "Is my JSON uploaded when I convert it?", Answer = "No. The conversion runs in your browser with JavaScript, and your JSON isn't sent to or stored on DevToolsWorld servers." },
+        new { Question = "What if my JSON is invalid?", Answer = "The converter shows the parser's error message instead of output. Use the JSON Formatter to validate and fix the document, then convert it again." },
+        new { Question = "Is this converter free?", Answer = "Yes. It's free and doesn't require an account or any installation." }
     };
+
     var header = new
     {
         Title = pageTitle,
-        Description = "Convert JSON to C# classes, typescript or SQL scripts online instantly. Free, fast, and easy JSON to C# / typescript / SQL converter."
+        Description = headerDescription
+    };
 
+    var converterLinks = new[]
+    {
+        new { Type = "csharp", Url = "/json-to-csharp", Name = "JSON to C#", Summary = "Model classes with nested classes and List<T> properties for .NET." },
+        new { Type = "typescript", Url = "/json-to-typescript", Name = "JSON to TypeScript", Summary = "Exported interfaces for typing API responses in front-end code." },
+        new { Type = "sql", Url = "/json-to-sql", Name = "JSON to SQL", Summary = "A SQL Server CREATE TABLE statement with inferred column types." },
+        new { Type = "xml", Url = "/json-to-xml", Name = "JSON to XML", Summary = "Indented, well-formed XML with escaped values." },
     };
 }
 
@@ -159,85 +348,119 @@
                 <div class="json-section-icon">
                     <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
                 </div>
-
                 <div>
-                    <h2>About the JSON Converter</h2>
-                    <p>
-                        Generate useful code and data structures from JSON without
-                        manually rewriting your objects.
-                    </p>
+                    <h2>About the @pageTitle</h2>
+                    <p>@headerDescription</p>
                 </div>
             </div>
 
-            <h3>What can you convert JSON into?</h3>
-            <ul>
-                <li><strong>JSON to C#:</strong> Generate C# model classes for .NET applications.</li>
-                <li><strong>JSON to TypeScript:</strong> Generate interfaces for TypeScript projects.</li>
-                <li><strong>JSON to SQL:</strong> Create SQL table definitions from JSON data.</li>
-                <li><strong>JSON to XML:</strong> Convert JSON data into XML format.</li>
-            </ul>
+            <p>@intro</p>
 
-            <h3>How to convert JSON</h3>
-            <ol>
-                <li>Paste your JSON into the input editor or upload a JSON file.</li>
-                <li>Select your preferred output format.</li>
-                <li>Click <strong>Convert</strong> to generate the output.</li>
-                <li>Copy the generated result or use the download menu.</li>
-            </ol>
+            @if (type == "all")
+            {
+                <h3>Choose a conversion</h3>
+                <ul>
+                    @foreach (var c in converterLinks)
+                    {
+                        <li><a href="@c.Url"><strong>@c.Name</strong></a>: @c.Summary</li>
+                    }
+                </ul>
 
-            <h3>Example JSON</h3>
-            <pre class="json-code-example"><code>{
-  "name": "John",
-  "age": 25
-}</code></pre>
+                <h3>How to convert JSON</h3>
+                <ol>
+                    <li>Paste your JSON into the input editor or upload a <code>.json</code> file.</li>
+                    <li>Select the output format under <strong>Conversion Format</strong>.</li>
+                    <li>Select <strong>Convert</strong>.</li>
+                    <li>Copy the result or download it.</li>
+                </ol>
 
-            <h3>Why use an online JSON converter?</h3>
-            <p>
-                Converting JSON into language-specific models can reduce repetitive
-                coding and help you work with API responses. This tool provides a
-                convenient way to generate output directly in your browser.
-            </p>
+                <h3>Tips for better results</h3>
+                <ul>
+                    <li>Use a realistic sample. Types are inferred from the values you paste, so a sample with real data produces more accurate types.</li>
+                    <li>Avoid <code>null</code> in the sample where possible. A null value has no type, so the generator falls back to a generic type.</li>
+                    <li>For arrays, only the first element is inspected. Put the most complete object first.</li>
+                    <li>If conversion fails, validate the JSON first with the <a href="/json-formatter">JSON Formatter</a>.</li>
+                </ul>
+            }
+            else
+            {
+                <h3>How to use it</h3>
+                <ol>
+                    <li>Paste a JSON sample into the input editor or upload a <code>.json</code> file.</li>
+                    <li>Select <strong>Convert</strong>.</li>
+                    <li>Review the output, then copy it or download it.</li>
+                </ol>
+
+                <h3>How JSON types are mapped</h3>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr><th>JSON value</th><th>Generated as</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var m in mappings)
+                            {
+                                <tr><td>@m.Json</td><td><code>@m.Target</code></td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Example</h3>
+                <p>This input:</p>
+                <pre class="json-code-example"><code>@exampleJson</code></pre>
+                <p>produces this output:</p>
+                <pre class="json-code-example"><code>@exampleOutput</code></pre>
+
+                <h3>Limitations and things to review</h3>
+                <p>@limitationsIntro</p>
+                <ul>
+                    @foreach (var l in limitations)
+                    {
+                        <li>@l</li>
+                    }
+                </ul>
+            }
 
             <partial name="~/Views/Shared/PartialViews/_FAQ.cshtml" model="faqs" />
 
-        <div class="json-related-tools">
+            <div class="json-related-tools">
                 <h3>Related Developer Tools</h3>
-                <p>Explore other tools to work with your JSON data:</p>
-
-                
-                    <a href="/json-formatter">
-                        <i class="fa-solid fa-code" aria-hidden="true"></i>
-                        JSON Formatter
+                <p>Other converters and JSON tools:</p>
+                @foreach (var c in converterLinks.Where(x => x.Type != type))
+                {
+                    <a href="@c.Url">
+                        <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                        @c.Name
                     </a>
-
-                    <a href="/json-comparer">
-                        <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
-                        JSON Comparer
-                    </a>
-               
+                }
+                <a href="/json-formatter">
+                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    JSON Formatter
+                </a>
+                <a href="/json-comparer">
+                    <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+                    JSON Comparer
+                </a>
             </div>
-            </section>
-        
-          
+        </section>
 </main>
 
-    <script>
-        const selectedType = "@type";
-        document.getElementById("converterType").value = selectedType;
-    </script>
-
-<script src="~/js/json-converter.js"></script>
+<script>
+    document.getElementById("converterType").value = "@selectedType";
+</script>
+<script src="~/js/json-converter.js" asp-append-version="true"></script>
 <link rel="stylesheet"
       href="~/css/json-formatter.css"
       asp-append-version="true" />
-@section HeadContent {
 
-    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" ,
+@section HeadContent {
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs"
              view-data='new ViewDataDictionary(ViewData)
-         {
-                 ["Title"] = pageTitle,
-             ["Description"] = "Convert JSON to C#, SQL table schema, and TypeScript interfaces instantly. Free online JSON code converter tool for developers. Fast, accurate, and secure.",
-             ["keywords"] = "JSON to C#, JSON to SQL, JSON to TypeScript, JSON to TS Interface, JSON to C# Class, JSON Code Converter, JSON to Model Generator",
+             {
+                 ["Title"] = metaTitle,
+                 ["Description"] = metaDescription,
+                 ["keywords"] = keywords,
                  ["image"] = "json-converter-preview.png"
-     }' />
+             }' />
 }

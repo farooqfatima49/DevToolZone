@@ -1,14 +1,17 @@
-﻿
-@{
-    ViewData["Title"] = "BlobConverter";
-}
-
-@{
+﻿@{
     ViewData["Title"] = "Blob to File Converter";
+    // Unfinished utility that isn't linked from the site yet: keep it out of the
+    // index and free of ads until it has proper content.
+    ViewData["NoIndex"] = true;
 }
 
 <div class="container" style="max-width: 800px; margin-top: 30px;">
-    <h2>Blob / Binary to Document Converter</h2>
+    <h1>Blob / Binary to Document Converter</h1>
+    <p>
+        Paste a Base64 or hexadecimal string that represents a file, then select
+        <strong>Convert</strong> to rebuild the original file and download it.
+        Conversion happens in your browser.
+    </p>
 
     <textarea id="inputData"
               style="width:100%; height:300px; padding:10px; border:1px solid #ccc;"
@@ -25,4 +28,4 @@
     </a>
 </div>
 
-<script src="~/js/blobconverter.js"></script>
+<script src="~/js/BlobConverter.js"></script>
