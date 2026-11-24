@@ -15,7 +15,14 @@
         public string BaseUrl { get; set; }
         public string Model { get; set; }
         public int MaxOutputTokens { get; set; }
-        
 
+        /// <summary>Models tried in order when <see cref="Model"/> is overloaded or unavailable.</summary>
+        public List<string> FallbackModels { get; set; } = new();
+
+        /// <summary>Extra attempts per model for temporary errors (overloaded, 5xx, timeouts).</summary>
+        public int MaxRetries { get; set; } = 2;
+
+        /// <summary>Time limit for a single call to Gemini, in seconds.</summary>
+        public int RequestTimeoutSeconds { get; set; } = 30;
     }
 }

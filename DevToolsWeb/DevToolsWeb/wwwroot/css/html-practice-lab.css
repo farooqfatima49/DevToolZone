@@ -1,0 +1,247 @@
+/* =========================================================
+   HTML Magic Lab (/html-practice) — mobile layout
+   Loaded only on the lab page, after site.css, so these rules win
+   without affecting other pages.
+   ========================================================= */
+
+/* The code editor must never push the page sideways. */
+.html-magic-lab-page .code-editor { min-width: 0; }
+.html-magic-lab-page .editor-panel,
+.html-magic-lab-page .preview-panel { min-width: 0; }
+
+@media (max-width: 768px) {
+
+    /* ---- Reclaim horizontal space: one gutter instead of five ----
+       The layout's <main class="dw-main"> and the ad wrapper each add side padding
+       on phones; remove it on this page only. */
+    .dw-main:has(.html-magic-lab-page),
+    .dw-content-with-left-ad:has(.html-magic-lab-page) {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    main.html-magic-lab-page {
+        width: 100%;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .html-magic-lab-page .html-lab-container > .glass-card {
+        padding: 0;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .html-magic-lab-page .lab-practice-area {
+        padding: 0 14px 24px;
+    }
+
+    .html-magic-lab-page .tag-practice-section {
+        padding: 24px 0;
+    }
+
+    /* ---- Lab tab bar: tabs wrap into a tidy grid, nothing cut off ---- */
+    .html-magic-lab-page .lab-navbar {
+        position: static;
+        height: auto;
+        padding: 12px;
+    }
+
+    .html-magic-lab-page .lab-navbar .brand {
+        display: none; /* the avatars appear again right below in Professor Owl's message */
+    }
+
+    .html-magic-lab-page .lab-nav {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .html-magic-lab-page .lab-nav .certificate-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px; /* comfortable tap target */
+        padding: 8px 10px;
+        text-align: center;
+        white-space: nowrap;
+        background: #fff;
+    }
+
+    body.dark-mode .html-magic-lab-page .lab-nav .certificate-link {
+        background: transparent;
+    }
+
+    /* ---- Intro + progress ---- */
+    .html-magic-lab-page .lab-intro {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 20px 14px 8px;
+    }
+
+    .html-magic-lab-page .owl-message {
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .html-magic-lab-page .progress-card {
+        width: 100%;
+    }
+
+    .html-magic-lab-page .progress-header {
+        align-items: center;
+        gap: 10px;
+    }
+
+    .html-magic-lab-page .progress-header p,
+    .html-magic-lab-page .progress-header strong {
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    .html-magic-lab-page .progress-header p { flex: 1; }
+
+    .html-magic-lab-page .progress-dots {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .html-magic-lab-page .lab-book-promo {
+        margin: 16px 14px;
+    }
+
+    /* ---- "Build Your HTML Skills" heading: stacked, not side by side ---- */
+    .html-magic-lab-page .section-heading {
+        display: block;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .html-magic-lab-page .section-heading h2 {
+        font-size: 24px;
+        margin-bottom: 6px;
+    }
+
+    /* ---- Tag cards: 2 per row so kids scroll less ---- */
+    .html-magic-lab-page .tag-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .html-magic-lab-page .tag-card {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Content fills the card so every Practice button sits on the same line at the bottom. */
+    .html-magic-lab-page .tag-card .tag-card-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 14px;
+    }
+
+    .html-magic-lab-page .tag-card .tag-card-content p {
+        margin-bottom: 12px;
+    }
+
+    .html-magic-lab-page .tag-card .tag-card-content .practice-btn {
+        align-self: stretch;
+        width: 100%;
+        margin-top: auto;
+        min-height: 42px;
+    }
+
+    /* ---- Practice workspace ---- */
+    .html-magic-lab-page .practice-workspace {
+        margin-top: 20px;
+        border-radius: 12px;
+    }
+
+    .html-magic-lab-page .workspace-header {
+        height: auto;
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .html-magic-lab-page .back-button {
+        padding: 6px 0;
+        white-space: nowrap;
+    }
+
+    .html-magic-lab-page .workspace-title { white-space: nowrap; }
+
+    .html-magic-lab-page .challenge-box {
+        margin: 14px;
+        padding: 14px;
+        align-items: flex-start;
+    }
+
+    .html-magic-lab-page .challenge-avatar {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    .html-magic-lab-page .editor-layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 0 14px 14px;
+    }
+
+    /* Code keeps its real lines; long lines scroll sideways inside the editor. */
+    .html-magic-lab-page .code-editor textarea {
+        white-space: pre;
+        overflow-wrap: normal;
+        overflow-x: auto;
+        min-width: 0;
+        width: 100%;
+        min-height: 260px;
+        padding: 12px;
+        /* 16px stops iPhone Safari from zooming the page when the editor is tapped */
+        font-size: 16px;
+        line-height: 1.6;
+        tab-size: 2;
+    }
+
+    /* The fixed "1 2 3" gutter doesn't follow the real lines on a phone, so hide it. */
+    .html-magic-lab-page .line-numbers {
+        display: none;
+    }
+
+    .html-magic-lab-page .run-button {
+        width: calc(100% - 24px);
+        padding: 13px;
+        font-size: 15px;
+    }
+
+    .html-magic-lab-page .preview-window {
+        padding: 14px;
+        overflow-x: auto;
+    }
+
+    .html-magic-lab-page .preview-window img,
+    .html-magic-lab-page .preview-window iframe {
+        max-width: 100%;
+    }
+
+    .html-magic-lab-page .practice-next-container {
+        padding: 0 14px 16px;
+    }
+
+    .html-magic-lab-page .practice-next-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 340px) {
+    /* Very narrow phones: one card per row */
+    .html-magic-lab-page .tag-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}

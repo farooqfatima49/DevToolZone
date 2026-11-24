@@ -32,6 +32,7 @@ namespace DevToolsWeb.Controllers
             ("/base64-encoder-decoder", "monthly", "0.8"),
             ("/javascript-obfuscator", "monthly", "0.7"),
             ("/html-practice", "monthly", "0.8"),
+            ("/html-practice-book", "weekly", "0.9"),
             ("/about", "yearly", "0.5"),
             ("/faq", "monthly", "0.5"),
             ("/contact", "yearly", "0.4"),

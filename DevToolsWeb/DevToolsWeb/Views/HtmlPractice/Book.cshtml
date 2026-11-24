@@ -1,0 +1,567 @@
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    ViewData["Title"] = "HTML Book for Kids Ages 6-9 | Pixel Panda's HTML Adventures";
+
+    // ===== BOOK SETTINGS — edit these values =====
+    // WhatsApp number in international format, digits only (country code + number, no "+", spaces or dashes).
+    const string WhatsAppNumber = "923204310856";
+    const string AmazonUrl = "https://www.amazon.com/Pixel-Pandas-HTML-Adventures-Website-ebook/dp/B0HMNZ1GPL";
+    const string BookTitle = "Pixel Panda's HTML Adventures";
+    const int PricePkr = 950;
+
+    // Drop the images into wwwroot/images/book/ with these names.
+    // Any image that is missing shows a styled placeholder instead of a broken image.
+    const string CoverImage = "/images/book/cover.jpg";
+    var previewPages = new[]
+    {
+        new { Image = "/images/book/page-1.jpg", Caption = "Meet Pixel Panda" },
+        new { Image = "/images/book/page-2.jpg", Caption = "Your Adventure begins" },
+        new { Image = "/images/book/page-3.jpg", Caption = "Welcome to Code Kingdom" },
+    };
+    var lockedChapters = new[] { "Headings & Paragraphs", "Images & Links", "Buttons & Your First Website", "Final Challenge & Certificate" };
+    // ==============================================
+
+    var whatsAppMessage = $"Hi! I'd like to order the book \"{BookTitle}\" for Rs {PricePkr}. Please share the details.";
+    var whatsAppUrl = $"https://wa.me/{WhatsAppNumber}?text={Uri.EscapeDataString(whatsAppMessage)}";
+
+    var baseUrl = (Configuration["AppSettings:BaseUrl"] ?? "").TrimEnd('/');
+    var pageUrl = $"{baseUrl}/html-practice-book";
+
+    // Shared by the social share buttons.
+    var shareText = $"{BookTitle} – a fun HTML coding book for kids aged 6-9 with activities and a free certificate! 🐼📘";
+    var shareTextEncoded = Uri.EscapeDataString(shareText);
+    var pageUrlEncoded = Uri.EscapeDataString(pageUrl);
+
+    // Visible FAQ + FAQPage structured data (answers people search for).
+    var faqs = new List<dynamic>
+    {
+        new { Question = "What is Pixel Panda's HTML Adventures?", Answer = "Pixel Panda's HTML Adventures: The Lost Magic Website is an illustrated HTML coding book for kids. Children join Pixel Panda and Professor Owl on a story-driven adventure and learn real HTML tags through fun activities and practice exercises." },
+        new { Question = "What age is this HTML book for?", Answer = "The book is written for children aged 6 to 9 and for complete beginners. No coding experience is required." },
+        new { Question = "How much does the book cost in Pakistan?", Answer = "The book costs Rs 950. You can order it on WhatsApp or buy it from Amazon." },
+        new { Question = "How do I order the book?", Answer = "Tap the Order on WhatsApp button to send us a ready-made order message, or open the book's Amazon page and buy it there." },
+        new { Question = "Does the book come with a certificate?", Answer = "Yes. Every book ordered on WhatsApp or Amazon comes with a free physical certificate that children can keep and display." },
+        new { Question = "Which HTML tags will my child learn?", Answer = "Children learn the building blocks of a web page: html, head, title, body, h1, p, img, a and button, and use them to build their first website." },
+        new { Question = "Does my child need a computer to use the book?", Answer = "The activities can be done on paper. Children who have a computer can also type the code in the free online HTML Magic Lab and see their web page come alive instantly." },
+        new { Question = "Is this a good first coding book for kids?", Answer = "Yes. The book uses a story, friendly characters, colourful illustrations and short activities so children learn coding step by step without feeling overwhelmed." }
+    };
+
+    var jsonOptions = new System.Text.Json.JsonSerializerOptions
+    {
+        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.Default
+    };
+
+    var bookSchema = new Dictionary<string, object?>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "Book",
+        ["name"] = BookTitle,
+        ["alternateName"] = "Pixel Panda's HTML Adventures: The Lost Magic Website",
+        ["url"] = pageUrl,
+        ["image"] = new[] { $"{baseUrl}{CoverImage}", $"{baseUrl}/images/book/back.jpg" },
+        ["inLanguage"] = "en",
+        ["genre"] = new[] { "Children's coding book", "Computer programming for kids" },
+        ["about"] = new[] { "HTML", "Web development", "Coding for kids" },
+        ["keywords"] = "HTML book for kids, coding book for kids, learn HTML for children, kids programming book Pakistan",
+        ["audience"] = new Dictionary<string, object>
+        {
+            ["@type"] = "PeopleAudience",
+            ["audienceType"] = "Children and beginners learning HTML",
+            ["suggestedMinAge"] = 6,
+            ["suggestedMaxAge"] = 9
+        },
+        ["educationalLevel"] = "Beginner",
+        ["description"] = "An illustrated HTML practice book for kids aged 6-9. Children learn real HTML tags with Pixel Panda and Professor Owl, complete hands-on activities and get a free physical certificate.",
+        ["offers"] = new Dictionary<string, object>
+        {
+            ["@type"] = "Offer",
+            ["price"] = PricePkr.ToString(),
+            ["priceCurrency"] = "PKR",
+            ["availability"] = "https://schema.org/InStock",
+            ["url"] = pageUrl
+        }
+    };
+
+    var breadcrumbSchema = new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "BreadcrumbList",
+        ["itemListElement"] = new object[]
+        {
+            new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 1, ["name"] = "Home", ["item"] = $"{baseUrl}/" },
+            new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 2, ["name"] = "HTML Practice Lab", ["item"] = $"{baseUrl}/html-practice" },
+            new Dictionary<string, object> { ["@type"] = "ListItem", ["position"] = 3, ["name"] = "HTML Book for Kids", ["item"] = pageUrl }
+        }
+    };
+
+    var faqSchema = new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "FAQPage",
+        ["mainEntity"] = faqs.Select(f => (object)new Dictionary<string, object>
+        {
+            ["@type"] = "Question",
+            ["name"] = (string)f.Question,
+            ["acceptedAnswer"] = new Dictionary<string, object> { ["@type"] = "Answer", ["text"] = (string)f.Answer }
+        }).ToList()
+    };
+
+    var schemaJson = System.Text.Json.JsonSerializer.Serialize(new object[] { bookSchema, breadcrumbSchema, faqSchema }, jsonOptions);
+
+    var learnTags = new[]
+    {
+        new { Tag = "html", Text = "The main container of every web page" },
+        new { Tag = "head", Text = "Hidden information about the page" },
+        new { Tag = "title", Text = "The name shown on the browser tab" },
+        new { Tag = "body", Text = "Everything you see on the page" },
+        new { Tag = "h1", Text = "Big, bold headings" },
+        new { Tag = "p", Text = "Paragraphs of text" },
+        new { Tag = "img", Text = "Pictures and images" },
+        new { Tag = "a", Text = "Links to other pages" },
+        new { Tag = "button", Text = "Buttons you can click" },
+    };
+}
+
+<main class="book-page">
+
+    <!-- ================= HERO ================= -->
+    <section class="book-hero">
+        <div class="book-hero-bg" aria-hidden="true">
+            <span class="floating-tag t1">&lt;h1&gt;</span>
+            <span class="floating-tag t2">&lt;img&gt;</span>
+            <span class="floating-tag t3">&lt;a&gt;</span>
+            <span class="floating-tag t4">&lt;p&gt;</span>
+            <span class="floating-tag t5">&lt;button&gt;</span>
+        </div>
+
+        <div class="book-hero-inner">
+
+            <!-- 3D COVER -->
+            <div class="book-cover-stage">
+                <div class="book-3d" tabindex="0" aria-label="@BookTitle book — front and back cover">
+                    <div class="book-3d-front">
+                        <img src="@CoverImage" alt="Pixel Panda's HTML Adventures: The Lost Magic Website – HTML coding book for kids ages 6-9, front cover"
+                             width="297" height="385" fetchpriority="high"
+                             onerror="this.parentElement.classList.add('is-missing'); this.remove();" />
+                        <div class="cover-fallback" aria-hidden="true">
+                            <span class="cover-fallback-badge">HTML</span>
+                            <div class="cover-fallback-chars">🐼🦉</div>
+                            <strong>Pixel Panda's</strong>
+                            <span>HTML Adventures</span>
+                        </div>
+                    </div>
+                    <div class="book-3d-pages" aria-hidden="true"></div>
+                    <div class="book-3d-spine" aria-hidden="true"></div>
+                    <div class="book-3d-back">
+                        <img src="/images/book/back.jpg" alt="Back cover of Pixel Panda's HTML Adventures showing the HTML tags kids learn"
+                             width="600" height="776" />
+                    </div>
+                </div>
+                <div class="book-shadow" aria-hidden="true"></div>
+                <span class="cover-sticker">Now on<br /><strong>Amazon</strong></span>
+            </div>
+
+            <!-- INFO -->
+            <div class="book-hero-info">
+                <nav class="book-breadcrumb" aria-label="Breadcrumb">
+                    <a href="/">Home</a> <span aria-hidden="true">›</span>
+                    <a href="/html-practice">HTML Practice Lab</a> <span aria-hidden="true">›</span>
+                    <span aria-current="page">HTML Book for Kids</span>
+                </nav>
+
+                <span class="book-eyebrow">📘 HTML coding book for kids · Ages 6–9</span>
+
+                <h1>@BookTitle <span class="book-h1-sub">The Lost Magic Website</span></h1>
+
+                <p class="book-lead">
+                    A fun, illustrated <strong>HTML book for kids</strong>. Children join Pixel Panda and
+                    Professor Owl to learn real HTML, complete hands-on coding activities on every page, and
+                    get a <strong>free physical certificate</strong> with every book. Perfect as a first
+                    coding book — no experience needed.
+                </p>
+
+                <ul class="book-highlights">
+                    <li><span>👧</span> Ages 6–9 · Beginner</li>
+                    <li><span>✏️</span> Hands-on activities</li>
+                    <li><span>🧩</span> 9 real HTML tags</li>
+                    <li><span>🎓</span> Free physical certificate</li>
+                </ul>
+
+                <div class="book-price-card">
+                    <div class="book-price">
+                        <small>Special price</small>
+                        <strong>Rs @PricePkr</strong>
+                    </div>
+                    <div class="book-cta-group">
+                        <a href="@whatsAppUrl" target="_blank" rel="noopener" class="book-btn book-btn-whatsapp">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            Order on WhatsApp
+                        </a>
+                        <a href="@AmazonUrl" target="_blank" rel="noopener" class="book-btn book-btn-amazon">
+                            <i class="fa-brands fa-amazon" aria-hidden="true"></i>
+                            Buy on Amazon
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= WHAT'S INSIDE ================= -->
+    <section class="book-section">
+        <div class="book-section-heading">
+            <span class="book-chip">What's inside</span>
+            <h2>Learn it. Practice it. Earn it.</h2>
+            <p>Every chapter turns an HTML tag into a small adventure your child can complete on paper and on screen.</p>
+        </div>
+
+        <div class="book-feature-grid">
+            <article class="book-feature f-learn">
+                <div class="book-feature-icon">📖</div>
+                <h3>Learn with stories</h3>
+                <p>Pixel Panda and Professor Owl explain each HTML tag in simple, friendly language made for young learners.</p>
+            </article>
+            <article class="book-feature f-practice">
+                <div class="book-feature-icon">✏️</div>
+                <h3>Practice activities</h3>
+                <p>Fill-in-the-tag puzzles, code-writing exercises and mini challenges help children practise what they just learned.</p>
+            </article>
+            <article class="book-feature f-lab">
+                <div class="book-feature-icon">💻</div>
+                <h3>Try it in the Magic Lab</h3>
+                <p>Every lesson pairs with the free <a href="/html-practice">HTML Magic Lab</a>, so kids can type the code and see it come alive.</p>
+            </article>
+            <article class="book-feature f-cert">
+                <div class="book-feature-icon">🎓</div>
+                <h3>Physical certificate</h3>
+                <p>Every book comes with a free printed certificate — something to proudly show family and friends.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ================= WHAT KIDS LEARN ================= -->
+    <section class="book-section book-learn">
+        <div class="book-section-heading">
+            <span class="book-chip">What your child will learn</span>
+            <h2>9 HTML tags. One real website.</h2>
+            <p>Step by step, kids learn the building blocks every web page is made of — and use them to build their very first website.</p>
+        </div>
+
+        <ul class="book-tag-grid">
+            @foreach (var t in learnTags)
+            {
+                <li>
+                    <code>&lt;@t.Tag&gt;</code>
+                    <span>@t.Text</span>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <!-- ================= WHO IS IT FOR ================= -->
+    <section class="book-section book-for">
+        <div class="book-for-inner">
+            <div>
+                <span class="book-chip">Who is it for?</span>
+                <h2>The perfect first coding book for kids</h2>
+                <p>
+                    Screens are everywhere — this book helps children understand how the websites they use are actually made.
+                    It turns coding into a story, so learning HTML feels like an adventure rather than homework.
+                </p>
+            </div>
+            <ul class="book-for-list">
+                <li><strong>👨‍👩‍👧 Parents</strong><span>A screen-smart gift that builds real skills, confidence and creativity.</span></li>
+                <li><strong>🏫 Teachers & schools</strong><span>Ready-made, activity-based lessons for computer class or coding clubs.</span></li>
+                <li><strong>🧒 Curious kids (6–9)</strong><span>No experience needed — just curiosity and a pencil.</span></li>
+                <li><strong>🎁 Gift givers</strong><span>A meaningful birthday or Eid gift that comes with its own certificate.</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ================= PEEK INSIDE ================= -->
+    <section class="book-section book-peek">
+        <div class="book-section-heading">
+            <span class="book-chip">Peek inside</span>
+            <h2>Flip through a few pages</h2>
+            <p>Tap a page to take a closer look. The rest of the adventure unlocks when you get the book.</p>
+        </div>
+
+        <div class="book-pages-grid">
+            <button type="button" class="book-page-card is-open" data-src="@CoverImage" data-caption="Front cover">
+                <span class="page-frame">
+                    <img src="@CoverImage" alt="Front cover of @BookTitle" loading="lazy"
+                         onerror="this.parentElement.classList.add('is-missing'); this.remove();" />
+                    <span class="page-fallback"><span>🐼</span>Cover</span>
+                </span>
+                <span class="page-caption"><span class="page-tag free">Free</span> Front cover</span>
+            </button>
+
+            @foreach (var pg in previewPages)
+            {
+                <button type="button" class="book-page-card is-open" data-src="@pg.Image" data-caption="@pg.Caption">
+                    <span class="page-frame">
+                        <img src="@pg.Image" alt="@pg.Caption — sample page" loading="lazy"
+                             onerror="this.parentElement.classList.add('is-missing'); this.remove();" />
+                        <span class="page-fallback"><span>📄</span>Sample page</span>
+                    </span>
+                    <span class="page-caption"><span class="page-tag free">Free</span> @pg.Caption</span>
+                </button>
+            }
+
+            @foreach (var chapter in lockedChapters)
+            {
+                <div class="book-page-card is-locked" aria-label="@chapter — locked page">
+                    <span class="page-frame">
+                        <span class="locked-lines" aria-hidden="true">
+                            <i></i><i></i><i class="short"></i><i class="box"></i><i></i><i class="short"></i>
+                        </span>
+                        <span class="locked-overlay">
+                            <span class="lock-icon">🔒</span>
+                            <span>Unlock with the book</span>
+                        </span>
+                    </span>
+                    <span class="page-caption"><span class="page-tag locked">Locked</span> @chapter</span>
+                </div>
+            }
+        </div>
+
+        <div class="book-unlock-banner">
+            <div>
+                <strong>Want to see every page?</strong>
+                <span>Get your copy for just Rs @PricePkr and unlock the full adventure.</span>
+            </div>
+            <a href="#order" class="book-btn book-btn-primary">Unlock all pages <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+        </div>
+    </section>
+
+    <!-- ================= CERTIFICATE ================= -->
+    <section class="book-section book-cert">
+        <div class="book-cert-inner">
+            <div class="book-cert-visual" aria-hidden="true">
+                <div class="mini-cert">
+                    <span class="mini-cert-ribbon">🏅</span>
+                    <small>Certificate of Completion</small>
+                    <strong>Your Child's Name</strong>
+                    <span>has completed</span>
+                    <em>Pixel Panda's HTML Adventures</em>
+                    <div class="mini-cert-sign"><span>🐼</span><span>🦉</span></div>
+                </div>
+            </div>
+            <div class="book-cert-text">
+                <span class="book-chip">The reward</span>
+                <h2>A real certificate they can hold</h2>
+                <p>
+                    Learning to code is a big achievement. Every book ordered on WhatsApp or Amazon comes with a
+                    <strong>free physical certificate</strong> to celebrate it — perfect for the
+                    fridge, the classroom wall or a school portfolio.
+                </p>
+                <ul class="book-checklist">
+                    <li>Order the book on WhatsApp or Amazon</li>
+                    <li>Get a free physical certificate with your book</li>
+                    <li>Complete the activities and celebrate your new web-builder! 🎉</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ORDER ================= -->
+    <section class="book-section book-order" id="order">
+        <div class="book-section-heading">
+            <span class="book-chip">Get your copy</span>
+            <h2>Two easy ways to order</h2>
+        </div>
+
+        <div class="book-order-grid">
+            <article class="order-card order-whatsapp">
+                <div class="order-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></div>
+                <h3>Order on WhatsApp</h3>
+                <div class="order-price">Rs @PricePkr</div>
+                <ol>
+                    <li>Tap the button below</li>
+                    <li>Send the pre-filled message</li>
+                    <li>We'll confirm your order and delivery details</li>
+                </ol>
+                <a href="@whatsAppUrl" target="_blank" rel="noopener" class="book-btn book-btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp
+                </a>
+            </article>
+
+            <article class="order-card order-amazon">
+                <div class="order-icon"><i class="fa-brands fa-amazon" aria-hidden="true"></i></div>
+                <h3>Order from Amazon</h3>
+                <div class="order-price order-price-sub">Available on Amazon</div>
+                <ol>
+                    <li>Open the book's Amazon page</li>
+                    <li>Add it to your cart</li>
+                    <li>Checkout the way you always do</li>
+                </ol>
+                <a href="@AmazonUrl" target="_blank" rel="noopener" class="book-btn book-btn-amazon">
+                    <i class="fa-brands fa-amazon" aria-hidden="true"></i> View on Amazon
+                </a>
+            </article>
+        </div>
+    </section>
+
+    <!-- ================= SHARE ================= -->
+    <section class="book-section book-share" aria-labelledby="shareHeading">
+        <div class="book-share-inner">
+            <div>
+                <h2 id="shareHeading">Know a little coder? Share the adventure! 🐼</h2>
+                <p>Send this page to parents, teachers and family groups.</p>
+            </div>
+            <div class="book-share-buttons">
+                <a class="share-btn share-whatsapp" target="_blank" rel="noopener"
+                   href="https://wa.me/?text=@(shareTextEncoded)%20@(pageUrlEncoded)" aria-label="Share on WhatsApp">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span>
+                </a>
+                @* <a class="share-btn share-facebook" target="_blank" rel="noopener"
+                   href="https://www.facebook.com/sharer/sharer.php?u=@pageUrlEncoded" aria-label="Share on Facebook">
+                    <i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span>
+                </a>
+                <a class="share-btn share-x" target="_blank" rel="noopener"
+                   href="https://twitter.com/intent/tweet?text=@shareTextEncoded&amp;url=@pageUrlEncoded" aria-label="Share on X">
+                    <i class="fa-brands fa-x-twitter" aria-hidden="true"></i><span>X</span>
+                </a>
+                <a class="share-btn share-linkedin" target="_blank" rel="noopener"
+                   href="https://www.linkedin.com/sharing/share-offsite/?url=@pageUrlEncoded" aria-label="Share on LinkedIn">
+                    <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span>
+                </a> *@
+                <button type="button" class="share-btn share-copy" id="bookCopyLink" data-url="@pageUrl">
+                    <i class="fa-solid fa-link" aria-hidden="true"></i><span>Copy link</span>
+                </button>
+                <button type="button" class="share-btn share-native" id="bookNativeShare" hidden
+                        data-url="@pageUrl" data-text="@shareText">
+                    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span>Share</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="book-section book-faq">
+        <div class="book-section-heading">
+            <span class="book-chip">FAQ</span>
+            <h2>Questions parents ask</h2>
+        </div>
+        <div class="book-faq-list">
+            @foreach (var f in faqs)
+            {
+                <details class="book-faq-item">
+                    <summary>@f.Question</summary>
+                    <p>@f.Answer</p>
+                </details>
+            }
+        </div>
+    </section>
+
+    <!-- ================= LAB CTA ================= -->
+    <section class="book-lab-cta">
+        <div>
+            <span class="book-lab-chars" aria-hidden="true">🐼🦉</span>
+            <h2>Not ready yet? Start practising for free.</h2>
+            <p>Try the HTML Magic Lab online — the same characters, live code and a completion certificate.</p>
+        </div>
+        <a href="/html-practice" class="book-btn book-btn-light">Open HTML Magic Lab <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </section>
+</main>
+
+<!-- PAGE LIGHTBOX -->
+<div class="book-lightbox" id="bookLightbox" role="dialog" aria-modal="true" aria-label="Page preview" hidden>
+    <button type="button" class="book-lightbox-close" aria-label="Close preview">&times;</button>
+    <button type="button" class="book-lightbox-nav prev" aria-label="Previous page">&#8249;</button>
+    <figure>
+        <img id="bookLightboxImg" alt="" />
+        <figcaption id="bookLightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="book-lightbox-nav next" aria-label="Next page">&#8250;</button>
+</div>
+
+<script>
+    (function () {
+        var box = document.getElementById('bookLightbox');
+        var img = document.getElementById('bookLightboxImg');
+        var cap = document.getElementById('bookLightboxCaption');
+        var index = 0;
+
+        // Only pages whose image actually loaded can be opened.
+        function pages() {
+            return Array.prototype.filter.call(
+                document.querySelectorAll('.book-page-card.is-open'),
+                function (c) { return !c.querySelector('.page-frame.is-missing'); });
+        }
+
+        function show(i) {
+            var list = pages();
+            if (!list.length) return;
+            index = (i + list.length) % list.length;
+            img.src = list[index].dataset.src;
+            img.alt = list[index].dataset.caption;
+            cap.textContent = list[index].dataset.caption;
+        }
+
+        function close() { box.hidden = true; document.body.style.overflow = ''; }
+
+        document.querySelectorAll('.book-page-card.is-open').forEach(function (card) {
+            card.addEventListener('click', function () {
+                var i = pages().indexOf(card);
+                if (i < 0) return;
+                show(i);
+                box.hidden = false;
+                document.body.style.overflow = 'hidden';
+                box.querySelector('.book-lightbox-close').focus();
+            });
+        });
+
+        box.querySelector('.book-lightbox-close').addEventListener('click', close);
+        box.querySelector('.prev').addEventListener('click', function () { show(index - 1); });
+        box.querySelector('.next').addEventListener('click', function () { show(index + 1); });
+        box.addEventListener('click', function (e) { if (e.target === box) close(); });
+        document.addEventListener('keydown', function (e) {
+            if (box.hidden) return;
+            if (e.key === 'Escape') close();
+            if (e.key === 'ArrowLeft') show(index - 1);
+            if (e.key === 'ArrowRight') show(index + 1);
+        });
+    })();
+
+    // Share buttons: copy link + the phone's native share sheet where supported.
+    (function () {
+        var copyBtn = document.getElementById('bookCopyLink');
+        var nativeBtn = document.getElementById('bookNativeShare');
+
+        copyBtn.addEventListener('click', function () {
+            var label = copyBtn.querySelector('span');
+            var done = function () {
+                label.textContent = 'Copied!';
+                setTimeout(function () { label.textContent = 'Copy link'; }, 2000);
+            };
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(copyBtn.dataset.url).then(done, function () { window.prompt('Copy this link:', copyBtn.dataset.url); });
+            } else {
+                window.prompt('Copy this link:', copyBtn.dataset.url);
+            }
+        });
+
+        if (navigator.share) {
+            nativeBtn.hidden = false;
+            nativeBtn.addEventListener('click', function () {
+                navigator.share({ title: document.title, text: nativeBtn.dataset.text, url: nativeBtn.dataset.url }).catch(function () { });
+            });
+        }
+    })();
+</script>
+
+@section HeadContent {
+    <link rel="stylesheet" href="~/css/book.css" asp-append-version="true" />
+    <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="new List<dynamic>()"
+             view-data='new ViewDataDictionary(ViewData)
+{
+    ["Title"] = "HTML Book for Kids Ages 6-9 – Pixel Panda’s HTML Adventures",
+    ["Description"] = "Fun HTML coding book for kids aged 6-9. Learn 9 real HTML tags with Pixel Panda, do hands-on activities and get a free certificate. Rs 950 – order on WhatsApp.",
+    ["keywords"] = "HTML book for kids, coding book for kids, coding book for kids Pakistan, learn HTML for children, HTML for kids, kids programming book, first coding book for kids, web design book for kids, HTML activity book, coding gift for kids, Pixel Panda HTML Adventures, The Lost Magic Website",
+    ["image"] = "book/cover.jpg" }' />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:image:alt" content="Pixel Panda’s HTML Adventures – HTML coding book for kids" />
+    <meta property="og:locale" content="en_PK" />
+    <link rel="preload" as="image" href="/images/book/cover.jpg" fetchpriority="high" />
+    <script type="application/ld+json">@Html.Raw(schemaJson)</script>
+}

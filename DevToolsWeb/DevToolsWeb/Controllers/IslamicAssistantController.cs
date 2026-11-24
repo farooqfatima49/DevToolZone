@@ -6,9 +6,15 @@ using System.ComponentModel.DataAnnotations;
 
 
 
+/// <summary>
+/// Islamic Assistant: answers questions using the Gemini AI model.
+/// Rate limited to 10 requests per minute.
+/// </summary>
 [ApiController]
 [Route("api/islamic-assistant")]
 [EnableRateLimiting("ai")]
+[Produces("application/json")]
+[Tags("Islamic Assistant")]
 public sealed class IslamicAssistantController : ControllerBase
 {
     private readonly GeminiService _geminiService;
@@ -22,7 +28,10 @@ public sealed class IslamicAssistantController : ControllerBase
         _logger = logger;
     }
 
+    /// <summary>Checks that the Islamic Assistant API is running.</summary>
+    /// <response code="200">The API is running.</response>
     [HttpGet("health")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     public IActionResult Health()
     {
         return Ok(new
@@ -32,7 +41,31 @@ public sealed class IslamicAssistantController : ControllerBase
         });
     }
 
+    /// <summary>Asks the assistant a question and returns the AI-generated answer.</summary>
+    /// <remarks>
+    /// Example request:
+    ///
+    ///     POST /api/islamic-assistant/ask
+    ///     { "question": "What are the five pillars of Islam?" }
+    ///
+    /// Each call uses AI quota.
+    /// </remarks>
+    /// <param name="request">The question, 2 to 1000 characters.</param>
+    /// <param name="cancellationToken">Cancels the request if the client disconnects.</param>
+    /// <response code="200">The answer, with a disclaimer.</response>
+    /// <response code="400">The question is missing, too short or too long.</response>
+    /// <response code="429">Too many requests, or the AI quota is exhausted.</response>
+    /// <response code="502">The AI provider failed or returned no usable answer.</response>
+    /// <response code="503">The AI service is not configured.</response>
+    /// <response code="504">The AI request timed out.</response>
     [HttpPost("ask")]
+    [Consumes("application/json")]
+    [ProducesResponseType(typeof(AskResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
+    [ProducesResponseType(StatusCodes.Status502BadGateway)]
+    [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+    [ProducesResponseType(StatusCodes.Status504GatewayTimeout)]
     public async Task<ActionResult<AskResponse>> Ask(
         [FromBody] AskRequest request,
         CancellationToken cancellationToken)

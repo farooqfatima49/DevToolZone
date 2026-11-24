@@ -9,5 +9,12 @@ namespace DevToolsWeb.Controllers
         {
             return View();
         }
+
+        // Companion book page for the HTML Magic Lab (Pixel Panda's HTML Adventures).
+        [Route("html-practice-book")]
+        public IActionResult Book()
+        {
+            return View();
+        }
     }
 }

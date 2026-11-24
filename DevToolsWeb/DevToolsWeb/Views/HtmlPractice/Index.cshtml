@@ -129,6 +129,10 @@
                        id="certificateNav">
                         🔒 Certificate
                     </a>
+
+                    <a href="/html-practice-book" class="certificate-link">
+                        📘 Book
+                    </a>
                 </nav>
 
             </header>
@@ -186,12 +190,22 @@
 
             </section>
 
+            <!-- BOOK PROMO -->
+            <a href="/html-practice-book" class="lab-book-promo">
+                <span class="lab-book-promo-icon" aria-hidden="true">📘</span>
+                <span class="lab-book-promo-text">
+                    <strong>Pixel Panda's HTML Adventures — now a book!</strong>
+                    <span>Practice activities for kids plus a physical certificate. Just Rs 950.</span>
+                </span>
+                <span class="lab-book-promo-cta">See the book →</span>
+            </a>
+
             <div id="htmlLabMessage"
                  class="html-lab-message"
                  role="status"
                  aria-live="polite"></div>
 
-            <main id="practice">
+            <div id="practice" class="lab-practice-area">
 
                 <!-- HTML TAG SELECTION -->
                 <section class="tag-practice-section">
@@ -485,7 +499,7 @@
 
                 </section>
 
-            </main>
+            </div>
 
         </section>
 
@@ -689,6 +703,8 @@
 
 <script src="~/js/html-practice-lab.js"></script>
 @section HeadContent {
+    <link rel="stylesheet" href="~/css/book.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/html-practice-lab.css" asp-append-version="true" />
     <partial name="~/Views/Shared/PartialViews/_SeoMetaTags.cshtml" model="faqs" 
     view-data='new ViewDataDictionary(ViewData) 
 {

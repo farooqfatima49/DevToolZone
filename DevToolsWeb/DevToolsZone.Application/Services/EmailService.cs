@@ -21,7 +21,7 @@ namespace Services.Email
             ValidateSettings();
 
             // Gmail shows app passwords as "abcd efgh ijkl mnop"; the spaces are not part of the password.
-            var password = _settings.Password.Replace(" ", string.Empty);
+          //  var password = _settings.Password.Replace(" ", string.Empty);
             var host = string.IsNullOrWhiteSpace(_settings.SmtpServer) ? "smtp.gmail.com" : _settings.SmtpServer;
             var port = _settings.Port > 0 ? _settings.Port : 587;
 
@@ -44,7 +44,7 @@ namespace Services.Email
                 EnableSsl = true,
                 DeliveryMethod = SmtpDeliveryMethod.Network,
                 UseDefaultCredentials = false,
-                Credentials = new NetworkCredential(_settings.Username, password),
+                Credentials = new NetworkCredential(_settings.Username, _settings.Password),
                 Timeout = TimeoutMs
             };
 

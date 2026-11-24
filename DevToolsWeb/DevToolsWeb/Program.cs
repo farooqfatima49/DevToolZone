@@ -1,6 +1,7 @@
 using CounterApp.AI.Api.Services;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.OpenApi.Models;
 using Services;
 using Services.Email;
 using System.IO.Compression;
@@ -9,6 +10,29 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// ---- Swagger / OpenAPI ----
+// Only JSON API endpoints (routes under /api) are documented. The MVC page controllers
+// have no HTTP-verb attributes and would otherwise make Swashbuckle fail.
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "DevToolsWorld API",
+        Version = "v1",
+        Description = "Public JSON APIs used by DevToolsWorld tools."
+    });
+
+    options.DocInclusionPredicate((_, apiDescription) =>
+        apiDescription.RelativePath?.StartsWith("api/", StringComparison.OrdinalIgnoreCase) == true);
+
+    var xmlFile = Path.Combine(AppContext.BaseDirectory, $"{typeof(Program).Assembly.GetName().Name}.xml");
+    if (File.Exists(xmlFile))
+    {
+        options.IncludeXmlComments(xmlFile);
+    }
+});
 builder.Services.AddHttpClient<GeminiService>(client =>
 {
     client.Timeout = TimeSpan.FromSeconds(240);
@@ -104,10 +128,23 @@ app.Use(async (context, next) =>
 
 app.UseStaticFiles();
 
+// Swagger UI at /swagger. On by default in Development only; set "Swagger:Enabled": true
+// to expose it elsewhere (the /api/islamic-assistant/ask endpoint uses paid AI quota).
+if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger:Enabled"))
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "DevToolsWorld API v1");
+        options.DocumentTitle = "DevToolsWorld API";
+    });
+}
+
 // Friendly, non-indexed error pages for browser requests (404 etc.).
 // API endpoints keep their own JSON/plain status responses.
 app.UseWhen(
     context => !context.Request.Path.StartsWithSegments("/api")
+               && !context.Request.Path.StartsWithSegments("/swagger")
                && !context.Request.Path.StartsWithSegments("/contact/send"),
     branch => branch.UseStatusCodePagesWithReExecute("/error/{0}"));
 
