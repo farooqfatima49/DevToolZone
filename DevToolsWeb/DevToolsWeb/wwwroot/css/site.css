@@ -77,17 +77,21 @@ html {
     font-size: 14px;
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .main-content {
     flex: 1;
     padding-bottom: 20px;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .page-bg {
     min-height: 100vh;
     padding: 60px 20px;
     display: flex;
     justify-content: center;
 }
+*/
 
 
 .glass-card {
@@ -141,12 +145,14 @@ h1 {
     color: var(--text-color);
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .subtitle {
     text-align: center;
     color: var(--subtitle-color);
     margin-bottom: 30px;
     opacity: 0.8;
 }
+*/
 
 
 /*.top-bar {
@@ -207,34 +213,44 @@ h1 {
 
 
 
+/* UNUSED (not referenced anywhere in the site):
 .editor-box {
     flex: 1;
     min-width: 300px;
     display: flex;
     flex-direction: column;
 }
+*/
 
-    .editor-box label {
+    /* UNUSED (not referenced anywhere in the site):
+.editor-box label {
         margin-bottom: 10px;
         font-weight: 600;
         color: #333
     }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .resultbox {
     background: #F8F9FA;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .card-body label {
     margin-bottom: 10px;
     font-weight: 600;
     color: var(--text-white-bg)
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .card-panel label {
     margin-bottom: 10px;
     font-weight: 600;
     color: #333
 }
+*/
 
 textarea {
     height: 600px;
@@ -255,6 +271,7 @@ textarea {
         outline: none;
     }
 
+/* UNUSED (not referenced anywhere in the site):
 .contact-box input,
 .contact-box textarea {
     width: 100%;
@@ -266,18 +283,23 @@ textarea {
     transition: all 0.3s ease;
     outline: none;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 body.dark-mode .contact-box input,
 body.dark-mode .contact-box textarea {
     border: 1px solid #555;
 }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .contact-box input:focus,
 .contact-box textarea:focus {
     border-color: #007bff;
     box-shadow: 0 0 5px rgba(0,123,255,0.5);
 }
+*/
 
 
 
@@ -291,10 +313,12 @@ button {
         transform: translateY(-1px);
     }
 
+/* UNUSED (not referenced anywhere in the site):
 .button-group {
     margin-top: 35px;
     text-align: center;
 }
+*/
 
 
 .btn-light {
@@ -355,6 +379,7 @@ button {
 }
 
 
+/* UNUSED (not referenced anywhere in the site):
 .faq-card {
     background: rgba(255, 255, 255, 0.85);
     border-radius: 15px;
@@ -364,6 +389,7 @@ button {
     box-shadow: 0 8px 25px rgba(0,0,0,0.1);
     backdrop-filter: blur(10px);
 }
+*/
 
 .faq-item {
     border-bottom: 1px solid var(--border-color);
@@ -408,14 +434,18 @@ button {
         background: var(--btn-devTool-dark-bg-hov);
     }
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .page-bg.faq-page {
     background: var(--btn-devTool-dark-col);
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .faq-card {
     background: rgba(40, 40, 40, 0.85);
     color: #ddd;
 }
+*/
 
 .faq-answer {
     max-height: 0;
@@ -439,24 +469,31 @@ button {
     content: '-';
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .find-replace {
     margin: 15px 0;
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
 }
+*/
 
-    .find-replace input {
+    /* UNUSED (not referenced anywhere in the site):
+.find-replace input {
         padding: 8px 12px;
         border-radius: 6px;
         border: 1px solid #cbd5e1;
         flex: 1 1 150px;
     }
+*/
 
-    .find-replace button {
+    /* UNUSED (not referenced anywhere in the site):
+.find-replace button {
         flex: 0 0 auto;
     }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .find-replace,
 .replace-key-value {
     margin: 15px 0;
@@ -464,9 +501,11 @@ button {
     gap: 10px;
     flex-wrap: wrap;
 }
+*/
 
 
-    .find-replace input,
+    /* UNUSED (not referenced anywhere in the site):
+.find-replace input,
     .replace-key-value input {
         padding: 10px 14px;
         border-radius: 8px;
@@ -475,6 +514,7 @@ button {
         font-size: 14px;
         transition: border-color 0.3s, box-shadow 0.3s;
     }
+*/
 
 .editor-find-bar {
     display: flex !important;
@@ -509,6 +549,7 @@ button {
         cursor: pointer;
     }
 
+/* UNUSED (not referenced anywhere in the site):
 .editor-card {
     background: #ffffff;
     border-radius: 14px;
@@ -518,18 +559,23 @@ button {
     flex-direction: column;
     gap: 12px;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .editor-wrapper {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 28px;
     margin-top: 30px;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .editor-card {
     background: #1c1c1c;
     box-shadow: 0 8px 24px rgba(0,0,0,0.5);
 }
+*/
 
 .hidden {
     display: none !important;
@@ -658,16 +704,20 @@ button {
     font-size: 14px;
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .footer-container {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 20px;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .footer-column p {
     margin-bottom: 8px;
     line-height: 1.5;
 }
+*/
 
 .footer ul li {
     margin-bottom: 5px;
@@ -693,29 +743,39 @@ button {
         color: #0d6efd;
     }
 
+/* UNUSED (not referenced anywhere in the site):
 .footer-bottom {
     text-align: center;
     margin-top: 25px;
     padding-top: 15px;
     border-top: 1px solid #ddd;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .footer-social-youtube i {
     color: #FF0000 !important;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .footer-social-tiktok i {
     color: #000000 !important;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .footer-social-tiktok i {
     color: #ffffff !important;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .footer-social-youtube i,
 .footer-social-tiktok i {
     margin-right: 6px;
 }
+*/
 
 .dark-mode .footer {
     background: #1e1e1e;
@@ -726,10 +786,13 @@ button {
         color: #ddd;
     }
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .footer-bottom {
     border-color: #444;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .hero {
     background: url('/images/devtoolsbanner.png') no-repeat center center/cover;
     display: flex;
@@ -741,40 +804,53 @@ button {
     padding: 85px 20px;
     z-index: 1;
 }
+*/
 
 
-    .hero::before {
+    /* UNUSED (not referenced anywhere in the site):
+.hero::before {
         content: "";
         position: absolute;
         inset: 0;
         background: rgba(0,0,0,0.5);
     }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .hero-content {
     position: relative;
     z-index: 1;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .hero h1 {
     font-size: 40px;
     color: #ffffff;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .hero p {
     margin: 20px 0;
     font-size: 18px;
     color: #ffffff;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .hero a {
     margin: 20px 0;
     font-size: 18px;
     color: #ffffff;
 }
+*/
 
-    .hero a:hover {
+    /* UNUSED (not referenced anywhere in the site):
+.hero a:hover {
         color: #ffffff;
     }
+*/
 
 
 .tools {
@@ -782,15 +858,18 @@ button {
     text-align: center;
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 25px;
     margin-top: 40px;
 }
+*/
 
 
 
+/* UNUSED (not referenced anywhere in the site):
 .contact-box {
     max-width: 600px;
     margin: 60px auto;
@@ -799,8 +878,10 @@ button {
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.08);
 }
+*/
 
-    .contact-box input,
+    /* UNUSED (not referenced anywhere in the site):
+.contact-box input,
     .contact-box textarea {
         width: 100%;
         padding: 12px;
@@ -808,15 +889,19 @@ button {
         border-radius: 6px;
         border: 1px solid #ddd;
     }
+*/
 
-    .contact-box button {
+    /* UNUSED (not referenced anywhere in the site):
+.contact-box button {
         background: #4e73df;
         color: white;
         padding: 12px 25px;
         border: none;
         border-radius: 6px;
     }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .alert-success {
     background: #d4edda;
     padding: 10px;
@@ -824,8 +909,10 @@ button {
     border-radius: 6px;
     color: #155724;
 }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .alert-error {
     background: #f8d7da;
     padding: 10px;
@@ -833,32 +920,43 @@ button {
     color: #721c24;
     margin-bottom: 15px;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .footer .footer-links li {
     position: relative;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .footer .footer-links a {
     text-decoration: none;
     color: #333;
     padding: 5px 10px;
     display: block;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .footer .footer-links a {
     text-decoration: none;
     color: #333;
     padding: 5px 10px;
     display: block;
 }
+*/
 
-    .dark-mode .footer .footer-links a:not(.droplnk) {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .footer .footer-links a:not(.droplnk) {
         color: #ccc;
     }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .footer .footer-links a:hover {
     color: #2563eb;
 }
+*/
 
 
 
@@ -919,11 +1017,13 @@ button {
             background: #e0e0e0;
         }
 
+/* UNUSED (not referenced anywhere in the site):
 .converter-wrapper {
     max-width: 1400px;
     margin: auto;
     padding: 20px;
 }
+*/
 
 .diff-highlight {
     position: absolute;
@@ -944,6 +1044,7 @@ button {
     }
 
 
+/* UNUSED (not referenced anywhere in the site):
 .editor-box {
     flex: 1;
     background: white;
@@ -951,11 +1052,14 @@ button {
     padding: 10px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .editor-title {
     font-weight: 600;
     margin-bottom: 8px;
 }
+*/
 
 .editor, .editor1 {
     border: 1px solid #ddd;
@@ -993,9 +1097,11 @@ button {
     border: 1px solid #ddd !important
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .seo-content {
     color: white
 }
+*/
 
 
 .navbar .nav-item.dropdown {
@@ -1046,6 +1152,7 @@ button {
     color: #ffffff
 }*/
 
+/* UNUSED (not referenced anywhere in the site):
 .seo-content {
     max-width: 900px;
     margin: 60px auto;
@@ -1057,16 +1164,20 @@ button {
     font-size: 16px;
     color: #333;
 }
+*/
 
 
-    .seo-content h1 {
+    /* UNUSED (not referenced anywhere in the site):
+.seo-content h1 {
         font-size: 32px;
         font-weight: 700;
         margin-bottom: 20px;
         color: #111;
     }
+*/
 
-    .seo-content h2 {
+    /* UNUSED (not referenced anywhere in the site):
+.seo-content h2 {
         font-size: 22px;
         margin-top: 35px;
         margin-bottom: 15px;
@@ -1075,43 +1186,57 @@ button {
         border-left: 4px solid #4f46e5;
         padding-left: 12px;
     }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .card-body h5, .card-body h6 {
     color: #333;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .resultpnl {
     color: #222;
 }
+*/
 
 .card h3, .modal-header h3, .close {
     color: #222
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .seo-content h3 {
     font-size: 18px;
     margin-top: 20px;
     font-weight: 600;
 }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .seo-content p {
     margin-bottom: 16px;
     color: #555;
 }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .seo-content ul,
 .seo-content ol {
     padding-left: 20px;
     margin-bottom: 20px;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .seo-content li {
     margin-bottom: 8px;
 }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .seo-content pre {
     background: #f5f7fa;
     padding: 20px;
@@ -1120,25 +1245,33 @@ button {
     font-size: 14px;
     border: 1px solid #e5e7eb;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .seo-content code {
     background: #eef2ff;
     padding: 3px 6px;
     border-radius: 5px;
     font-size: 14px;
 }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .seo-content a {
     color: #4f46e5;
     text-decoration: none;
     font-weight: 500;
 }
+*/
 
-    .seo-content a:hover {
+    /* UNUSED (not referenced anywhere in the site):
+.seo-content a:hover {
         text-decoration: underline;
     }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .seo-content {
     background: #1e1e1e;
     color: #ddd;
@@ -1146,45 +1279,62 @@ button {
     border-radius: 14px;
     padding: 16px;
 }
+*/
 
-    .dark-mode .seo-content h1,
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .seo-content h1,
     .dark-mode .seo-content h2,
     .dark-mode .seo-content h3 {
         color: #fff;
     }
+*/
 
-    .dark-mode .seo-content p {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .seo-content p {
         color: #ccc;
     }
+*/
 
-    .dark-mode .seo-content pre {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .seo-content pre {
         background: #111827;
         border: 1px solid #2d3748;
     }
+*/
 
-    .dark-mode .seo-content code {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .seo-content code {
         background: #2d3748;
     }
+*/
 
-    .dark-mode .seo-content a {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .seo-content a {
         color: #818cf8;
     }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .replace-buttons {
     display: contents;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .about-page {
     padding: 60px 20px;
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     color: #333;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .about-content {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 25px;
 }
+*/
 
 .card {
     background: white;
@@ -1198,103 +1348,138 @@ button {
         transform: translateY(-5px);
     }
 
+/* UNUSED (not referenced anywhere in the site):
 .editor-card:hover {
     transform: translateY(-5px);
 }
+*/
 
 .card h3 {
     margin-bottom: 15px;
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .about-card {
     background: #fff;
     border-radius: 10px;
     padding: 25px;
     box-shadow: 0 6px 18px rgba(0,0,0,0.08);
 }
+*/
 
 
-    .about-card h2 {
+    /* UNUSED (not referenced anywhere in the site):
+.about-card h2 {
         margin-bottom: 12px;
         color: #2575fc;
     }
+*/
 
-    .about-card ul {
+    /* UNUSED (not referenced anywhere in the site):
+.about-card ul {
         padding-left: 20px;
     }
+*/
 
-    .about-card li {
+    /* UNUSED (not referenced anywhere in the site):
+.about-card li {
         margin-bottom: 8px;
     }
+*/
 
-    .about-card:hover {
+    /* UNUSED (not referenced anywhere in the site):
+.about-card:hover {
         transform: translateY(-5px);
         box-shadow: 0 10px 25px rgba(0,0,0,0.15);
     }
+*/
 
     .about-card p, li {
         color: var(--text-color);
     }
 
+/* UNUSED (not referenced anywhere in the site):
 .cta-section h3,
 .cta-section p {
     color: var(--text-color);
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .cta-section {
     text-align: center;
     margin-top: 50px;
 }
+*/
 
-    .cta-section a {
+    /* UNUSED (not referenced anywhere in the site):
+.cta-section a {
         color: #2575fc;
         text-decoration: none;
         font-weight: 600;
     }
+*/
 
-        .cta-section a:hover {
+        /* UNUSED (not referenced anywhere in the site):
+.cta-section a:hover {
             text-decoration: underline;
         }
+*/
 
 
 
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .about-card {
     background: #2c2c2c;
     box-shadow: 0 6px 18px rgba(0,0,0,0.5);
 }
+*/
 
-    .dark-mode .about-card h2,
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .about-card h2,
     .dark-mode .cta-section a {
         color: #6ab7ff;
     }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .about-card a {
     color: #6ab7ff;
     text-decoration: none;
 }
+*/
 
-    .about-card a:hover {
+    /* UNUSED (not referenced anywhere in the site):
+.about-card a:hover {
         text-decoration: underline;
     }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .privacy-page {
     background: #1e1e1e;
     color: #ddd;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .privacy-card {
     background: #2c2c2c;
     box-shadow: 0 6px 18px rgba(0,0,0,0.5);
 }
+*/
 
-    .dark-mode .privacy-card h2,
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .privacy-card h2,
     .dark-mode .privacy-card a {
         color: #6ab7ff;
     }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .page-bg {
     padding: 60px 20px;
     display: flex;
@@ -1304,7 +1489,9 @@ button {
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     background: #f4f7f9;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .glass-card.contact-card {
     background: rgba(255, 255, 255, 0.85);
     border-radius: 15px;
@@ -1314,6 +1501,7 @@ button {
     backdrop-filter: blur(10px);
     transition: all 0.3s ease;
 }
+*/
 
 .form-group {
     display: flex;
@@ -1351,11 +1539,13 @@ button {
     font-weight: 600;
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .builder-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 25px;
 }
+*/
 
 .card {
     border-radius: 12px;
@@ -1387,12 +1577,14 @@ label {
 
 
 
+/* UNUSED (not referenced anywhere in the site):
 .section-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 12px;
 }
+*/
 
 button {
     cursor: pointer;
@@ -1418,12 +1610,14 @@ button {
         color: white;
     }
 
+/* UNUSED (not referenced anywhere in the site):
 .action-bar {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
     margin-top: 15px;
 }
+*/
 
 .modal {
     display: none;
@@ -1560,9 +1754,11 @@ body.dark-mode {
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--dw-primary) 25%, transparent);
     }
 
+/* UNUSED (not referenced anywhere in the site):
 body.dark-mode .dw-navbar-toggler-icon {
     filter: invert(1) grayscale(1) brightness(1.8);
 }
+*/
 
 /* ==========================================
    Theme Switch
@@ -4180,12 +4376,14 @@ body.dark-mode .dw-home {
         transform: translateY(0);
     }
 
+/* UNUSED (not referenced anywhere in the site):
 .response-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
 }
+*/
 
 #responseOutput {
     width: 100%;
@@ -4195,20 +4393,26 @@ body.dark-mode .dw-home {
 
 @media(max-width: 1100px) {
 
-    .builder-grid {
+    /* UNUSED (not referenced anywhere in the site):
+.builder-grid {
         grid-template-columns: 1fr;
     }
+*/
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .page-bg {
     background: var(--pg-devTool-dark-bg);
     color: var(--pg-devTool-dark-col);
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .glass-card.contact-card {
     background: rgba(40, 40, 40, 0.85);
     color: #ddd;
 }
+*/
 
 .dark-mode .form-group label {
 }
@@ -4276,55 +4480,70 @@ th {
     pointer-events: none;
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .logo-container {
     display: flex;
     align-items: center;
     text-decoration: none;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .logo-text {
     font-size: 20px;
     font-weight: bold;
     color: #333;
 }
+*/
 
 
 
 
+/* UNUSED (not referenced anywhere in the site):
 .logo-wrapper {
     position: absolute;
     top: -35px;
     z-index: 1050;
 }
+*/
 
 
 .logo {
     height: 185px;
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .navbar .container-fluid {
     padding-left: 200px;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .tools-section {
     padding: 40px 20px;
     max-width: 1200px;
     margin: auto;
     width: stretch;
 }
+*/
 
-    .tools-section h2 {
+    /* UNUSED (not referenced anywhere in the site):
+.tools-section h2 {
         text-align: center;
         margin-bottom: 25px;
         font-size: 28px;
     }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .tools-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .tool-card {
     display: block;
     padding: 16px;
@@ -4336,24 +4555,31 @@ th {
     transition: 0.2s ease;
     box-shadow: 0 2px 6px rgba(0,0,0,0.05);
 }
+*/
 
-    .tool-card:hover {
+    /* UNUSED (not referenced anywhere in the site):
+.tool-card:hover {
         transform: translateY(-4px);
         box-shadow: 0 6px 16px rgba(0,0,0,0.12);
         border-color: #cfcfcf;
     }
+*/
 
-    .tool-card h3 {
+    /* UNUSED (not referenced anywhere in the site):
+.tool-card h3 {
         margin: 0 0 6px 0;
         font-size: 16px;
     }
+*/
 
-    .tool-card p {
+    /* UNUSED (not referenced anywhere in the site):
+.tool-card p {
         margin: 0;
         font-size: 13px;
         color: #666;
         line-height: 1.4;
     }
+*/
 
 
 
@@ -4751,11 +4977,13 @@ th {
     color: #000;
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .progress-actions {
     display: flex;
     align-items: center;
     gap: 12px;
 }
+*/
 
 .reset-progress-btn {
     border: 1px solid #d9dee8;
@@ -4833,6 +5061,7 @@ th {
     transform: scale(0.97);
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .resume-modal {
     position: fixed;
     inset: 0;
@@ -4843,11 +5072,15 @@ th {
     z-index: 9999;
     padding: 20px;
 }
+*/
 
-    .resume-modal.show {
+    /* UNUSED (not referenced anywhere in the site):
+.resume-modal.show {
         display: flex;
     }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .resume-modal-content {
     width: 100%;
     max-width: 460px;
@@ -4857,31 +5090,41 @@ th {
     text-align: center;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .resume-icon {
     font-size: 42px;
     margin-bottom: 10px;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .resume-modal-content h2 {
     margin: 0 0 12px;
     color: #022296;
     font-size: 28px;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .resume-modal-content p {
     margin: 0 auto 25px;
     max-width: 360px;
     color: #5f6878;
     line-height: 1.6;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .resume-actions {
     display: flex;
     gap: 12px;
     justify-content: center;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .resume-btn {
     border: none;
     border-radius: 10px;
@@ -4890,20 +5133,27 @@ th {
     font-weight: 600;
     cursor: pointer;
 }
+*/
 
-    .resume-btn.primary {
+    /* UNUSED (not referenced anywhere in the site):
+.resume-btn.primary {
         background: #022296;
         color: #ffffff;
     }
+*/
 
-    .resume-btn.secondary {
+    /* UNUSED (not referenced anywhere in the site):
+.resume-btn.secondary {
         background: #eef1f7;
         color: #253044;
     }
+*/
 
-    .resume-btn:hover {
+    /* UNUSED (not referenced anywhere in the site):
+.resume-btn:hover {
         transform: translateY(-1px);
     }
+*/
 
 .preview-browser-tab {
     height: 38px;
@@ -4979,6 +5229,7 @@ th {
         line-height: 1.6;
     }
 
+/* UNUSED (not referenced anywhere in the site):
 .complete-html-section {
     width: 100%;
     margin-top: 24px;
@@ -4988,11 +5239,15 @@ th {
     overflow: hidden;
     display: none;
 }
+*/
 
-    .complete-html-section.active {
+    /* UNUSED (not referenced anywhere in the site):
+.complete-html-section.active {
         display: block;
     }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .complete-html-header {
     display: flex;
     align-items: center;
@@ -5001,7 +5256,9 @@ th {
     background: #151c28;
     border-bottom: 1px solid #263246;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .complete-html-eyebrow {
     display: block;
     margin-bottom: 5px;
@@ -5010,20 +5267,26 @@ th {
     letter-spacing: 1px;
     color: #8b95a7;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .complete-html-header h3 {
     margin: 0;
     color: #ffffff;
     font-size: 17px;
     font-weight: 600;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .complete-html-header p {
     margin: 5px 0 0;
     color: #8b95a7;
     font-size: 12px;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .copy-html-btn {
     border: 1px solid #344158;
     background: #1c2533;
@@ -5034,15 +5297,21 @@ th {
     cursor: pointer;
     transition: 0.2s ease;
 }
+*/
 
-    .copy-html-btn:hover {
+    /* UNUSED (not referenced anywhere in the site):
+.copy-html-btn:hover {
         background: #263246;
     }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .complete-html-editor {
     background: #0b0f14;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .complete-html-topbar {
     height: 36px;
     display: flex;
@@ -5052,20 +5321,25 @@ th {
     background: #111720;
     border-bottom: 1px solid #202a38;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .html-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: #5e6877;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .complete-html-filename {
     margin-left: 8px;
     color: #7f8998;
     font-size: 11px;
     font-family: monospace;
 }
+*/
 
 #completeHtmlCode {
     margin: 0;
@@ -5085,15 +5359,19 @@ th {
 
 @media (max-width: 700px) {
 
-    .complete-html-header {
+    /* UNUSED (not referenced anywhere in the site):
+.complete-html-header {
         align-items: flex-start;
         gap: 15px;
         flex-direction: column;
     }
+*/
 
-    .copy-html-btn {
+    /* UNUSED (not referenced anywhere in the site):
+.copy-html-btn {
         width: 100%;
     }
+*/
 
     #completeHtmlCode {
         font-size: 12px;
@@ -5220,11 +5498,13 @@ th {
 }
 
 
+/* UNUSED (not referenced anywhere in the site):
 .intro-text {
     margin: 12px 0 20px;
     color: var(--muted);
     font-size: 16px;
 }
+*/
 
 
 .owl-message {
@@ -5340,6 +5620,7 @@ th {
     }
 
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-count {
     font-size: 12px;
     color: var(--muted);
@@ -5348,15 +5629,18 @@ th {
     padding: 7px 11px;
     border-radius: 6px;
 }
+*/
 
 
 
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
 }
+*/
 
 
 .tag-card {
@@ -5377,10 +5661,12 @@ th {
     }
 
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-accent {
     height: 4px;
     width: 100%;
 }
+*/
 
 
 .tag-card-content {
@@ -5437,58 +5723,82 @@ th {
 
 
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-html .tag-accent {
     background: var(--html);
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-html .tag-name {
     color: var(--html);
 }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-head .tag-accent {
     background: var(--head);
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-head .tag-name {
     color: var(--head);
 }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-title .tag-accent {
     background: var(--title);
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-title .tag-name {
     color: var(--title);
 }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-body .tag-accent {
     background: var(--body);
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-body .tag-name {
     color: var(--body);
 }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-h1 .tag-accent {
     background: var(--h1);
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-h1 .tag-name {
     color: #D49A00;
 }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-p .tag-accent {
     background: var(--p);
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .tag-p .tag-name {
     color: var(--p);
 }
+*/
 
 
 
@@ -5760,13 +6070,17 @@ th {
     font-weight: 700;
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .explore-tools p {
     color: #000
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .explore-tools p {
     color: #ffffff;
 }
+*/
 
 .completion-message strong {
     font-size: 13px;
@@ -5897,9 +6211,11 @@ th {
         width: auto;
     }
 
-    .tag-grid {
+    /* UNUSED (not referenced anywhere in the site):
+.tag-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+*/
 
     .editor-layout {
         grid-template-columns: 1fr;
@@ -5929,9 +6245,11 @@ th {
         padding: 35px 18px 25px;
     }
 
-    .tag-grid {
+    /* UNUSED (not referenced anywhere in the site):
+.tag-grid {
         grid-template-columns: 1fr;
     }
+*/
 
     .certificate-section,
     .certificate-unlocked {
@@ -5969,17 +6287,23 @@ th {
         }
 
 
-    .dark-mode .lab-header {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .lab-header {
         background: #111827;
     }
+*/
 
-        .dark-mode .lab-header h1 {
+        /* UNUSED (not referenced anywhere in the site):
+.dark-mode .lab-header h1 {
             color: #ffffff;
         }
+*/
 
-        .dark-mode .lab-header p {
+        /* UNUSED (not referenced anywhere in the site):
+.dark-mode .lab-header p {
             color: #cbd5e1;
         }
+*/
 
 
     .dark-mode .owl-message {
@@ -5993,18 +6317,24 @@ th {
         }
 
 
-    .dark-mode .progress-section {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .progress-section {
         background: #151c2b;
         border-color: #273449;
     }
+*/
 
-    .dark-mode .progress-title {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .progress-title {
         color: #f9fafb;
     }
+*/
 
-    .dark-mode .progress-text {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .progress-text {
         color: #cbd5e1;
     }
+*/
 
 
     .dark-mode .progress-bar {
@@ -6016,24 +6346,32 @@ th {
     }
 
 
-    .dark-mode .progress-dot {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .progress-dot {
         background: #263246;
         border-color: #475569;
     }
+*/
 
-        .dark-mode .progress-dot.completed {
+        /* UNUSED (not referenced anywhere in the site):
+.dark-mode .progress-dot.completed {
             background: #63B32E;
             border-color: #63B32E;
         }
+*/
 
 
-    .dark-mode .tag-section {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .tag-section {
         background: #111827;
     }
+*/
 
-    .dark-mode .tag-section-title {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .tag-section-title {
         color: #f9fafb;
     }
+*/
 
 
     .dark-mode .tag-card {
@@ -6081,29 +6419,41 @@ th {
             }
 
 
-    .dark-mode .tag-html {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .tag-html {
         color: #63B32E;
     }
+*/
 
-    .dark-mode .tag-head {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .tag-head {
         color: #1E90FF;
     }
+*/
 
-    .dark-mode .tag-title {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .tag-title {
         color: #FF4500;
     }
+*/
 
-    .dark-mode .tag-body {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .tag-body {
         color: #E53935;
     }
+*/
 
-    .dark-mode .tag-h1 {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .tag-h1 {
         color: #FFC107;
     }
+*/
 
-    .dark-mode .tag-p {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .tag-p {
         color: #8E44AD;
     }
+*/
 
 
     .dark-mode .practice-workspace {
@@ -6112,36 +6462,50 @@ th {
     }
 
 
-    .dark-mode .practice-header {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .practice-header {
         background: #151c2b;
         border-color: #273449;
     }
+*/
 
-        .dark-mode .practice-header h2 {
+        /* UNUSED (not referenced anywhere in the site):
+.dark-mode .practice-header h2 {
             color: #f9fafb;
         }
+*/
 
-    .dark-mode .back-btn {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .back-btn {
         color: #cbd5e1;
     }
+*/
 
-        .dark-mode .back-btn:hover {
+        /* UNUSED (not referenced anywhere in the site):
+.dark-mode .back-btn:hover {
             color: #ffffff;
         }
+*/
 
 
-    .dark-mode .challenge-panel {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .challenge-panel {
         background: #182235;
         border-color: #2d3b52;
     }
+*/
 
-        .dark-mode .challenge-panel h3 {
+        /* UNUSED (not referenced anywhere in the site):
+.dark-mode .challenge-panel h3 {
             color: #ffffff;
         }
+*/
 
-        .dark-mode .challenge-panel p {
+        /* UNUSED (not referenced anywhere in the site):
+.dark-mode .challenge-panel p {
             color: #cbd5e1;
         }
+*/
 
 
     .dark-mode .challenge-box {
@@ -6161,11 +6525,13 @@ th {
     }
 
 
-    .dark-mode .editor-header {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .editor-header {
         background: #161d29;
         border-color: #303b4d;
         color: #d1d5db;
     }
+*/
 
 
     .dark-mode #htmlEditor {
@@ -6187,15 +6553,19 @@ th {
         }
 
 
-    .dark-mode .run-code-btn {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .run-code-btn {
         background: #4169E1;
         color: #ffffff;
         border-color: #4169E1;
     }
+*/
 
-        .dark-mode .run-code-btn:hover {
+        /* UNUSED (not referenced anywhere in the site):
+.dark-mode .run-code-btn:hover {
             background: #5578e8;
         }
+*/
 
 
     .dark-mode .preview-panel {
@@ -6203,11 +6573,13 @@ th {
         border-color: #2d3b52;
     }
 
-    .dark-mode .preview-header {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .preview-header {
         background: #151c2b;
         border-color: #2d3b52;
         color: #f3f4f6;
     }
+*/
 
 
     .dark-mode .preview-window {
@@ -6252,11 +6624,13 @@ th {
         color: #aeb9c9;
     }
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .certificate-locked {
     background: #202938;
     border-color: #37465d;
     color: #9ca3af;
 }
+*/
 
 
 .dark-mode .certificate-unlocked {
@@ -6312,6 +6686,7 @@ th {
     margin-bottom: 32px;
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .section-eyebrow {
     display: block;
     margin-bottom: 8px;
@@ -6320,6 +6695,7 @@ th {
     letter-spacing: 1.5px;
     color: #64748b;
 }
+*/
 
 .section-heading h2 {
     margin: 0 0 8px;
@@ -6579,9 +6955,11 @@ th {
 
 
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .section-eyebrow {
     color: #94a3b8;
 }
+*/
 
 .dark-mode .section-heading h2 {
     color: #f8fafc;
@@ -6703,28 +7081,36 @@ th {
     display: flex;
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .menu-column {
     display: flex;
     flex-direction: column;
 }
+*/
 
-    .menu-column h6 {
+    /* UNUSED (not referenced anywhere in the site):
+.menu-column h6 {
         font-weight: bold;
         margin-bottom: 10px;
     }
+*/
 
-    .menu-column a {
+    /* UNUSED (not referenced anywhere in the site):
+.menu-column a {
         text-decoration: none;
         color: #333;
         margin-bottom: 6px;
         font-size: 14px;
     }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .menu-trigger {
     cursor: pointer;
     position: relative;
 }
+*/
 
 
 .mega-menu-content {
@@ -6749,21 +7135,26 @@ th {
 }
 
 
+/* UNUSED (not referenced anywhere in the site):
 .menu-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 25px;
 }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .menu-column h6 {
     font-weight: 600;
     margin-bottom: 12px;
     color: #333;
     font-size: 14px;
 }
+*/
 
 
+/* UNUSED (not referenced anywhere in the site):
 .menu-column a {
     display: block;
     text-decoration: none;
@@ -6772,12 +7163,15 @@ th {
     padding: 6px 0;
     transition: all 0.2s ease;
 }
+*/
 
 
-    .menu-column a:hover {
+    /* UNUSED (not referenced anywhere in the site):
+.menu-column a:hover {
         color: #0d6efd;
         transform: translateX(3px);
     }
+*/
 
 
 .nav-link {
@@ -6797,11 +7191,13 @@ th {
     transform: translateY(0);
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .api-container {
     max-width: 1200px;
     margin: auto;
     padding: 20px;
 }
+*/
 
 .row {
     display: flex;
@@ -6850,9 +7246,11 @@ button {
         font-size: 16px;
     }
 
-    .editor-wrapper {
+    /* UNUSED (not referenced anywhere in the site):
+.editor-wrapper {
         flex-direction: column;
     }
+*/
 
     .glass-card {
         padding: 30px;
@@ -6875,29 +7273,37 @@ button {
 }
 
 @media (max-width: 768px) {
-    .button-group {
+    /* UNUSED (not referenced anywhere in the site):
+.button-group {
         flex-direction: column;
         padding: inherit;
     }
+*/
 
-        .button-group .btn {
+        /* UNUSED (not referenced anywhere in the site):
+.button-group .btn {
             width: 100%;
         }
+*/
 
     .download-dropdown {
         width: 100%;
     }
 
-    .editor-wrapper {
+    /* UNUSED (not referenced anywhere in the site):
+.editor-wrapper {
         display: flex;
         gap: 20px;
         flex-wrap: wrap;
     }
+*/
 
-    .editor-card {
+    /* UNUSED (not referenced anywhere in the site):
+.editor-card {
         flex: 1 1 48%;
         padding: initial;
     }
+*/
 
 
 
@@ -6910,15 +7316,19 @@ button {
             padding: 10px 12px;
         }
 
-    .mb-3 {
+    /* UNUSED (not referenced anywhere in the site):
+.mb-3 {
         width: 100%;
         padding: inherit;
     }
+*/
 
-        .mb-3 label {
+        /* UNUSED (not referenced anywhere in the site):
+.mb-3 label {
             width: 100%;
             text-align: center;
         }
+*/
 
     .find-group,
     .replace-group {
@@ -6968,21 +7378,27 @@ button {
        /* min-width: 1800px;*/
     }
 
-    .seo-content {
+    /* UNUSED (not referenced anywhere in the site):
+.seo-content {
         min-width: 1700px;
         padding: 35px;
     }
+*/
 }
 
 /* Tablet */
 @media (max-width: 1100px) {
-    .builder-grid {
+    /* UNUSED (not referenced anywhere in the site):
+.builder-grid {
         grid-template-columns: 1fr;
     }
+*/
 
-    .footer-container {
+    /* UNUSED (not referenced anywhere in the site):
+.footer-container {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+*/
 
     .tools {
         padding: 50px 30px;
@@ -6996,13 +7412,17 @@ button {
         height: 140px;
     }
 
-    .navbar .container-fluid {
+    /* UNUSED (not referenced anywhere in the site):
+.navbar .container-fluid {
         padding-left: 160px;
     }
+*/
 
-    .menu-grid {
+    /* UNUSED (not referenced anywhere in the site):
+.menu-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+*/
 
     .mega-menu-content {
         width: min(650px, calc(100vw - 30px));
@@ -7015,10 +7435,12 @@ button {
         font-size: 15px;
     }
 
-    .page-bg {
+    /* UNUSED (not referenced anywhere in the site):
+.page-bg {
         min-height: auto;
         padding: 25px 12px;
     }
+*/
 
     .glass-card {
         padding: 20px 15px;
@@ -7030,32 +7452,40 @@ button {
         line-height: 1.25;
     }
 
-    .subtitle {
+    /* UNUSED (not referenced anywhere in the site):
+.subtitle {
         margin-bottom: 20px;
     }
+*/
 
     /*.top-bar {
         justify-content: center;
     }*/
 
     /* Tool editors */
-    .editor-wrapper {
+    /* UNUSED (not referenced anywhere in the site):
+.editor-wrapper {
         display: grid;
         grid-template-columns: 1fr;
         gap: 16px;
         margin-top: 20px;
     }
+*/
 
-    .editor-card {
+    /* UNUSED (not referenced anywhere in the site):
+.editor-card {
         width: 100%;
         min-width: 0;
         padding: 12px;
     }
+*/
 
-    .editor-box {
+    /* UNUSED (not referenced anywhere in the site):
+.editor-box {
         min-width: 0;
         width: 100%;
     }
+*/
 
     .editor,
     .editor1 {
@@ -7078,13 +7508,15 @@ button {
     }
 
     /* Buttons */
-    .button-group {
+    /* UNUSED (not referenced anywhere in the site):
+.button-group {
         display: flex;
         flex-direction: column;
         align-items: stretch;
         gap: 4px;
         margin-top: 20px;
     }
+*/
 
         .button-group .btn,
         .download-dropdown,
@@ -7127,9 +7559,11 @@ button {
     }
 
     /* Converter */
-    .converter-wrapper {
+    /* UNUSED (not referenced anywhere in the site):
+.converter-wrapper {
         padding: 10px 0;
     }
+*/
 
     .converter-toolbar {
         width: 100%;
@@ -7144,60 +7578,79 @@ button {
         }
 
     /* API builder / grids */
-    .builder-grid {
+    /* UNUSED (not referenced anywhere in the site):
+.builder-grid {
         grid-template-columns: 1fr;
         gap: 16px;
     }
+*/
 
-    .action-bar {
+    /* UNUSED (not referenced anywhere in the site):
+.action-bar {
         justify-content: stretch;
         flex-direction: column;
     }
+*/
 
-        .action-bar button {
+        /* UNUSED (not referenced anywhere in the site):
+.action-bar button {
             width: 100%;
         }
+*/
 
     .row {
         flex-direction: column;
     }
 
     /* Hero */
-    .hero {
+    /* UNUSED (not referenced anywhere in the site):
+.hero {
         padding: 55px 15px;
         min-height: 320px;
     }
+*/
 
-        .hero h1 {
+        /* UNUSED (not referenced anywhere in the site):
+.hero h1 {
             font-size: clamp(28px, 8vw, 40px);
         }
+*/
 
-        .hero p,
+        /* UNUSED (not referenced anywhere in the site):
+.hero p,
         .hero a {
             font-size: 16px;
         }
+*/
 
     /* Tools */
     .tools {
         padding: 40px 15px;
     }
 
-    .card-grid,
+    /* UNUSED (not referenced anywhere in the site):
+.card-grid,
     .tools-grid {
         grid-template-columns: 1fr;
         gap: 15px;
     }
+*/
 
-    .tools-section {
+    /* UNUSED (not referenced anywhere in the site):
+.tools-section {
         padding: 30px 15px;
     }
+*/
 
-        .tools-section h2 {
+        /* UNUSED (not referenced anywhere in the site):
+.tools-section h2 {
             font-size: 24px;
         }
+*/
 
     /* Contact / SEO / About */
-    .contact-box,
+    /* UNUSED (not referenced anywhere in the site):
+.contact-box,
     .glass-card.contact-card,
     .faq-card,
     .seo-content {
@@ -7207,33 +7660,44 @@ button {
         margin-left: auto;
         margin-right: auto;
     }
+*/
 
-    .about-page {
+    /* UNUSED (not referenced anywhere in the site):
+.about-page {
         padding: 35px 15px;
     }
+*/
 
-    .about-content {
+    /* UNUSED (not referenced anywhere in the site):
+.about-content {
         grid-template-columns: 1fr;
         gap: 15px;
     }
+*/
 
     .card,
     .about-card {
         padding: 20px;
     }
 
-    .seo-content h1 {
+    /* UNUSED (not referenced anywhere in the site):
+.seo-content h1 {
         font-size: 26px;
     }
+*/
 
-    .seo-content h2 {
+    /* UNUSED (not referenced anywhere in the site):
+.seo-content h2 {
         font-size: 20px;
     }
+*/
 
-    .seo-content pre {
+    /* UNUSED (not referenced anywhere in the site):
+.seo-content pre {
         padding: 14px;
         font-size: 13px;
     }
+*/
 
     /* Tables */
     .data-table,
@@ -7249,23 +7713,29 @@ button {
         padding: 25px 15px 10px;
     }
 
-    .footer-container {
+    /* UNUSED (not referenced anywhere in the site):
+.footer-container {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px 15px;
     }
+*/
 
     /* Navbar / floating logo */
     .logo {
         height: 85px;
     }
 
-    .logo-wrapper {
+    /* UNUSED (not referenced anywhere in the site):
+.logo-wrapper {
         top: -10px;
     }
+*/
 
-    .navbar .container-fluid {
+    /* UNUSED (not referenced anywhere in the site):
+.navbar .container-fluid {
         padding-left: 95px;
     }
+*/
 
     /* Mega menu: do not rely on hover on touch devices */
     .mega-menu-content {
@@ -7281,10 +7751,12 @@ button {
         transform: translateX(-50%);
     }
 
-    .menu-grid {
+    /* UNUSED (not referenced anywhere in the site):
+.menu-grid {
         grid-template-columns: 1fr;
         gap: 15px;
     }
+*/
 
     /* Modals */
     .modal-content {
@@ -7345,9 +7817,11 @@ button {
         width: 100%;
     }
 
-    .progress-actions {
+    /* UNUSED (not referenced anywhere in the site):
+.progress-actions {
         flex-wrap: wrap;
     }
+*/
 
     .preview-window {
         padding: 15px;
@@ -7360,29 +7834,41 @@ button {
         padding: 16px 12px;
     }
 
-    .footer-container {
+    /* UNUSED (not referenced anywhere in the site):
+.footer-container {
         grid-template-columns: 1fr;
     }
+*/
 
-    .footer-bottom {
+    /* UNUSED (not referenced anywhere in the site):
+.footer-bottom {
         font-size: 13px;
     }
+*/
 
-    .hero {
+    /* UNUSED (not referenced anywhere in the site):
+.hero {
         padding: 45px 12px;
     }
+*/
 
-        .hero h1 {
+        /* UNUSED (not referenced anywhere in the site):
+.hero h1 {
             font-size: 28px;
         }
+*/
 
-        .hero p {
+        /* UNUSED (not referenced anywhere in the site):
+.hero p {
             font-size: 15px;
         }
+*/
 
-    .faq-card {
+    /* UNUSED (not referenced anywhere in the site):
+.faq-card {
         padding: 15px 10px;
     }
+*/
 
     .faq-item button.faq-question {
         padding: 13px 12px;
@@ -7407,10 +7893,12 @@ button {
    the Bootstrap toggler control #mainNavbar.
    ========================================================= */
 @media (max-width: 991.98px) {
-    .navbar .container-fluid {
+    /* UNUSED (not referenced anywhere in the site):
+.navbar .container-fluid {
         padding-left: 15px;
         padding-right: 15px;
     }
+*/
 
     .navbar .navbar-brand {
         margin-right: 10px;
@@ -7476,17 +7964,21 @@ button {
         display: block;
     }
 
-    .navbar .menu-grid {
+    /* UNUSED (not referenced anywhere in the site):
+.navbar .menu-grid {
         grid-template-columns: 1fr !important;
         gap: 10px;
     }
+*/
 }
 
 @media (min-width: 992px) {
-    .navbar .container-fluid {
+    /* UNUSED (not referenced anywhere in the site):
+.navbar .container-fluid {
         padding-left: 200px;
         padding-right: 20px;
     }
+*/
 
     .navbar .logo {
         height: 185px;
@@ -7514,12 +8006,14 @@ button {
     width: 100%;
 }
 
-    .navbar .container-fluid {
+    /* UNUSED (not referenced anywhere in the site):
+.navbar .container-fluid {
         min-height: 76px;
         padding-left: 200px;
         padding-right: 20px;
         align-items: center;
     }
+*/
 
     .navbar .navbar-brand {
         display: flex;
@@ -7623,22 +8117,26 @@ button {
         display: block;
     }
 
-    .navbar .menu-grid {
+    /* UNUSED (not referenced anywhere in the site):
+.navbar .menu-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 25px;
     }
+*/
 
 /* ---------------------------------------------------------
    Mobile / tablet
    --------------------------------------------------------- */
 @media (max-width: 991.98px) {
-    .navbar .container-fluid {
+    /* UNUSED (not referenced anywhere in the site):
+.navbar .container-fluid {
         min-height: 72px;
         padding-left: 15px !important;
         padding-right: 15px !important;
         align-items: center;
     }
+*/
 
     .navbar .navbar-brand {
         margin-right: 10px;
@@ -7707,19 +8205,25 @@ button {
         display: block;
     }
 
-    .navbar .menu-grid {
+    /* UNUSED (not referenced anywhere in the site):
+.navbar .menu-grid {
         grid-template-columns: 1fr !important;
         gap: 12px;
     }
+*/
 
-    .navbar .menu-column {
+    /* UNUSED (not referenced anywhere in the site):
+.navbar .menu-column {
         width: 100%;
     }
+*/
 
-        .navbar .menu-column a {
+        /* UNUSED (not referenced anywhere in the site):
+.navbar .menu-column a {
             display: block;
             padding: 7px 0;
         }
+*/
 
     /*.navbar .top-bar {
         width: 100%;
@@ -7729,9 +8233,11 @@ button {
 }
 
 @media (max-width: 480px) {
-    .navbar .container-fluid {
+    /* UNUSED (not referenced anywhere in the site):
+.navbar .container-fluid {
         min-height: 64px;
     }
+*/
 
     .navbar .logo {
         height: 65px !important;
@@ -7769,19 +8275,24 @@ button {
     border-color: #444;
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .dark-mode .navbar .menu-column h6,
 .dark-mode .navbar .menu-column a {
     color: #ddd;
 }
+*/
 
-    .dark-mode .navbar .menu-column a:hover {
+    /* UNUSED (not referenced anywhere in the site):
+.dark-mode .navbar .menu-column a:hover {
         color: #6ab7ff;
     }
+*/
 /* =========================================================
    DEVTOOLSWORLD NAVBAR - FINAL RESPONSIVE FIX
    ========================================================= */
 
 /* Navbar base */
+/* UNUSED (not referenced anywhere in the site):
 .dev-navbar {
     width: 100%;
     background: #ffffff;
@@ -7789,48 +8300,63 @@ button {
     position: relative;
     z-index: 2000;
 }
+*/
 
     /* Navbar container */
-    .dev-navbar .container-fluid {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .container-fluid {
         display: flex;
         align-items: center;
         width: 100%;
         padding-left: 200px;
         padding-right: 20px;
     }
+*/
 
     /* Logo */
-    .dev-navbar .navbar-brand {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .navbar-brand {
         display: flex;
         align-items: center;
         flex-shrink: 0;
         margin-right: 25px;
     }
+*/
 
-    .dev-navbar .logo {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .logo {
         height: 120px;
         width: auto;
         display: block;
     }
+*/
 
     /* Desktop navigation */
-    .dev-navbar .navbar-collapse {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .navbar-collapse {
         align-items: center;
     }
+*/
 
-    .dev-navbar .navbar-nav {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .navbar-nav {
         align-items: center;
     }
+*/
 
-    .dev-navbar .nav-link {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .nav-link {
         color: #333 !important;
         padding: 10px 15px;
         font-weight: 600;
     }
+*/
 
-        .dev-navbar .nav-link:hover {
+        /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .nav-link:hover {
             color: #2563eb !important;
         }
+*/
 
 
 /* =========================================================
@@ -7840,24 +8366,31 @@ button {
 
 @media (max-width: 991.98px) {
 
-    .dev-navbar .container-fluid {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .container-fluid {
         padding-left: 15px;
         padding-right: 15px;
         min-height: 75px;
     }
+*/
 
     /* Smaller mobile logo */
-    .dev-navbar .navbar-brand {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .navbar-brand {
         margin-right: 10px;
     }
+*/
 
-    .dev-navbar .logo {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .logo {
         height: 65px;
         width: auto;
     }
+*/
 
     /* Hamburger */
-    .dev-navbar .navbar-toggler {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .navbar-toggler {
         display: block;
         margin-left: auto;
         padding: 7px 10px;
@@ -7865,39 +8398,52 @@ button {
         border-radius: 6px;
         background: #ffffff;
     }
+*/
 
-        .dev-navbar .navbar-toggler:focus {
+        /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .navbar-toggler:focus {
             outline: none;
             box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
         }
+*/
 
     /* Make sure hamburger icon is visible */
-    .dev-navbar .navbar-toggler-icon {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .navbar-toggler-icon {
         width: 1.5em;
         height: 1.5em;
     }
+*/
 
     /* Collapsed menu */
-    .dev-navbar .navbar-collapse {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .navbar-collapse {
         width: 100%;
         padding-top: 10px;
         padding-bottom: 10px;
     }
+*/
 
-    .dev-navbar .navbar-nav {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .navbar-nav {
         width: 100%;
         align-items: stretch;
     }
+*/
 
-        .dev-navbar .navbar-nav .nav-item {
+        /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .navbar-nav .nav-item {
             width: 100%;
         }
+*/
 
-        .dev-navbar .navbar-nav .nav-link {
+        /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .navbar-nav .nav-link {
             display: block;
             width: 100%;
             padding: 12px 8px;
         }
+*/
 
     /* Theme switch */
     /*.dev-navbar .top-bar {
@@ -7909,11 +8455,14 @@ button {
        Tools mega menu on mobile
        ===================================================== */
 
-    .dev-navbar .mega-menu {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .mega-menu {
         width: 100%;
     }
+*/
 
-    .dev-navbar .mega-menu-content {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .mega-menu-content {
         position: static !important;
         width: 100% !important;
         max-width: none !important;
@@ -7926,31 +8475,42 @@ button {
         border: 1px solid #e5e7eb;
         border-radius: 8px;
     }
+*/
 
     /* Don't open mega menu just because mouse is over it */
-    .dev-navbar .mega-menu:hover .mega-menu-content {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .mega-menu:hover .mega-menu-content {
         display: none;
     }
+*/
 
     /* JS can add .show */
-    .dev-navbar .mega-menu.show .mega-menu-content {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .mega-menu.show .mega-menu-content {
         display: block;
     }
+*/
 
-    .dev-navbar .menu-grid {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .menu-grid {
         display: grid;
         grid-template-columns: 1fr !important;
         gap: 12px;
     }
+*/
 
-    .dev-navbar .menu-column {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .menu-column {
         width: 100%;
     }
+*/
 
-        .dev-navbar .menu-column a {
+        /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .menu-column a {
             display: block;
             padding: 6px 0;
         }
+*/
 }
 
 
@@ -7960,19 +8520,25 @@ button {
 
 @media (max-width: 480px) {
 
-    .dev-navbar .container-fluid {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .container-fluid {
         min-height: 65px;
         padding-left: 12px;
         padding-right: 12px;
     }
+*/
 
-    .dev-navbar .logo {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .logo {
         height: 55px;
     }
+*/
 
-    .dev-navbar .navbar-toggler {
+    /* UNUSED (not referenced anywhere in the site):
+.dev-navbar .navbar-toggler {
         padding: 5px 8px;
     }
+*/
 }
 
 
@@ -7980,27 +8546,37 @@ button {
    DARK MODE
    ========================================================= */
 
+/* UNUSED (not referenced anywhere in the site):
 body.dark-mode .dev-navbar {
     background: #1e1e1e;
     border-bottom-color: #444;
 }
+*/
 
-    body.dark-mode .dev-navbar .nav-link {
+    /* UNUSED (not referenced anywhere in the site):
+body.dark-mode .dev-navbar .nav-link {
         color: #e6e6e6 !important;
     }
+*/
 
-        body.dark-mode .dev-navbar .nav-link:hover {
+        /* UNUSED (not referenced anywhere in the site):
+body.dark-mode .dev-navbar .nav-link:hover {
             color: #4da3ff !important;
         }
+*/
 
-    body.dark-mode .dev-navbar .navbar-toggler {
+    /* UNUSED (not referenced anywhere in the site):
+body.dark-mode .dev-navbar .navbar-toggler {
         background: #1e1e1e;
         border-color: #555;
     }
+*/
 
-    body.dark-mode .dev-navbar .navbar-toggler-icon {
+    /* UNUSED (not referenced anywhere in the site):
+body.dark-mode .dev-navbar .navbar-toggler-icon {
         filter: invert(1);
     }
+*/
 /* =========================================================
    BOX SHADOW GENERATOR - RESPONSIVE ONLY
    Scoped to .box-shadow-generator-page
@@ -8010,59 +8586,80 @@ body.dark-mode .dev-navbar {
     height: 600px
 }
 
+/* UNUSED (not referenced anywhere in the site):
 .box-shadow-generator-page {
-    /* width: 100%;*/
+    / * width: 100%;* /
     box-sizing: border-box;
 }
+*/
 
-    .box-shadow-generator-page *,
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page *,
     .box-shadow-generator-page *::before,
     .box-shadow-generator-page *::after {
         box-sizing: border-box;
     }
+*/
 
     /* Generator heading */
-    .box-shadow-generator-page > .glass-card h1 {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page > .glass-card h1 {
         overflow-wrap: anywhere;
     }
+*/
 
-    .box-shadow-generator-page .subtitle {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .subtitle {
         max-width: 100%;
     }
+*/
 
     /* Keep the generator row inside the available width */
-    .box-shadow-generator-page .editor-card {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .editor-card {
         width: 100%;
         max-width: 100%;
         overflow: hidden;
     }
+*/
 
-    .box-shadow-generator-page .box-shadow {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .box-shadow {
         width: 100%;
         max-width: 100%;
     }
+*/
 
         /* Controls */
-        .box-shadow-generator-page .box-shadow > [class*="col-"] {
+        /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .box-shadow > [class*="col-"] {
             min-width: 0;
         }
+*/
 
-    .box-shadow-generator-page .form-range {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .form-range {
         width: 100%;
         max-width: 100%;
     }
+*/
 
-    .box-shadow-generator-page .form-control-color {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .form-control-color {
         max-width: 100%;
     }
+*/
 
     /* Preview */
-    .box-shadow-generator-page .preview-container {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .preview-container {
         height: 320px;
         min-height: 0;
     }
+*/
 
-    .box-shadow-generator-page .preview-box {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .preview-box {
         width: 200px;
         height: 200px;
         max-width: 100%;
@@ -8077,9 +8674,11 @@ body.dark-mode .dev-navbar {
         flex-shrink: 0;
         transition: all 0.2s ease-in-out;
     }
+*/
 
     /* Generated CSS textarea */
-    .box-shadow-generator-page .box-textarea {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .box-textarea {
         width: 100%;
         max-width: 100%;
         height: auto;
@@ -8091,17 +8690,22 @@ body.dark-mode .dev-navbar {
         word-break: break-word;
         font-family: Consolas, monospace;
     }
+*/
 
     /* Prevent output header from overflowing */
-    .box-shadow-generator-page .card-header {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .card-header {
         min-width: 0;
         gap: 10px;
     }
+*/
 
-        .box-shadow-generator-page .card-header label {
+        /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .card-header label {
             min-width: 0;
             margin-bottom: 0;
         }
+*/
 
 
 /* =========================================================
@@ -8110,22 +8714,30 @@ body.dark-mode .dev-navbar {
 
 @media (max-width: 991.98px) {
 
-    .box-shadow-generator-page > .glass-card {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page > .glass-card {
         padding: 30px;
     }
+*/
 
-        .box-shadow-generator-page > .glass-card h1 {
+        /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page > .glass-card h1 {
             font-size: 30px;
             line-height: 1.3;
         }
+*/
 
-    .box-shadow-generator-page .editor-card {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .editor-card {
         padding: 12px;
     }
+*/
 
-    .box-shadow-generator-page .preview-container {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .preview-container {
         height: 300px;
     }
+*/
 }
 
 
@@ -8134,92 +8746,122 @@ body.dark-mode .dev-navbar {
    ========================================================= */
 
 @media (max-width: 767.98px) {
-    .box-shadow-generator-page .box-shadow {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .box-shadow {
         display: flex;
         flex-wrap: wrap;
     }
+*/
 
-    .box-shadow-generator-page > .glass-card {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page > .glass-card {
         padding: 15px;
         border-radius: 14px;
     }
+*/
 
-        .box-shadow-generator-page > .glass-card h1 {
+        /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page > .glass-card h1 {
             font-size: 24px;
             line-height: 1.3;
             margin-bottom: 10px;
         }
+*/
 
-    .box-shadow-generator-page .subtitle {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .subtitle {
         font-size: 14px;
         line-height: 1.55;
         margin-bottom: 20px;
     }
+*/
 
     /* Prevent Bootstrap row from causing horizontal overflow */
-    .box-shadow-generator-page .box-shadow {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .box-shadow {
         margin-left: 0;
         margin-right: 0;
     }
+*/
 
-        .box-shadow-generator-page .box-shadow > [class*="col-"] {
+        /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .box-shadow > [class*="col-"] {
             padding-left: 0;
             padding-right: 0;
         }
+*/
 
     /* Keep generator cards inside screen */
-    .box-shadow-generator-page .card {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .card {
         max-width: 100%;
     }
+*/
 
-    .box-shadow-generator-page .card-body {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .card-body {
         min-width: 0;
     }
+*/
 
     /* Preset buttons */
-    .box-shadow-generator-page .d-grid .btn {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .d-grid .btn {
         width: 100%;
         margin-left: 0;
         margin-right: 0;
         min-height: 42px;
     }
+*/
 
     /* Preview area */
-    .box-shadow-generator-page .preview-container {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .preview-container {
         height: 260px;
         padding: 15px;
     }
+*/
 
-    .box-shadow-generator-page .preview-box {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .preview-box {
         width: 160px;
         height: 160px;
         font-size: 14px;
     }
+*/
 
     /* Generated CSS */
-    .box-shadow-generator-page .box-textarea {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .box-textarea {
         min-height: 105px;
         font-size: 13px;
     }
+*/
 
     /* SEO section */
-    .box-shadow-generator-page .seo-content {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .seo-content {
         width: 100%;
         max-width: 100%;
         margin-top: 30px;
         padding: 20px;
     }
+*/
 
-        .box-shadow-generator-page .seo-content h2 {
+        /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .seo-content h2 {
             font-size: 21px;
             line-height: 1.35;
         }
+*/
 
-        .box-shadow-generator-page .seo-content p,
+        /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .seo-content p,
         .box-shadow-generator-page .seo-content li {
             font-size: 14px;
             line-height: 1.65;
         }
+*/
 }
 
 
@@ -8229,48 +8871,68 @@ body.dark-mode .dev-navbar {
 
 @media (max-width: 400px) {
 
-    .box-shadow-generator-page > .glass-card {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page > .glass-card {
         padding: 10px;
     }
+*/
 
-        .box-shadow-generator-page > .glass-card h1 {
+        /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page > .glass-card h1 {
             font-size: 21px;
         }
+*/
 
-    .box-shadow-generator-page .subtitle {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .subtitle {
         font-size: 13px;
     }
+*/
 
-    .box-shadow-generator-page .editor-card {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .editor-card {
         padding: 8px;
     }
+*/
 
-    .box-shadow-generator-page .card-body {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .card-body {
         padding: 12px;
     }
+*/
 
-    .box-shadow-generator-page .preview-container {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .preview-container {
         height: 230px;
     }
+*/
 
-    .box-shadow-generator-page .preview-box {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .preview-box {
         width: 140px;
         height: 140px;
         font-size: 13px;
     }
+*/
 
-    .box-shadow-generator-page .box-textarea {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .box-textarea {
         min-height: 100px;
         font-size: 12px;
     }
+*/
 
-    .box-shadow-generator-page .seo-content {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .seo-content {
         padding: 15px;
     }
+*/
 
-        .box-shadow-generator-page .seo-content h2 {
+        /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .seo-content h2 {
             font-size: 19px;
         }
+*/
 }
 
 
@@ -8278,16 +8940,20 @@ body.dark-mode .dev-navbar {
    BOX SHADOW GENERATOR - DARK MODE
    ========================================================= */
 
+/* UNUSED (not referenced anywhere in the site):
 body.dark-mode .box-shadow-generator-page .preview-box {
     background: #ffffff;
     color: #111827;
 }
+*/
 
+/* UNUSED (not referenced anywhere in the site):
 body.dark-mode .box-shadow-generator-page .box-textarea {
     background: var(--textarea-bg);
     color: var(--text-color);
     border-color: var(--border-color);
 }
+*/
 /* =========================================================
    BOX SHADOW GENERATOR - DESKTOP + MOBILE LAYOUT
    ========================================================= */
@@ -8296,32 +8962,42 @@ body.dark-mode .box-shadow-generator-page .box-textarea {
 
 
 /* Controls column */
+/* UNUSED (not referenced anywhere in the site):
 .box-shadow-generator-page .box-shadow > .col-md-4 {
     display: block;
 }
+*/
 
 /* Right column */
+/* UNUSED (not referenced anywhere in the site):
 .box-shadow-generator-page .box-shadow > .col-md-8 {
     display: block;
 }
+*/
 
 /* Make sure the right column contains two vertically stacked cards */
+/* UNUSED (not referenced anywhere in the site):
 .box-shadow-generator-page .col-md-8 > .card {
     display: block;
     width: 100%;
 }
+*/
 
 /* Live Preview */
+/* UNUSED (not referenced anywhere in the site):
 .box-shadow-generator-page .preview-container {
     display: flex !important;
     visibility: visible !important;
     height: 320px;
 }
+*/
 
 /* Generated CSS stays below Live Preview */
+/* UNUSED (not referenced anywhere in the site):
 .box-shadow-generator-page .col-md-8 > .card + .card {
     margin-top: 20px;
 }
+*/
 
 
 /* =========================================================
@@ -8331,14 +9007,17 @@ body.dark-mode .box-shadow-generator-page .box-textarea {
 @media (max-width: 767.98px) {
 
     /* Stack Controls and Right Side */
-    .box-shadow-generator-page .box-shadow {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .box-shadow {
         display: flex !important;
         flex-direction: column !important;
         flex-wrap: nowrap !important;
     }
+*/
 
         /* Each main column takes full width */
-        .box-shadow-generator-page .box-shadow > .col-md-4,
+        /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .box-shadow > .col-md-4,
         .box-shadow-generator-page .box-shadow > .col-md-8 {
             width: 100% !important;
             max-width: 100% !important;
@@ -8346,24 +9025,31 @@ body.dark-mode .box-shadow-generator-page .box-textarea {
             display: block !important;
             visibility: visible !important;
         }
+*/
 
     /* Right side comes after Controls */
-    .box-shadow-generator-page .col-md-8 {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .col-md-8 {
         margin-top: 20px;
     }
+*/
 
     /* Live Preview */
-    .box-shadow-generator-page .preview-container {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .preview-container {
         display: flex !important;
         height: 260px !important;
         min-height: 230px;
         visibility: visible !important;
     }
+*/
 
     /* Generated CSS below Live Preview */
-    .box-shadow-generator-page .col-md-8 > .card + .card {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .col-md-8 > .card + .card {
         margin-top: 20px;
     }
+*/
 }
 
 
@@ -8373,10 +9059,12 @@ body.dark-mode .box-shadow-generator-page .box-textarea {
 
 @media (max-width: 400px) {
 
-    .box-shadow-generator-page .preview-container {
+    /* UNUSED (not referenced anywhere in the site):
+.box-shadow-generator-page .preview-container {
         height: 230px !important;
         min-height: 210px;
     }
+*/
 }
 /*body {
     min-height: 100vh;
@@ -8390,7 +9078,7 @@ body.dark-mode .box-shadow-generator-page .box-textarea {
 }
 
 /* =========================================
-   DEVTOOLSWORLD FOOTER — DARK MODE SUPPORT
+   DEVTOOLSWORLD FOOTER ï¿½ DARK MODE SUPPORT
    ========================================= */
 
 /* Footer base */

@@ -92,9 +92,11 @@ body.dark-mode {
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--dw-primary) 25%, transparent);
     }
 
+/* UNUSED (not referenced anywhere in the site):
 body.dark-mode .dw-navbar-toggler-icon {
     filter: invert(1) grayscale(1) brightness(1.8);
 }
+*/
 
 /* ==========================================
    Theme Switch
