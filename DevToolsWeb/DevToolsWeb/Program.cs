@@ -1,5 +1,5 @@
 using CounterApp.AI.Api.Services;
-using Microsoft.AspNetCore.RateLimiting;
+using DevToolsWeb.Security;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.OpenApi.Models;
 using Services;
@@ -38,19 +38,13 @@ builder.Services.AddHttpClient<GeminiService>(client =>
     client.Timeout = TimeSpan.FromSeconds(240);
 });
 
-builder.Services.AddRateLimiter(options =>
-{
-    options.RejectionStatusCode =
-        StatusCodes.Status429TooManyRequests;
+// Islamic Assistant API (used by the Noor e Tasbeeh app): rate limits per client
+// and in total, an app key, and answer reports. Settings: "IslamicAssistant".
+builder.Services.AddIslamicAssistantProtection(builder.Configuration);
+builder.Services.AddSingleton<AnswerReportStore>();
 
-    options.AddFixedWindowLimiter("ai", limiter =>
-    {
-        limiter.PermitLimit = 10;
-        limiter.Window = TimeSpan.FromMinutes(1);
-        limiter.QueueLimit = 0;
-        limiter.AutoReplenishment = true;
-    });
-});
+// Group khatam for the same app: SQLite file App_Data/khatam.db (same protection).
+builder.Services.AddSingleton<DevToolsWeb.GroupKhatam.KhatamStore>();
 
 builder.Services.Configure<EmailSettings>(
     builder.Configuration.GetSection("EmailSettings"));
@@ -79,6 +73,25 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Send http:// and www. requests to the canonical https://devtoolsworld.com in a single
+// permanent (301) hop. The default UseHttpsRedirection uses a temporary 307 and never
+// strips "www", so http://www.… took two hops, which Search Console reports as redirect issues.
+const string canonicalHost = "devtoolsworld.com";
+app.Use(async (context, next) =>
+{
+    var host = context.Request.Host.Host;
+    var isOurDomain = host.Equals(canonicalHost, StringComparison.OrdinalIgnoreCase)
+                      || host.Equals("www." + canonicalHost, StringComparison.OrdinalIgnoreCase);
+    if (isOurDomain && (!context.Request.IsHttps || !host.Equals(canonicalHost, StringComparison.OrdinalIgnoreCase)))
+    {
+        var target = $"https://{canonicalHost}{context.Request.PathBase}{context.Request.Path}{context.Request.QueryString}";
+        context.Response.Redirect(target, permanent: true);
+        return;
+    }
+    await next();
+});
+
+// Fallback for any other host (e.g. localhost in development).
 app.UseHttpsRedirection();
 
 app.UseResponseCompression();
@@ -128,6 +141,9 @@ app.Use(async (context, next) =>
 
 app.UseStaticFiles();
 
+// Reject Islamic Assistant calls that don't come from the app (when keys are configured).
+app.UseIslamicAssistantAppKey();
+
 // Swagger UI at /swagger. On by default in Development only; set "Swagger:Enabled": true
 // to expose it elsewhere (the /api/islamic-assistant/ask endpoint uses paid AI quota).
 if (app.Environment.IsDevelopment() || app.Configuration.GetValue<bool>("Swagger:Enabled"))
@@ -158,6 +174,10 @@ app.UseAuthorization();
 // (e.g. [Route("json-formatter")]). The conventional route only remains
 // as a fallback for actions without an attribute route.
 app.MapControllers();
+
+// Page behind shared khatam links: /khatam/{code}
+DevToolsWeb.GroupKhatam.KhatamSharePage.MapKhatamSharePage(app);
+
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");

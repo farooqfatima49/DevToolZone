@@ -1,6 +1,6 @@
 ﻿using CounterApp.AI.Api.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.RateLimiting;
+using DevToolsWeb.Security;
 using System.ComponentModel.DataAnnotations;
 
 
@@ -8,11 +8,11 @@ using System.ComponentModel.DataAnnotations;
 
 /// <summary>
 /// Islamic Assistant: answers questions using the Gemini AI model.
-/// Rate limited to 10 requests per minute.
+/// Rate limited per client and in total (see Security/IslamicAssistantProtection.cs).
 /// </summary>
 [ApiController]
 [Route("api/islamic-assistant")]
-[EnableRateLimiting("ai")]
+[RequestSizeLimit(IslamicAssistantProtection.MaxBodyBytes)] // questions and reports are small
 [Produces("application/json")]
 [Tags("Islamic Assistant")]
 public sealed class IslamicAssistantController : ControllerBase
@@ -146,6 +146,43 @@ public sealed class IslamicAssistantController : ControllerBase
                 error = "Unable to reach the AI service."
             });
         }
+    }
+
+    /// <summary>Reports a wrong or inappropriate AI answer (from the Noor e Tasbeeh app).</summary>
+    /// <remarks>
+    /// Required by the Google Play AI-generated content policy. Each report is saved
+    /// on the server (kept 12 months) and emailed to the site owner for review.
+    /// Limited to 10 reports per client per day.
+    /// </remarks>
+    /// <response code="200">The report was received.</response>
+    /// <response code="400">Missing fields or an unknown reason.</response>
+    /// <response code="429">Too many reports today.</response>
+    /// <response code="500">The report could not be stored (the app retries later).</response>
+    [HttpPost("report")]
+    [Consumes("application/json")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
+    [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+    public async Task<IActionResult> Report(
+        [FromBody] AnswerReportRequest report,
+        [FromServices] AnswerReportStore store,
+        CancellationToken cancellationToken)
+    {
+        if (!AnswerReportRequest.AllowedReasons.Contains(report.Reason))
+        {
+            return BadRequest(new { error = "Unknown report reason." });
+        }
+
+        if (!await store.SaveAsync(report, cancellationToken))
+        {
+            return StatusCode(500, new
+            {
+                error = "The report could not be saved. It will be sent again later."
+            });
+        }
+
+        return Ok(new { status = "received" });
     }
 }
 

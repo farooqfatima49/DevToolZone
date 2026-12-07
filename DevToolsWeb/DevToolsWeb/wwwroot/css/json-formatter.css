@@ -750,35 +750,7 @@ body.dark-mode .json-output-label {
 
 /* JSON Comparer: tool-specific styles only */
 
-/* UNUSED (not referenced anywhere in the site):
-.json-comparer-workspace {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-}
-*/
 
-/* UNUSED (not referenced anywhere in the site):
-.json-comparer-card {
-    min-width: 0;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.json-comparer-editor {
-    height: 430px;
-    min-width: 0;
-    overflow: hidden;
-    padding: 0;
-}
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.json-comparer-editor > .editor {
-        width: 100%;
-        height: 100%;
-        min-height: 300px;
-    }
-*/
 
 .json-comparer-upload {
     display: inline-flex;
@@ -797,33 +769,10 @@ body.dark-mode .json-output-label {
 }
 
 @media (max-width: 1000px) {
-    /* UNUSED (not referenced anywhere in the site):
-.json-comparer-workspace {
-        grid-template-columns: minmax(0, 1fr);
-    }
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.json-comparer-editor {
-        height: 380px;
-    }
-*/
+ 
 }
 
 @media (max-width: 600px) {
-    /* UNUSED (not referenced anywhere in the site):
-.json-comparer-editor {
-        height: 320px;
-    }
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.json-comparer-card .tool-card__actions {
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-*/
-
     .tool-card__action-spacer {
         display: none;
     }

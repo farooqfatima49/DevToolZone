@@ -145,113 +145,6 @@ h1 {
     color: var(--text-color);
 }
 
-/* UNUSED (not referenced anywhere in the site):
-.subtitle {
-    text-align: center;
-    color: var(--subtitle-color);
-    margin-bottom: 30px;
-    opacity: 0.8;
-}
-*/
-
-
-/*.top-bar {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 20px;
-}*/
-
-/*.theme-toggle {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}*/
-
-
-/*.switch {
-    position: relative;
-    display: inline-block;
-    width: 50px;
-    height: 24px;
-}
-
-    .switch input {
-        opacity: 0;
-        width: 0;
-        height: 0;
-    }*/
-
-/*.slider {
-    position: absolute;
-    cursor: pointer;
-    inset: 0;
-    background-color: #ccc;
-    transition: .4s;
-    border-radius: 34px;
-}
-
-    .slider:before {
-        position: absolute;
-        content: "";
-        height: 18px;
-        width: 18px;
-        left: 4px;
-        bottom: 3px;
-        background-color: white;
-        transition: .4s;
-        border-radius: 50%;
-    }*/
-
-/*input:checked + .slider {
-    background-color: var(--btn-primary);
-}
-
-    input:checked + .slider:before {
-        transform: translateX(26px);
-    }*/
-
-
-
-
-/* UNUSED (not referenced anywhere in the site):
-.editor-box {
-    flex: 1;
-    min-width: 300px;
-    display: flex;
-    flex-direction: column;
-}
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.editor-box label {
-        margin-bottom: 10px;
-        font-weight: 600;
-        color: #333
-    }
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.resultbox {
-    background: #F8F9FA;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.card-body label {
-    margin-bottom: 10px;
-    font-weight: 600;
-    color: var(--text-white-bg)
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.card-panel label {
-    margin-bottom: 10px;
-    font-weight: 600;
-    color: #333
-}
-*/
-
 textarea {
     height: 600px;
     padding: 15px;
@@ -271,36 +164,6 @@ textarea {
         outline: none;
     }
 
-/* UNUSED (not referenced anywhere in the site):
-.contact-box input,
-.contact-box textarea {
-    width: 100%;
-    padding: 12px 15px;
-    margin-bottom: 15px;
-    font-size: 16px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    outline: none;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-body.dark-mode .contact-box input,
-body.dark-mode .contact-box textarea {
-    border: 1px solid #555;
-}
-*/
-
-
-/* UNUSED (not referenced anywhere in the site):
-.contact-box input:focus,
-.contact-box textarea:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 5px rgba(0,123,255,0.5);
-}
-*/
-
 
 
 
@@ -313,12 +176,6 @@ button {
         transform: translateY(-1px);
     }
 
-/* UNUSED (not referenced anywhere in the site):
-.button-group {
-    margin-top: 35px;
-    text-align: center;
-}
-*/
 
 
 .btn-light {
@@ -379,18 +236,6 @@ button {
 }
 
 
-/* UNUSED (not referenced anywhere in the site):
-.faq-card {
-    background: rgba(255, 255, 255, 0.85);
-    border-radius: 15px;
-    padding: 40px;
-    max-width: 800px;
-    margin: auto;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-    backdrop-filter: blur(10px);
-}
-*/
-
 .faq-item {
     border-bottom: 1px solid var(--border-color);
     margin-bottom: 10px;
@@ -434,19 +279,6 @@ button {
         background: var(--btn-devTool-dark-bg-hov);
     }
 
-/* UNUSED (not referenced anywhere in the site):
-.dark-mode .page-bg.faq-page {
-    background: var(--btn-devTool-dark-col);
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.dark-mode .faq-card {
-    background: rgba(40, 40, 40, 0.85);
-    color: #ddd;
-}
-*/
-
 .faq-answer {
     max-height: 0;
     overflow: hidden;
@@ -469,52 +301,7 @@ button {
     content: '-';
 }
 
-/* UNUSED (not referenced anywhere in the site):
-.find-replace {
-    margin: 15px 0;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-*/
 
-    /* UNUSED (not referenced anywhere in the site):
-.find-replace input {
-        padding: 8px 12px;
-        border-radius: 6px;
-        border: 1px solid #cbd5e1;
-        flex: 1 1 150px;
-    }
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.find-replace button {
-        flex: 0 0 auto;
-    }
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.find-replace,
-.replace-key-value {
-    margin: 15px 0;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-*/
-
-
-    /* UNUSED (not referenced anywhere in the site):
-.find-replace input,
-    .replace-key-value input {
-        padding: 10px 14px;
-        border-radius: 8px;
-        border: 1px solid #cbd5e1;
-        flex: 1 1 150px;
-        font-size: 14px;
-        transition: border-color 0.3s, box-shadow 0.3s;
-    }
-*/
 
 .editor-find-bar {
     display: flex !important;
@@ -548,34 +335,6 @@ button {
         border-radius: 6px;
         cursor: pointer;
     }
-
-/* UNUSED (not referenced anywhere in the site):
-.editor-card {
-    background: #ffffff;
-    border-radius: 14px;
-    padding: 16px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.editor-wrapper {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-    margin-top: 30px;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.dark-mode .editor-card {
-    background: #1c1c1c;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-}
-*/
 
 .hidden {
     display: none !important;
@@ -704,20 +463,6 @@ button {
     font-size: 14px;
 }
 
-/* UNUSED (not referenced anywhere in the site):
-.footer-container {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 20px;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.footer-column p {
-    margin-bottom: 8px;
-    line-height: 1.5;
-}
-*/
 
 .footer ul li {
     margin-bottom: 5px;
@@ -743,39 +488,7 @@ button {
         color: #0d6efd;
     }
 
-/* UNUSED (not referenced anywhere in the site):
-.footer-bottom {
-    text-align: center;
-    margin-top: 25px;
-    padding-top: 15px;
-    border-top: 1px solid #ddd;
-}
-*/
 
-/* UNUSED (not referenced anywhere in the site):
-.footer-social-youtube i {
-    color: #FF0000 !important;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.footer-social-tiktok i {
-    color: #000000 !important;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.dark-mode .footer-social-tiktok i {
-    color: #ffffff !important;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.footer-social-youtube i,
-.footer-social-tiktok i {
-    margin-right: 6px;
-}
-*/
 
 .dark-mode .footer {
     background: #1e1e1e;
@@ -786,180 +499,14 @@ button {
         color: #ddd;
     }
 
-/* UNUSED (not referenced anywhere in the site):
-.dark-mode .footer-bottom {
-    border-color: #444;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.hero {
-    background: url('/images/devtoolsbanner.png') no-repeat center center/cover;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: white;
-    position: relative;
-    padding: 85px 20px;
-    z-index: 1;
-}
-*/
 
 
-    /* UNUSED (not referenced anywhere in the site):
-.hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: rgba(0,0,0,0.5);
-    }
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.hero-content {
-    position: relative;
-    z-index: 1;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.hero h1 {
-    font-size: 40px;
-    color: #ffffff;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.hero p {
-    margin: 20px 0;
-    font-size: 18px;
-    color: #ffffff;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.hero a {
-    margin: 20px 0;
-    font-size: 18px;
-    color: #ffffff;
-}
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.hero a:hover {
-        color: #ffffff;
-    }
-*/
 
 
 .tools {
     padding: 60px 80px;
     text-align: center;
 }
-
-/* UNUSED (not referenced anywhere in the site):
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 25px;
-    margin-top: 40px;
-}
-*/
-
-
-
-/* UNUSED (not referenced anywhere in the site):
-.contact-box {
-    max-width: 600px;
-    margin: 60px auto;
-    background: white;
-    padding: 40px;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-}
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.contact-box input,
-    .contact-box textarea {
-        width: 100%;
-        padding: 12px;
-        margin-bottom: 15px;
-        border-radius: 6px;
-        border: 1px solid #ddd;
-    }
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.contact-box button {
-        background: #4e73df;
-        color: white;
-        padding: 12px 25px;
-        border: none;
-        border-radius: 6px;
-    }
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.alert-success {
-    background: #d4edda;
-    padding: 10px;
-    margin-bottom: 15px;
-    border-radius: 6px;
-    color: #155724;
-}
-*/
-
-
-/* UNUSED (not referenced anywhere in the site):
-.alert-error {
-    background: #f8d7da;
-    padding: 10px;
-    border-radius: 6px;
-    color: #721c24;
-    margin-bottom: 15px;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.footer .footer-links li {
-    position: relative;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.footer .footer-links a {
-    text-decoration: none;
-    color: #333;
-    padding: 5px 10px;
-    display: block;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.dark-mode .footer .footer-links a {
-    text-decoration: none;
-    color: #333;
-    padding: 5px 10px;
-    display: block;
-}
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.dark-mode .footer .footer-links a:not(.droplnk) {
-        color: #ccc;
-    }
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.footer .footer-links a:hover {
-    color: #2563eb;
-}
-*/
-
-
-
 
 
 
@@ -1017,13 +564,6 @@ button {
             background: #e0e0e0;
         }
 
-/* UNUSED (not referenced anywhere in the site):
-.converter-wrapper {
-    max-width: 1400px;
-    margin: auto;
-    padding: 20px;
-}
-*/
 
 .diff-highlight {
     position: absolute;
@@ -1043,23 +583,6 @@ button {
         margin: 6px;
     }
 
-
-/* UNUSED (not referenced anywhere in the site):
-.editor-box {
-    flex: 1;
-    background: white;
-    border-radius: 8px;
-    padding: 10px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.editor-title {
-    font-weight: 600;
-    margin-bottom: 8px;
-}
-*/
 
 .editor, .editor1 {
     border: 1px solid #ddd;
@@ -1096,12 +619,6 @@ button {
 .jsoneditor {
     border: 1px solid #ddd !important
 }
-
-/* UNUSED (not referenced anywhere in the site):
-.dark-mode .seo-content {
-    color: white
-}
-*/
 
 
 .navbar .nav-item.dropdown {
@@ -1148,193 +665,13 @@ button {
     display: block;
 }
 
-/*.dark-mode h2 {
-    color: #ffffff
-}*/
 
-/* UNUSED (not referenced anywhere in the site):
-.seo-content {
-    max-width: 900px;
-    margin: 60px auto;
-    padding: 40px;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
-    line-height: 1.8;
-    font-size: 16px;
-    color: #333;
-}
-*/
-
-
-    /* UNUSED (not referenced anywhere in the site):
-.seo-content h1 {
-        font-size: 32px;
-        font-weight: 700;
-        margin-bottom: 20px;
-        color: #111;
-    }
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.seo-content h2 {
-        font-size: 22px;
-        margin-top: 35px;
-        margin-bottom: 15px;
-        font-weight: 600;
-        color: #222;
-        border-left: 4px solid #4f46e5;
-        padding-left: 12px;
-    }
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.card-body h5, .card-body h6 {
-    color: #333;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.dark-mode .resultpnl {
-    color: #222;
-}
-*/
 
 .card h3, .modal-header h3, .close {
     color: #222
 }
 
-/* UNUSED (not referenced anywhere in the site):
-.seo-content h3 {
-    font-size: 18px;
-    margin-top: 20px;
-    font-weight: 600;
-}
-*/
 
-
-/* UNUSED (not referenced anywhere in the site):
-.seo-content p {
-    margin-bottom: 16px;
-    color: #555;
-}
-*/
-
-
-/* UNUSED (not referenced anywhere in the site):
-.seo-content ul,
-.seo-content ol {
-    padding-left: 20px;
-    margin-bottom: 20px;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.seo-content li {
-    margin-bottom: 8px;
-}
-*/
-
-
-/* UNUSED (not referenced anywhere in the site):
-.seo-content pre {
-    background: #f5f7fa;
-    padding: 20px;
-    border-radius: 8px;
-    overflow-x: auto;
-    font-size: 14px;
-    border: 1px solid #e5e7eb;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.seo-content code {
-    background: #eef2ff;
-    padding: 3px 6px;
-    border-radius: 5px;
-    font-size: 14px;
-}
-*/
-
-
-/* UNUSED (not referenced anywhere in the site):
-.seo-content a {
-    color: #4f46e5;
-    text-decoration: none;
-    font-weight: 500;
-}
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.seo-content a:hover {
-        text-decoration: underline;
-    }
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.dark-mode .seo-content {
-    background: #1e1e1e;
-    color: #ddd;
-    box-shadow: none;
-    border-radius: 14px;
-    padding: 16px;
-}
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.dark-mode .seo-content h1,
-    .dark-mode .seo-content h2,
-    .dark-mode .seo-content h3 {
-        color: #fff;
-    }
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.dark-mode .seo-content p {
-        color: #ccc;
-    }
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.dark-mode .seo-content pre {
-        background: #111827;
-        border: 1px solid #2d3748;
-    }
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.dark-mode .seo-content code {
-        background: #2d3748;
-    }
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.dark-mode .seo-content a {
-        color: #818cf8;
-    }
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.replace-buttons {
-    display: contents;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.about-page {
-    padding: 60px 20px;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    color: #333;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.about-content {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
-}
-*/
 
 .card {
     background: white;
@@ -1348,160 +685,20 @@ button {
         transform: translateY(-5px);
     }
 
-/* UNUSED (not referenced anywhere in the site):
-.editor-card:hover {
-    transform: translateY(-5px);
-}
-*/
+
 
 .card h3 {
     margin-bottom: 15px;
 }
 
-/* UNUSED (not referenced anywhere in the site):
-.about-card {
-    background: #fff;
-    border-radius: 10px;
-    padding: 25px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-}
-*/
 
-
-    /* UNUSED (not referenced anywhere in the site):
-.about-card h2 {
-        margin-bottom: 12px;
-        color: #2575fc;
-    }
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.about-card ul {
-        padding-left: 20px;
-    }
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.about-card li {
-        margin-bottom: 8px;
-    }
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.about-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    }
-*/
 
     .about-card p, li {
         color: var(--text-color);
     }
 
-/* UNUSED (not referenced anywhere in the site):
-.cta-section h3,
-.cta-section p {
-    color: var(--text-color);
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.cta-section {
-    text-align: center;
-    margin-top: 50px;
-}
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.cta-section a {
-        color: #2575fc;
-        text-decoration: none;
-        font-weight: 600;
-    }
-*/
-
-        /* UNUSED (not referenced anywhere in the site):
-.cta-section a:hover {
-            text-decoration: underline;
-        }
-*/
 
 
-
-
-/* UNUSED (not referenced anywhere in the site):
-.dark-mode .about-card {
-    background: #2c2c2c;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
-}
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.dark-mode .about-card h2,
-    .dark-mode .cta-section a {
-        color: #6ab7ff;
-    }
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.about-card a {
-    color: #6ab7ff;
-    text-decoration: none;
-}
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.about-card a:hover {
-        text-decoration: underline;
-    }
-*/
-
-
-/* UNUSED (not referenced anywhere in the site):
-.dark-mode .privacy-page {
-    background: #1e1e1e;
-    color: #ddd;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.dark-mode .privacy-card {
-    background: #2c2c2c;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
-}
-*/
-
-    /* UNUSED (not referenced anywhere in the site):
-.dark-mode .privacy-card h2,
-    .dark-mode .privacy-card a {
-        color: #6ab7ff;
-    }
-*/
-
-
-/* UNUSED (not referenced anywhere in the site):
-.page-bg {
-    padding: 60px 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 80vh;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    background: #f4f7f9;
-}
-*/
-
-/* UNUSED (not referenced anywhere in the site):
-.glass-card.contact-card {
-    background: rgba(255, 255, 255, 0.85);
-    border-radius: 15px;
-    padding: 40px;
-    width: 100%;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
-}
-*/
 
 .form-group {
     display: flex;
@@ -1539,13 +736,7 @@ button {
     font-weight: 600;
 }
 
-/* UNUSED (not referenced anywhere in the site):
-.builder-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-}
-*/
+
 
 .card {
     border-radius: 12px;
@@ -1577,14 +768,6 @@ label {
 
 
 
-/* UNUSED (not referenced anywhere in the site):
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-}
-*/
 
 button {
     cursor: pointer;
